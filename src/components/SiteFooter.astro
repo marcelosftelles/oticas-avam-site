@@ -1,15 +1,11 @@
 ---
-// Dados temporários do rodapé. Trocar pela fonte oficial em src/data/ (#6).
-const stores = [
-  "Av. Manoel Borba, 33",
-  "R. Dom Bôsco, 859",
-  "R. Imperatriz Tereza Cristina, 134, loja 2",
-];
-const district = "Boa Vista, Recife – PE";
-const cnpj = "02.860.894/0001-15";
+import { company } from "../data";
+import { locations } from "./StoreLocations";
+import WhatsAppAction from "./WhatsAppAction.astro";
+
 const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/oticasavam/" },
-  { label: "TikTok", href: "https://www.tiktok.com/@oticasavam" },
+  { label: "Instagram", href: company.social.instagram },
+  { label: "TikTok", href: company.social.tiktok },
 ];
 
 interface Props {
@@ -19,46 +15,42 @@ interface Props {
 const { privacyHref } = Astro.props;
 ---
 
-<footer data-testid="site-footer">
-  <div class="site-container">
+<footer class="closing" data-testid="site-footer">
+  <div class="site-container wrap">
     <div class="footer-top">
       <div>
-        <p class="footer-name">Óticas AVAM</p>
-        <p class="footer-district">{district}</p>
+        <p class="footer-name">{company.name}</p>
       </div>
       <div>
-        <!-- Mover as duas âncoras para a seção Nossas lojas na #14. -->
-        <h2 id="lojas" tabindex="-1">Nossas lojas</h2>
-        <ul id="como-chegar" tabindex="-1" class="store-list" data-testid="footer-stores">
-          {stores.map((address) => {
-            const query = encodeURIComponent(`Óticas AVAM, ${address}, ${district}`);
-            return (
+        <p class="footer-name">Nossas lojas</p>
+        <ul class="store-list" data-testid="footer-stores">
+          {locations.map(({ label, district, directions }) => (
               <li>
-                <p>{address}</p>
+                <address>{label}<br /><span>{district}</span></address>
                 <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${query}`}
+                  href={directions}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Como chegar à unidade ${address} no Google Maps`}
+                  aria-label={`Como chegar à unidade ${label} no Google Maps (nova aba)`}
                   data-testid="footer-store-directions"
                 >
                   Como chegar <span aria-hidden="true">↗</span>
                 </a>
               </li>
-            );
-          })}
+          ))}
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>CNPJ {cnpj}</p>
+      <p>CNPJ {company.legal.cnpj}</p>
       <ul class="footer-links" data-testid="footer-links">
         {socialLinks.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
         {privacyHref && <li><a href={privacyHref}>Política de privacidade</a></li>}
       </ul>
     </div>
   </div>
+  <WhatsAppAction />
 </footer>
 
 <style>
@@ -74,16 +66,19 @@ const { privacyHref } = Astro.props;
     padding-block-end: calc(var(--space) * 6);
   }
 
-  .footer-name,
-  h2 {
+  .footer-name {
     font-size: var(--text-section);
     font-weight: 750;
   }
 
-  .footer-district,
+  address span,
   a,
   .footer-bottom {
     color: var(--color-on-dark);
+  }
+
+  address {
+    font-style: normal;
   }
 
   .store-list {

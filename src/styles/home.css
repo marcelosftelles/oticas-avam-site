@@ -1,0 +1,439 @@
+@keyframes copy-arrives {
+  from { opacity: 0.85; transform: translateY(0.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-section {
+  padding-block: var(--section-space);
+}
+
+.campaign-inner {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  padding-block: clamp(1.75rem, 3.2vw, 3.5rem);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.63rem;
+  margin-block-end: 0.8rem;
+  color: var(--color-brand);
+  font-size: var(--text-status);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-label span {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.campaign h1,
+.home-section h2 {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.97;
+}
+
+.campaign h1 {
+  font-size: clamp(3.1rem, 7.35vw, 7.75rem);
+}
+
+.home-section h2 {
+  font-size: clamp(2.65rem, 5.5vw, 5.65rem);
+}
+
+.campaign h1 em,
+.home-section h2 em {
+  color: var(--color-brand);
+  font-weight: 400;
+}
+
+.campaign h1 em {
+  display: inline-block;
+}
+
+.home-lead {
+  max-inline-size: 35ch;
+  margin-block-start: 1.35rem;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.4vw, 1.23rem);
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-block-size: 3.25rem;
+  margin-block-start: 1.6rem;
+  padding: 0.65rem 1rem 0.65rem 1.25rem;
+  border-radius: 0.25rem;
+  background: var(--color-brand);
+  color: var(--color-paper);
+  font-weight: 750;
+}
+
+.home-button span {
+  display: grid;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.home-button:hover {
+  background: var(--color-brand-hover);
+}
+
+.home-button:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+.campaign-media,
+.photo-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-blush);
+}
+
+.campaign-media {
+  aspect-ratio: 4 / 3;
+}
+
+.campaign-media img,
+.photo-frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.campaign-media img {
+  object-position: 50% 36%;
+}
+
+.visit {
+  background: var(--color-blush);
+}
+
+.visit-heading {
+  display: grid;
+  gap: 0.65rem 3rem;
+  align-items: start;
+}
+
+.visit-photo {
+  aspect-ratio: 3 / 1;
+  margin-block-start: 0.75rem;
+}
+
+.visit-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+.store-pin {
+  display: block;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  margin-block-end: 0.85rem;
+  border: 0.2rem solid var(--color-brand);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+
+.visit-list li {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+  padding: clamp(1.15rem, 2.5vw, 2rem);
+  background: var(--color-paper);
+}
+
+.visit-list h3,
+.service h3 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.65rem, 2.4vw, 2.45rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.visit-list address {
+  margin-block-start: 0.75rem;
+  color: var(--color-muted);
+  font-style: normal;
+}
+
+.visit-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: var(--touch-target);
+  margin-block-start: 0.75rem;
+  border-block-start: 1px solid var(--color-rule);
+  color: var(--color-brand);
+  font-weight: 750;
+}
+
+.visit-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.service-grid {
+  display: grid;
+  gap: 2rem 1.25rem;
+  margin-block-start: clamp(1.6rem, 4vw, 3.5rem);
+}
+
+.service .photo-frame {
+  aspect-ratio: 4 / 3;
+  margin-block-end: 0.9rem;
+}
+
+.service:nth-child(2) img {
+  object-position: 50% 34%;
+}
+
+.service p {
+  max-inline-size: 33ch;
+  margin-block-start: 0.5rem;
+  color: var(--color-muted);
+}
+
+.brand-section {
+  background: var(--color-paper);
+}
+
+.brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.65rem;
+  margin-block-start: 1.4rem;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+.about,
+.brand-inner,
+.contact-inner {
+  display: grid;
+  gap: 1.5rem 3.5rem;
+  align-items: center;
+}
+
+.about-photo,
+.brand-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.image-disclosure {
+  position: absolute;
+  inset: auto auto 0.75rem 0.75rem;
+  max-inline-size: calc(100% - 1.5rem);
+  padding: 0.28rem 0.5rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-status);
+  font-weight: 700;
+}
+
+.faq-section {
+  background: var(--color-blush);
+}
+
+.faq {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+
+.faq details {
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.faq details:last-child {
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  font-weight: 750;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary span::before {
+  color: var(--color-brand);
+  content: "+";
+}
+
+.faq details[open] summary span::before {
+  content: "−";
+}
+
+.faq details p {
+  max-inline-size: 54ch;
+  padding-block-end: 1rem;
+  color: var(--color-muted);
+}
+
+.contact-section {
+  background: var(--color-wine);
+  color: var(--color-paper);
+}
+
+.contact-section h2 em {
+  color: var(--color-petal);
+}
+
+.contact-statement {
+  max-inline-size: 31ch;
+  margin-block-start: 1.5rem;
+  color: var(--color-on-dark);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.45rem, 3.25vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.17;
+}
+
+.contact-section .home-button {
+  background: var(--color-paper);
+  color: var(--color-wine);
+}
+
+.contact-section .home-button:hover {
+  background: var(--color-petal);
+}
+
+.contact-section .home-button:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+.contact-photo {
+  aspect-ratio: 5 / 4;
+}
+
+@media (min-width: 42rem) {
+  .campaign-inner,
+  .visit-heading,
+  .about,
+  .brand-inner,
+  .contact-inner,
+  .faq {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .campaign-media {
+    aspect-ratio: 4 / 4.5;
+  }
+
+  .campaign-inner {
+    min-block-size: calc(100svh - 5rem);
+  }
+
+  .visit-photo {
+    aspect-ratio: 2.15 / 1;
+    margin: 0;
+  }
+
+  .visit-list,
+  .service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .brand-photo {
+    aspect-ratio: 1;
+  }
+
+  .about,
+  .brand-inner,
+  .contact-inner {
+    align-items: start;
+  }
+}
+
+@media (min-width: 64rem) {
+  .campaign-inner {
+    gap: 3.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campaign-media {
+    aspect-ratio: 1;
+  }
+
+  .home-section:is(.visit, #servicos, #sobre, #marcas, #contato) {
+    display: grid;
+    align-items: center;
+    min-block-size: 100svh;
+  }
+
+  .visit,
+  #servicos {
+    padding-block: clamp(3rem, 6vh, 5rem);
+  }
+}
+
+@media (max-width: 41.99rem) {
+  .campaign-inner {
+    min-block-size: calc(100svh - 6.75rem);
+    align-content: center;
+    padding-block-end: max(1.75rem, calc(var(--action-clearance) - 1rem));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada em blocos inspirada em Split Text (React Bits), implementada em CSS próprio. */
+  .campaign-copy > * {
+    animation: copy-arrives 370ms both;
+  }
+
+  .campaign-copy > :nth-child(2) { animation-delay: 45ms; }
+  .campaign-copy > :nth-child(3) { animation-delay: 90ms; }
+  .campaign-copy > :nth-child(4) { animation-delay: 135ms; }
+
+  .home-button,
+  .home-button span,
+  .visit-list a span,
+  .photo-frame img {
+    transition: transform 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  /* Seta inspirada no Forge Lime CTA (uiverse-astronaut, MIT): https://uiverse.io/uiverse-astronaut/good-treefrog-19 */
+  .home-button:is(:hover, :focus-visible) span,
+  .visit-list a:is(:hover, :focus-visible) span {
+    transform: translate(2px, -2px);
+  }
+
+  .home-button:active {
+    transform: translateY(2px);
+  }
+
+  @media (hover: hover) {
+    .photo-frame:hover img {
+      transform: scale(1.025);
+    }
+  }
+
+}

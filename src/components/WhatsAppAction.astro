@@ -1,21 +1,15 @@
 ---
-interface Props {
-  number: string;
-}
-
-const { number } = Astro.props;
-const message = encodeURIComponent("Olá, vim pelo site.");
-const href = number ? `https://wa.me/${number}?text=${message}` : undefined;
+import { placeholder, whatsappHref } from "./whatsapp";
 ---
 
 <div class="action-dock">
-  {href ? (
-    <a class="action" href={href} data-testid="whatsapp-action">
+  {whatsappHref !== null ? (
+    <a class="action" href={whatsappHref} data-testid="whatsapp-action">
       Falar pelo WhatsApp <span aria-hidden="true">↗</span>
     </a>
   ) : (
     <button class="action" type="button" disabled data-testid="whatsapp-action">
-      WhatsApp <small>PENDENTE</small>
+      WhatsApp <small>{placeholder}</small>
     </button>
   )}
 </div>
@@ -62,7 +56,7 @@ const href = number ? `https://wa.me/${number}?text=${message}` : undefined;
     border-inline-start: 1px solid currentColor;
     padding-inline-start: calc(var(--space) * 2);
     font-size: var(--text-status);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
   }
 
   @media (width < 48rem) {

@@ -1,88 +1,173 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { locations } from "../components/StoreLocations";
+import { whatsappHref } from "../components/whatsapp";
+import { home } from "../content/home";
+import { company } from "../data";
+import "../styles/home.css";
+
+const serviceImages = [
+  { src: "/img/armacoes.webp", width: 800, height: 600, alt: "Duas armações de grau sem marca sobre uma pedra clara" },
+  { src: "/img/campanha-sol.webp", width: 600, height: 750, alt: "Retrato ilustrativo de homem usando óculos de sol" },
+  { src: "/img/lentes.webp", width: 800, height: 600, alt: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa" },
+];
+
+const [heroCategory, heroCity] = home.hero.heading.split(" em ");
+const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
 ---
 
-<BaseLayout title="Óticas AVAM">
-  <!-- #11: substituir esta amostra de tipografia pelo hero e manter um único h1. -->
-  <div class="site-container layout-sample">
-    <div class="sample-panel" data-testid="layout-sample">
-      <div class="sample-text">
-        <p>Prévia do layout</p>
-        <h1>Óticas AVAM</h1>
+<BaseLayout title="Ótica em Recife: óculos de grau e de sol | Óticas AVAM" place>
+  <section class="campaign" aria-labelledby="hero-title" data-testid="hero">
+    <div class="site-container wrap campaign-inner">
+      <div class="campaign-copy hero-text" data-enter>
+        <p class="section-label"><span aria-hidden="true"></span> Óticas AVAM · Boa Vista</p>
+        <h1 id="hero-title">{heroCategory}{heroCity && <> <em>em {heroCity}</em></>}</h1>
+        <p class="home-lead">{home.hero.lead}</p>
+        <a class="home-button" href="#lojas" data-testid="hero-stores">
+          {home.hero.storesAction} <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <div class="sample-art" aria-hidden="true"></div>
+      <picture class="campaign-media">
+        <source media="(max-width: 639px)" srcset="/img/campanha-grau-480.webp" />
+        <Image
+          src="/img/campanha-grau.webp"
+          width={896}
+          height={1120}
+          alt="Retrato ilustrativo de mulher com óculos de grau em acetato vinho"
+          fetchpriority="high"
+          loading="eager"
+        />
+      </picture>
     </div>
-  </div>
+  </section>
 
-  <!-- #12: Sobre e Serviços. -->
-  <!-- #13: Marcas. -->
-  <!-- #14: Nossas lojas. Endereços confirmados no rodapé; telefones e horários PENDENTE. -->
-  <!-- #15: Avaliações e FAQ. -->
-  <!-- #16: Contato. -->
+  <section class="visit home-section" id="lojas" aria-labelledby="stores-title" data-testid="stores">
+    <div class="site-container wrap">
+      <div class="visit-heading">
+        <div>
+          <h2 id="stores-title">{home.stores.heading}</h2>
+          <p class="home-lead">{home.stores.body}</p>
+        </div>
+        <div class="photo-frame visit-photo">
+          <Image src="/img/arcadas-ilustrativas.webp" width={800} height={450} alt="" loading="lazy" />
+          <span class="image-disclosure">Imagem ilustrativa</span>
+        </div>
+      </div>
+      <ul class="visit-list" id="como-chegar" tabindex="-1">
+        {locations.map(({ street, label, district, directions }) => (
+          <li>
+            <span class="store-pin" aria-hidden="true"></span>
+            <h3>{street}</h3>
+            <address>{label}<br />{district}</address>
+            <a
+              href={directions}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${home.stores.directionsAction} para ${label} no Google Maps (nova aba)`}
+              data-testid="store-directions"
+            >
+              {home.stores.directionsAction} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-section" id="servicos" aria-labelledby="services-title" data-testid="services">
+    <div class="site-container wrap">
+      <h2 id="services-title">{home.services.heading}</h2>
+      <div class="service-grid">
+        {home.services.items.map(({ heading, body }, index) => (
+          <article class="service">
+            {serviceImages[index] && (
+              <div class="photo-frame">
+                <Image {...serviceImages[index]} loading="lazy" />
+              </div>
+            )}
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
+    <div class="site-container wrap brand-inner">
+      <div>
+        <h2 id="brands-title">{home.brands.heading}</h2>
+        <p class="home-lead">{home.brands.body}</p>
+        <ul class="brand-list">
+          {company.brands.confirmed.map((brand) => <li>{brand}</li>)}
+        </ul>
+      </div>
+      <div class="photo-frame brand-photo">
+        <Image src="/img/detalhe-armacao.webp" width={800} height={600} alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" id="sobre" aria-labelledby="about-title" data-testid="about">
+    <div class="site-container wrap about">
+      <div>
+        <h2 id="about-title">{home.about.heading}</h2>
+        <p class="home-lead">{home.about.body}</p>
+      </div>
+      <div class="photo-frame about-photo">
+        <Image
+          src="/img/otica-ilustrativa.webp"
+          width={1120}
+          height={630}
+          alt="Ambiente fictício de ótica, com armações expostas em prateleiras de madeira"
+          loading="lazy"
+        />
+        <span class="image-disclosure">Imagem ilustrativa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- #15: publicar avaliações somente com fonte e autorização. -->
+  <section class="home-section faq-section" id="faq" aria-labelledby="faq-title" data-testid="faq">
+    <div class="site-container wrap faq">
+      <h2 id="faq-title">{home.faq.heading}</h2>
+      <div>
+        {faqItems.map(({ question, answer }) => (
+          <details>
+            <summary data-testid="faq-question">{question}<span aria-hidden="true"></span></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section home-section" id="contato" aria-labelledby="contact-title" data-testid="contact">
+    <div class="site-container wrap contact-inner">
+      <div>
+        <h2 id="contact-title">{home.contact.heading}</h2>
+        {whatsappHref === null ? (
+          <>
+            <p class="contact-statement">Para conversar sobre armações e lentes, visite uma das nossas lojas no Boa Vista.</p>
+            <a class="home-button" href="#lojas">{home.hero.storesAction} <span aria-hidden="true">↗</span></a>
+          </>
+        ) : (
+          <>
+            <p class="contact-statement">{home.contact.body}</p>
+            <a class="home-button" href={whatsappHref}>{home.contact.whatsappAction} <span aria-hidden="true">↗</span></a>
+          </>
+        )}
+      </div>
+      <div class="photo-frame contact-photo">
+        <Image
+          src="/img/prova-de-armacao.webp"
+          width={800}
+          height={640}
+          alt="Retrato ilustrativo de mulher experimentando uma armação diante de um espelho"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  .layout-sample {
-    padding-block: clamp(calc(var(--space) * 5), 5vw, calc(var(--space) * 12));
-  }
-
-  .sample-panel {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-items: center;
-    min-block-size: clamp(calc(var(--space) * 60), 34vw, calc(var(--space) * 96));
-    overflow: hidden;
-    padding: clamp(calc(var(--space) * 5), 5vw, calc(var(--space) * 16));
-    border: 1px solid var(--color-rule);
-    border-radius: var(--radius-panel);
-    background: var(--color-paper);
-  }
-
-  .sample-text {
-    position: relative;
-    z-index: 1;
-  }
-
-  .sample-text p {
-    color: var(--color-brand);
-    font-size: var(--text-small);
-    font-weight: 750;
-  }
-
-  h1 {
-    max-inline-size: 10ch;
-    margin-block-start: calc(var(--space) * 3);
-    font-size: var(--text-display);
-    font-weight: 850;
-    letter-spacing: var(--tracking-display);
-    line-height: var(--leading-display);
-  }
-
-  .sample-art {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .sample-art::before,
-  .sample-art::after {
-    position: absolute;
-    inset-block-end: calc(-1 * calc(var(--space) * 24));
-    inset-inline-end: calc(-1 * calc(var(--space) * 16));
-    inline-size: clamp(calc(var(--space) * 48), 38vw, calc(var(--space) * 112));
-    aspect-ratio: 1;
-    border: 1px solid var(--color-rule);
-    border-radius: 50%;
-    background: var(--color-blush);
-    content: "";
-  }
-
-  .sample-art::after {
-    inset-block-end: calc(-1 * calc(var(--space) * 32));
-    inset-inline-end: calc(var(--space) * 7);
-    background: transparent;
-    border-color: var(--color-brand);
-  }
-</style>
