@@ -2,50 +2,88 @@
 import { whatsappHref } from "./whatsapp";
 
 interface Props {
+  /** Botão circular que acompanha a rolagem (um só, no BaseLayout). */
   floating?: boolean;
+  /** Link de texto discreto, para chamadas secundárias dentro das seções. */
+  subtle?: boolean;
+  label?: string;
   placement?: string;
 }
 
-const { floating = false, placement } = Astro.props;
+const { floating = false, subtle = false, label = "Fale no WhatsApp", placement } = Astro.props;
+const icon = "M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z";
+const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2.7-1.4l-2.6-1.5-1.1 1c-1.6-.8-3.1-2.1-3.9-3.8l.9-1.2-1.3-2.5Z";
 ---
 
 {whatsappHref !== null && (floating ? (
   <nav class="contact-fab" aria-label="Atendimento">
     <a class="whatsapp-link floating" href={whatsappHref} data-testid="whatsapp-action">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z" />
-        <path d="M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2.7-1.4l-2.6-1.5-1.1 1c-1.6-.8-3.1-2.1-3.9-3.8l.9-1.2-1.3-2.5Z" />
+        <path d={icon} /><path d={handset} />
       </svg>
-      <span class="fab-label">Fale no WhatsApp</span>
+      <span class="fab-label">{label}</span>
     </a>
   </nav>
+) : subtle ? (
+  <a class="whatsapp-subtle" href={whatsappHref} data-testid={`whatsapp-${placement}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d={icon} /><path d={handset} />
+    </svg>
+    <span>{label}</span>
+  </a>
 ) : (
   <a class="whatsapp-link" href={whatsappHref} data-testid={`whatsapp-${placement}`}>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-      <path d="M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z" />
-      <path d="M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2.7-1.4l-2.6-1.5-1.1 1c-1.6-.8-3.1-2.1-3.9-3.8l.9-1.2-1.3-2.5Z" />
-    </svg>
-    Fale no WhatsApp
+    {label}
+    <span class="whatsapp-badge" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d={icon} /><path d={handset} />
+      </svg>
+    </span>
   </a>
 ))}
 
 <style>
+  /* CTA principal: mesma forma, altura e ritmo dos .home-button, com o selo do ícone à direita. */
   .whatsapp-link {
     display: inline-flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    gap: .55rem;
-    min-block-size: var(--touch-target);
-    padding: .55rem 1.15rem;
-    border: 1px solid white;
+    gap: 1.25rem;
+    min-block-size: 3.25rem;
+    padding: .5rem .6rem .5rem 1.4rem;
+    border: 2px solid transparent;
     border-radius: 999px;
     background: var(--color-whatsapp);
     color: white;
-    font-weight: 750;
+    font-weight: 800;
     text-decoration: none;
   }
+  .whatsapp-badge {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 50%;
+    background: white;
+    color: var(--color-whatsapp);
+  }
   .whatsapp-link:hover { background: var(--color-whatsapp-hover); }
-  .whatsapp-link:focus-visible { outline-color: white; box-shadow: 0 0 0 .45rem var(--color-ink); }
+  .whatsapp-link:focus-visible { outline-color: white; box-shadow: 0 0 0 .35rem var(--color-ink); }
+
+  /* Chamada secundária: texto sublinhado com ícone, na cor do texto da seção. */
+  .whatsapp-subtle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-block-size: var(--touch-target);
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    text-decoration-thickness: 1px;
+  }
+  .whatsapp-subtle:hover { text-decoration-thickness: 2px; }
+
   /* Botão circular que acompanha a rolagem; o rótulo só aparece em hover ou foco, sem ocupar espaço. */
   .contact-fab {
     position: fixed;
@@ -56,10 +94,12 @@ const { floating = false, placement } = Astro.props;
   .floating {
     position: relative;
     box-sizing: border-box;
+    justify-content: center;
     inline-size: var(--fab-size);
     block-size: var(--fab-size);
+    min-block-size: 0;
     padding: 0;
-    border-width: 2px;
+    border-color: white;
     box-shadow: var(--shadow-control);
   }
   .floating:focus-visible { box-shadow: 0 0 0 .45rem var(--color-ink), var(--shadow-control); }
@@ -81,6 +121,8 @@ const { floating = false, placement } = Astro.props;
   .floating:focus-visible .fab-label { opacity: 1; transform: translate(0, -50%); }
   @media (prefers-reduced-motion: no-preference) {
     .whatsapp-link { transition: background-color var(--motion-fast); }
+    .whatsapp-badge { transition: transform 220ms ease-out; }
+    .whatsapp-link:not(.floating):is(:hover, :focus-visible) .whatsapp-badge { transform: scale(1.08); }
     .fab-label { transition: opacity var(--motion-fast), transform var(--motion-fast); }
   }
   @media print { .contact-fab { display: none; } }

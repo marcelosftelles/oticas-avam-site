@@ -79,6 +79,35 @@
   margin-block-start: 1.75rem;
 }
 
+/* Chamadas secundárias em texto, alinhadas na mesma linha de base. */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  margin-block-start: 1.75rem;
+}
+.link-row .profile-link { margin-block-start: 0; }
+.services .whatsapp-subtle { color: var(--color-whatsapp); }
+
+.hero-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch-target);
+  margin-block-start: 0.75rem;
+  color: var(--color-paper);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.hero-more:focus-visible { outline-color: var(--color-paper); }
+
+/* No celular, os dois CTAs do hero ocupam a largura toda e ficam alinhados. */
+@media (max-width: 41.99rem) {
+  .campaign .button-row { display: grid; }
+}
+
 .home-button {
   display: inline-flex;
   align-items: center;
