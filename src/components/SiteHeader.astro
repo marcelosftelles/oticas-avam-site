@@ -75,16 +75,14 @@ import BrandLogo from "./BrandLogo.astro";
 
   .directions-link {
     gap: calc(var(--space) * 2);
-    background: var(--color-brand);
-    color: var(--color-paper);
+    color: var(--color-brand-hover);
     font-weight: 800;
   }
 
   .directions-link:focus-visible { outline: 3px solid var(--color-ink); }
 
   .directions-link:hover {
-    background: var(--color-brand-hover);
-    text-decoration: none;
+    text-decoration: underline;
   }
 
   @media (width < 42rem) {

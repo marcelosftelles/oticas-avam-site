@@ -33,7 +33,7 @@
 
 .campaign h1 em {
   display: block;
-  color: var(--color-ink);
+  color: var(--color-paper);
   font-style: normal;
 }
 
@@ -145,10 +145,7 @@
 .campaign {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 85% 12%, #cf1613 0, transparent 52%),
-    radial-gradient(circle at 5% 100%, var(--color-brand-deep) 0, transparent 48%),
-    var(--color-brand);
+  background: var(--color-brand-hover);
   color: var(--color-paper);
   --lead: #fff;
 }
@@ -291,7 +288,9 @@
   gap: 0.75rem;
   min-block-size: var(--touch-target);
   margin-block-start: 1rem;
-  border-block-start: 2px solid var(--color-paper);
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
   font-weight: 800;
 }
 
@@ -307,7 +306,7 @@
 /* ---------- marcas ---------- */
 
 .brand-section {
-  background: var(--color-brand);
+  background: var(--color-brand-hover);
   color: var(--color-paper);
   --lead: #fff;
 }
@@ -583,7 +582,7 @@
     padding-block-start: calc(83px + clamp(2rem, 4vw, 4.5rem));
     align-content: center;
   }
-  .visit-heading .home-lead { margin-block-start: 0; }
+  .visit-heading .home-lead { margin-block-start: 0; max-inline-size: none; }
+  .faq { align-items: stretch; }
 }
-.campaign-copy { background: var(--color-brand); padding: clamp(1rem, 2vw, 2rem); border-radius: var(--radius-panel); }
 .visit { background: var(--color-ink); }
