@@ -1,0 +1,77 @@
+[
+  {
+    "id": "manoel-borba-33",
+    "name": "Óticas AVAM",
+    "address": {
+      "street": "Av. Manoel Borba",
+      "number": "33",
+      "complement": "",
+      "neighborhood": "Boa Vista",
+      "city": "Recife",
+      "state": "PE",
+      "postalCode": null
+    },
+    "phone": null,
+    "whatsapp": null,
+    "hours": {
+      "monday": null,
+      "tuesday": null,
+      "wednesday": null,
+      "thursday": null,
+      "friday": null,
+      "saturday": null,
+      "sunday": null
+    },
+    "coordinates": null
+  },
+  {
+    "id": "dom-bosco-859",
+    "name": "Óticas AVAM",
+    "address": {
+      "street": "R. Dom Bôsco",
+      "number": "859",
+      "complement": "",
+      "neighborhood": "Boa Vista",
+      "city": "Recife",
+      "state": "PE",
+      "postalCode": null
+    },
+    "phone": null,
+    "whatsapp": null,
+    "hours": {
+      "monday": null,
+      "tuesday": null,
+      "wednesday": null,
+      "thursday": null,
+      "friday": null,
+      "saturday": null,
+      "sunday": null
+    },
+    "coordinates": null
+  },
+  {
+    "id": "imperatriz-134-loja-2",
+    "name": "Óticas AVAM",
+    "address": {
+      "street": "R. Imperatriz Tereza Cristina",
+      "number": "134",
+      "complement": "loja 2",
+      "neighborhood": "Boa Vista",
+      "city": "Recife",
+      "state": "PE",
+      "postalCode": null
+    },
+    "phone": null,
+    "whatsapp": null,
+    "hours": {
+      "monday": null,
+      "tuesday": null,
+      "wednesday": null,
+      "thursday": null,
+      "friday": null,
+      "saturday": null,
+      "sunday": null
+    },
+    "coordinates": null
+  }
+]

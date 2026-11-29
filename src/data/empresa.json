@@ -1,0 +1,27 @@
+{
+  "name": "Óticas AVAM",
+  "contacts": {
+    "whatsapp": {
+      "number": null,
+      "placeholder": "(DDD) XXXXX-XXXX (PENDENTE)"
+    }
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/oticasavam/",
+    "tiktok": "https://www.tiktok.com/@oticasavam"
+  },
+  "brands": {
+    "confirmed": [
+      "Ray-Ban",
+      "Zeiss",
+      "Oakley",
+      "Varilux / Essilor",
+      "Hoya / Transitions"
+    ],
+    "additional": null
+  },
+  "legal": {
+    "cnpj": "02.860.894/0001-15",
+    "legalName": null
+  }
+}
