@@ -1,15 +1,13 @@
 ---
 import { company } from "../data";
 
-// Chamada para o perfil da AVAM, sem integração: o fundo é um print da grade pública do perfil (29/11/2026),
-// recortado sem a barra do Instagram e sem números do perfil, em cinza e com desfoque leve; o vermelho vem do CSS.
+// O fundo usa a faixa de fotos da primeira linha da captura de 29/11/2026, sem as legendas.
 const profileUrl = company.social.instagram;
 const handle = `@${new URL(profileUrl).pathname.split("/").filter(Boolean)[0]}`;
 
-// PROVISÓRIO: aguarda revisão do SEO via Orquestrador. O título repete a chamada que já está na seção Sobre.
 const copy = {
-  heading: "Acompanhe a AVAM no Instagram",
-  body: "Veja as novidades das lojas no perfil oficial.",
+  heading: "AVAM no Instagram",
+  body: "Veja as publicações da AVAM no perfil oficial.",
   action: "Abrir o Instagram",
 };
 ---
@@ -21,7 +19,7 @@ const copy = {
     srcset="/img/instagram-grade-640.webp 640w, /img/instagram-grade-1280.webp 1280w"
     sizes="100vw"
     width="1280"
-    height="1217"
+    height="400"
     alt=""
     loading="lazy"
     decoding="async"
@@ -62,7 +60,7 @@ const copy = {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    object-position: 50% 30%;
+    object-position: left 30%;
     mix-blend-mode: multiply;
     opacity: 0.85;
   }
