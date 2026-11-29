@@ -7,10 +7,16 @@ import "../styles/global.css";
 
 interface Props {
   title: string;
+  description?: string;
+  path?: string;
+  image?: string;
   privacyHref?: string | undefined;
 }
 
 const { title, privacyHref } = Astro.props;
+
+// Temporário: desativar somente após o Celo aprovar o lançamento.
+const blockIndexing = true;
 
 // PENDENTE: substituir pelo número oficial (55 + DDD + número, só dígitos) de src/data/.
 const whatsappNumber = "";
@@ -21,6 +27,7 @@ const whatsappNumber = "";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {blockIndexing && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <slot name="head" />
