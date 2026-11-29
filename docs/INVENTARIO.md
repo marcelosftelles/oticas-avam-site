@@ -94,8 +94,8 @@ Fontes: Google Maps (busca "Óticas Avam Recife"), [Instagram](https://www.insta
 6. **História** da AVAM (desde quando existe, o que a diferencia).
 7. **Fotos:** lojas, fachada, equipe e produtos (enviar para `materiais/`).
 8. **Logo em SVG** ou o arquivo original de quem criou a logo.
-9. **CNPJ e razão social** a exibir no rodapé.
-10. **Formulário de contato:** e-mail que recebe as mensagens.
+9. ~~CNPJ a exibir no rodapé~~: decidido, 02.860.894/0001-15 (razão social ainda a confirmar).
+10. ~~Formulário de contato~~: decidido, não haverá formulário; contato só por WhatsApp.
 11. **Domínio:** se já existe (exemplo: oticasavam.com.br) e quem tem acesso.
 12. **Perfil da Empresa no Google:** quem administra as fichas (é o fator mais forte da busca local).
 13. **Conta na Vercel:** usar uma existente ou criar uma nova (criação só com aprovação).
