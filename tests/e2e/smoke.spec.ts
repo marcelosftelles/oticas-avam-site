@@ -29,6 +29,17 @@ for (const url of pages) {
   });
 }
 
+test("favicon declarado ou /favicon.ico existe", async ({ page, request }) => {
+  // Sem favicon o navegador pede /favicon.ico, recebe 404 e o Lighthouse registra
+  // "errors-in-console", derrubando as Boas práticas.
+  await page.goto(pages[0]);
+  const declared = await page.locator('link[rel~="icon"]').count();
+  if (declared === 0) {
+    const response = await request.get("/favicon.ico");
+    expect(response.status(), "sem <link rel=icon> e /favicon.ico responde 404").toBe(200);
+  }
+});
+
 test("rota inexistente responde 404", async ({ request }) => {
   const response = await request.get("/__rota-que-nao-existe__");
   expect(response.status()).toBe(404);
