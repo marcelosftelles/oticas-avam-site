@@ -53,14 +53,25 @@ export function readRepoFile(relative: string): string | null {
 }
 
 /**
- * Ativação automática por artefato: o teste só roda quando o dono entrega o
- * arquivo. O motivo do skip aparece no relatório e no resumo do CI.
+ * URL do site (`site` em astro.config.mjs), ou `null` enquanto o domínio é PENDENTE.
+ * Comentários são ignorados, para que um "site:" escrito num comentário não conte.
  */
-export const artifacts = {
-  /** `site` definido em astro.config.* (domínio do Celo). */
-  siteConfigured: /\bsite\s*:/.test(readRepoFile("astro.config.mjs") ?? ""),
-  robots: existsSync(path.join(distDir, "robots.txt")),
-  sitemap:
-    existsSync(path.join(distDir, "sitemap-index.xml")) ||
-    existsSync(path.join(distDir, "sitemap.xml")),
-};
+function readSiteUrl(): string | null {
+  const source = readRepoFile("astro.config.mjs");
+  if (!source) return null;
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
+  const match = code.match(/\bsite\s*:\s*(["'`])(https?:\/\/[^"'`]+)\1/);
+  return match ? match[2] : null;
+}
+
+/** Ativação automática: canonical, og:url, robots e sitemap dependem do `site`. */
+export const siteUrl = readSiteUrl();
+
+export const NO_SITE_REASON =
+  "PENDENTE: `site` não definido em astro.config.mjs (domínio do Celo). Canonical, og:url, robots.txt e sitemap NÃO foram avaliados.";
+
+/** URL canônica esperada de uma página: `site` + caminho. */
+export function expectedCanonical(urlPath: string): string {
+  if (!siteUrl) throw new Error("expectedCanonical exige `site` definido");
+  return new URL(urlPath, siteUrl).href;
+}

@@ -30,6 +30,15 @@ test.describe("Contato (issue #16, sem formulário)", () => {
   test.fixme("botão de WhatsApp usa o número de src/data/ e abre em nova aba", async () => {});
 });
 
+test.describe("JSON-LD e NAP (issues #9 e #6)", () => {
+  test.fixme("exatamente 1 Organization e 1 Optician por loja ativa (3 hoje)", async () => {
+    // Lê src/data/lojas.json (decisão 6 do Celo) e conta os blocos JSON-LD da página.
+  });
+  test.fixme("nome, endereço e telefone do JSON-LD e da página iguais a src/data/lojas.json", async () => {});
+  test.fixme("sem AggregateRating sem fonte confirmada pelo Celo", async () => {});
+  test.fixme("FAQPage só existe se houver FAQ confirmado na página", async () => {});
+});
+
 test.describe("Regressão visual", () => {
   test.fixme("toHaveScreenshot das seções em mobile e desktop", async () => {
     // As linhas de base só podem ser geradas depois que o Celo aprovar a direção visual (#10).

@@ -12,7 +12,7 @@ for (const url of pages) {
     const response = await page.goto(url, { waitUntil: "load" });
     expect(response?.status(), "status HTTP").toBe(200);
 
-    await expect(page.locator("html")).toHaveAttribute("lang", /^pt(-BR)?$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.getByRole("main")).toBeVisible();
 
     // Sem rolagem horizontal no viewport do projeto (390 px ou 1280 px).

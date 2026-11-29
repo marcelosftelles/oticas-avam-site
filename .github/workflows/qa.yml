@@ -65,6 +65,12 @@ jobs:
           echo "page_count=$count" >> "$GITHUB_OUTPUT"
           if [ "$count" -gt 0 ]; then echo "has_pages=true" >> "$GITHUB_OUTPUT"; else echo "has_pages=false" >> "$GITHUB_OUTPUT"; fi
           echo "Páginas geradas: $count"
+          # Evita falso verde: há páginas no código, mas o build contou 0.
+          src_count=$(find src/pages -type f \( -name '*.astro' -o -name '*.md' -o -name '*.mdx' -o -name '*.html' \) ! -path '*/_*' 2>/dev/null | wc -l | tr -d ' ')
+          if [ "$count" -eq 0 ] && [ "$src_count" -gt 0 ]; then
+            echo "::error::src/pages tem $src_count página(s), mas o build gerou 0. Verifique a contagem ou o build."
+            exit 1
+          fi
       - name: Guardar o build
         if: steps.pages.outputs.has_pages == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

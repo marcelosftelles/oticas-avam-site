@@ -28,5 +28,9 @@ for (const path of ["/", "/__rota-que-nao-existe__"]) {
     expect(headers["content-security-policy"] ?? "", "CSP sem unsafe-eval").not.toContain(
       "unsafe-eval",
     );
+    // Só na URL de produção (PRODUCTION=1): o preview da Vercel tem noindex por padrão.
+    if (process.env.PRODUCTION === "1") {
+      expect(headers["x-robots-tag"] ?? "", "produção com noindex").not.toMatch(/noindex/i);
+    }
   });
 }
