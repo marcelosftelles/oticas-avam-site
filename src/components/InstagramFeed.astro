@@ -1,0 +1,74 @@
+---
+import { getInstagramFeed } from "../data/instagram";
+
+// Versão mínima e acessível; o Frontend refina o visual. Dados e contrato: docs/instagram/feed.md.
+const feed = getInstagramFeed();
+const hasPosts = feed.status === "ok";
+---
+
+<section class="instagram home-section" id="instagram" aria-labelledby="instagram-title" data-testid="instagram">
+  <div class="site-container wrap instagram-inner">
+    <h2 id="instagram-title">No Instagram</h2>
+    {hasPosts ? (
+      <ul class="instagram-grid">
+        {feed.posts.map((post) => (
+          <li>
+            <a href={post.permalink} target="_blank" rel="noopener noreferrer" data-testid="instagram-post">
+              <img
+                src={post.image.src}
+                width={post.image.width}
+                height={post.image.height}
+                alt={post.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="visually-hidden">(abre o Instagram em nova aba)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="instagram-lead">Acompanhe as novidades da AVAM no Instagram.</p>
+    )}
+    <a class="instagram-follow" href={feed.profileUrl} target="_blank" rel="noopener noreferrer" data-testid="instagram-follow">
+      Siga no Instagram <span class="visually-hidden">{feed.handle} (abre em nova aba)</span> <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .instagram-inner { display: grid; gap: 1.5rem; }
+  .instagram-lead { color: var(--color-muted); }
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .instagram-grid a { display: block; border-radius: var(--radius-control); overflow: hidden; }
+  .instagram-grid img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; }
+  .instagram-follow {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: var(--touch-target);
+    padding: 0.5rem 1.4rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: var(--color-paper);
+    font-weight: 800;
+  }
+  .instagram-follow:hover { background: var(--color-brand-hover); }
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
