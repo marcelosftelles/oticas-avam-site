@@ -321,25 +321,42 @@
   align-items: center;
 }
 
-.brand-list {
+.brand-logos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
   margin-block-start: 1.75rem;
 }
 
-.brand-list li {
+.brand-logo {
   display: grid;
-  min-block-size: 3.5rem;
+  min-block-size: 5.5rem;
   place-items: center;
-  padding: 0.5rem 0.9rem;
-  border: 2px solid var(--color-paper);
-  border-radius: 999px;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-editorial);
   font-weight: 800;
   text-align: center;
   text-transform: uppercase;
 }
+
+.brand-logo-dark {
+  background: var(--color-ink);
+}
+
+.brand-logo img {
+  inline-size: min(var(--logo-w, 7rem), 100%);
+  block-size: auto;
+}
+
+.logo-rayban { --logo-w: 7rem; }
+.logo-zeiss { --logo-w: 3.75rem; }
+.logo-oakley { --logo-w: 7.5rem; }
+.logo-varilux { --logo-w: 7.5rem; }
+.logo-hoya { --logo-w: 7rem; }
+.logo-transitions { --logo-w: 8rem; }
 
 .brand-photo,
 .contact-photo,
@@ -511,7 +528,7 @@
   }
 
   .visit-list a span,
-  .brand-list li,
+  .brand-logo,
   .poster,
   .photo-frame img,
   .poster-image img {
@@ -528,9 +545,7 @@
     transform: translateY(2px);
   }
 
-  .brand-list li:hover {
-    background: var(--color-paper);
-    color: var(--color-brand);
+  .brand-logo:hover {
     transform: translateY(-3px);
   }
 
@@ -565,8 +580,6 @@
 .profile-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; color: var(--color-brand-hover); text-decoration: underline; font-weight: 700; }
 .campaign-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, #17050642); }
 .visit { background: linear-gradient(135deg, var(--color-ink), #3a080b); }
-.brand-list { grid-template-columns: none; gap: 0; }
-.brand-list li { display: flex; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding-inline: 0; }
 @media (max-width: 41.99rem) {
   .home-section { min-block-size: calc(100svh - 111px); }
   .about-photo { aspect-ratio: 1; }
