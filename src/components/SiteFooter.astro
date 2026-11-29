@@ -64,7 +64,7 @@ const { privacyHref } = Astro.props;
     </div>
 
     <div class="footer-bottom">
-      <p>CNPJ {company.legal.cnpj}</p>
+      <p>{company.legal.legalName !== null && <>{company.legal.legalName} · </>}CNPJ {company.legal.cnpj}</p>
       <ul class="footer-links" data-testid="footer-links">
         {privacyHref && <li><a href={privacyHref}>Política de privacidade</a></li>}
       </ul>
