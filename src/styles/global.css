@@ -2,8 +2,22 @@
 @import "./tokens.css";
 
 @layer base {
+  /* Âncoras param abaixo do cabeçalho fixo (mais alto no celular, onde ele tem duas linhas). */
   [id] {
-    scroll-margin-block-start: 6rem;
+    scroll-margin-block-start: 7.5rem;
+  }
+
+  @media (width >= 42rem) {
+    [id] {
+      scroll-margin-block-start: 6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Rolagem suave para âncoras clicadas; com foco de teclado visível, a rolagem fica imediata. */
+    html:not(:has(:focus-visible)) {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

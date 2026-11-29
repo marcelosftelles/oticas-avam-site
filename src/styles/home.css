@@ -573,6 +573,28 @@
   .poster:nth-child(2):hover {
     transform: translateY(-6px);
   }
+
+  /* Cards: elevação e zoom leve da foto em hover; mesma resposta no foco dos links internos. */
+  .poster,
+  .faq details {
+    transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+  }
+
+  .poster:is(:hover, :focus-within) {
+    box-shadow: 0 1.25rem 2.5rem #17050633;
+  }
+
+  .poster-image img {
+    transition: scale 400ms ease-out;
+  }
+
+  .poster:is(:hover, :focus-within) .poster-image img {
+    scale: 1.04;
+  }
+
+  .faq details:hover {
+    transform: translateX(4px);
+  }
 }
 
 
@@ -582,12 +604,33 @@
 }
 
 
+@keyframes reveal {
+  from { opacity: 0; translate: 0 1.5rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
 @supports (animation-timeline: view()) {
+  :root { --timeline-view: view(); }
+
   @media (prefers-reduced-motion: no-preference) {
     /* Parallax leve nas imagens e barra de progresso, só com transform. */
+    /* A timeline vai por variável: o minificador do build juntaria animation e animation-timeline num shorthand inválido. */
     .parallax img {
       animation: drift linear both;
-      animation-timeline: view();
+      animation-timeline: var(--timeline-view);
+    }
+
+    /* Entrada das seções ao rolar: opacidade e translate curto, sem tocar no layout.
+       Sem suporte a view(), o conteúdo aparece direto. */
+    .home-section :is(h2, .home-lead, .poster, .visit-list > li, .brand-logos > li, .photo-frame, .faq details, .contact-statement, .link-row, .button-row) {
+      animation: reveal linear both;
+      animation-timeline: var(--timeline-view);
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Um controle focado nunca fica translúcido, mesmo na borda da tela. */
+    .home-section :is(.poster, .visit-list > li, .brand-logos > li, .faq details, .link-row, .button-row):focus-within {
+      animation: none;
     }
 
 
@@ -636,3 +679,77 @@
   .faq { align-items: stretch; }
 }
 .visit { background: var(--color-ink); }
+
+/* ---------- acabamento: texturas temáticas, vinheta e ritmo de fundos ---------- */
+
+/* Padrões em linha fina: SVG embutido (menos de 2 KB cada), sem requisição extra, para não atrasar a primeira pintura. */
+:root {
+  --padrao-armacao-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='0.065' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='70' cy='40' r='26'/%3E%3Ccircle cx='70' cy='40' r='19' opacity='.55'/%3E%3Ccircle cx='130' cy='40' r='26'/%3E%3Ccircle cx='130' cy='40' r='19' opacity='.55'/%3E%3Cpath d='M96 36q4-5 8 0'/%3E%3Cpath d='M44 32l-22-6M156 32l22-6'/%3E%3Ccircle cx='190' cy='120' r='26'/%3E%3Ccircle cx='190' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='250' cy='120' r='26'/%3E%3Ccircle cx='250' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M216 116q4-5 8 0'/%3E%3Cpath d='M164 112l-22-6M276 112l22-6'/%3E%3Ccircle cx='-50' cy='120' r='26'/%3E%3Ccircle cx='-50' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='10' cy='120' r='26'/%3E%3Ccircle cx='10' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M-24 116q4-5 8 0'/%3E%3Cpath d='M-76 112l-22-6M36 112l22-6'/%3E%3C/g%3E%3C/svg%3E");
+  --padrao-armacao-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='none' stroke='%238f0000' stroke-opacity='0.045' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='70' cy='40' r='26'/%3E%3Ccircle cx='70' cy='40' r='19' opacity='.55'/%3E%3Ccircle cx='130' cy='40' r='26'/%3E%3Ccircle cx='130' cy='40' r='19' opacity='.55'/%3E%3Cpath d='M96 36q4-5 8 0'/%3E%3Cpath d='M44 32l-22-6M156 32l22-6'/%3E%3Ccircle cx='190' cy='120' r='26'/%3E%3Ccircle cx='190' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='250' cy='120' r='26'/%3E%3Ccircle cx='250' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M216 116q4-5 8 0'/%3E%3Cpath d='M164 112l-22-6M276 112l22-6'/%3E%3Ccircle cx='-50' cy='120' r='26'/%3E%3Ccircle cx='-50' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='10' cy='120' r='26'/%3E%3Ccircle cx='10' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M-24 116q4-5 8 0'/%3E%3Cpath d='M-76 112l-22-6M36 112l22-6'/%3E%3C/g%3E%3C/svg%3E");
+  --padrao-aneis-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='0.09' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='300' cy='300' r='48'/%3E%3Ccircle cx='300' cy='300' r='84'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='156'/%3E%3Ccircle cx='300' cy='300' r='192'/%3E%3Ccircle cx='300' cy='300' r='228'/%3E%3Ccircle cx='300' cy='300' r='264'/%3E%3Cpath d='M300 14v-10' transform='rotate(0 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(15 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(30 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(45 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(60 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(75 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(90 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(105 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(120 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(135 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(150 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(165 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(180 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(195 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(210 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(225 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(240 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(255 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(270 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(285 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(300 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(315 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(330 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(345 300 300)'/%3E%3C/g%3E%3C/svg%3E");
+  --padrao-aneis-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%238f0000' stroke-opacity='0.08' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='300' cy='300' r='48'/%3E%3Ccircle cx='300' cy='300' r='84'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='156'/%3E%3Ccircle cx='300' cy='300' r='192'/%3E%3Ccircle cx='300' cy='300' r='228'/%3E%3Ccircle cx='300' cy='300' r='264'/%3E%3Cpath d='M300 14v-10' transform='rotate(0 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(15 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(30 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(45 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(60 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(75 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(90 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(105 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(120 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(135 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(150 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(165 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(180 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(195 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(210 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(225 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(240 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(255 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(270 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(285 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(300 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(315 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(330 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(345 300 300)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Camadas de fundo: ficam abaixo do conteúdo e não mudam o contraste do texto. */
+.campaign {
+  background:
+    radial-gradient(120% 95% at 50% 40%, transparent 58%, #1705063d 100%),
+    var(--padrao-aneis-claro) no-repeat right -12% top -34% / min(85vw, 760px) auto,
+    var(--padrao-armacao-claro) center / 240px 160px,
+    var(--color-brand-hover);
+}
+
+.services {
+  background:
+    var(--padrao-aneis-escuro) no-repeat left -14% bottom -38% / min(80vw, 700px) auto,
+    var(--padrao-armacao-escuro) center / 240px 160px,
+    var(--color-cream);
+}
+
+.visit {
+  background:
+    radial-gradient(130% 100% at 50% 30%, transparent 55%, #00000052 100%),
+    var(--padrao-aneis-claro) no-repeat right -16% bottom -42% / min(85vw, 760px) auto,
+    var(--padrao-armacao-claro) center / 240px 160px,
+    var(--color-ink);
+}
+
+.brand-section {
+  background:
+    radial-gradient(120% 95% at 50% 45%, transparent 58%, #1705063d 100%),
+    var(--padrao-aneis-claro) no-repeat left -18% top -40% / min(80vw, 700px) auto,
+    var(--padrao-armacao-claro) center / 240px 160px,
+    var(--color-brand-hover);
+}
+
+.about-section {
+  background:
+    var(--padrao-aneis-escuro) no-repeat right -16% top -30% / min(75vw, 640px) auto,
+    var(--color-paper);
+}
+
+.faq-section {
+  background:
+    var(--padrao-armacao-escuro) center / 240px 160px,
+    var(--color-blush);
+}
+
+.contact-section {
+  background:
+    radial-gradient(120% 95% at 50% 40%, transparent 58%, #1705063d 100%),
+    var(--padrao-aneis-claro) no-repeat right -14% bottom -40% / min(85vw, 760px) auto,
+    var(--padrao-armacao-claro) center / 240px 160px,
+    var(--color-brand);
+}
+
+/* Vinheta nas fotos do hero: escurece as bordas e funde a foto com o vermelho. */
+.campaign-media::after {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 46%, #17050666 100%),
+    linear-gradient(180deg, transparent 72%, #17050640);
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+}
+
+@media print {
+  .campaign, .services, .visit, .brand-section, .about-section, .faq-section, .contact-section { background-image: none; }
+}

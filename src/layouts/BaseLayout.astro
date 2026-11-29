@@ -77,25 +77,56 @@ const blockIndexing = true;
     <SiteFooter privacyHref={privacyHref} />
     <WhatsAppAction floating />
     <script>
-      // O foco por Tab não pode deixar um controle sob o botão flutuante: rola o documento o necessário.
+      // O foco por Tab não pode deixar um controle sob o botão flutuante nem fora da tela: rola o documento o necessário.
       const fab = document.querySelector<HTMLElement>(".contact-fab");
-      if (fab) {
-        let tabbing = false;
-        document.addEventListener("keydown", ({ key }) => {
-          tabbing = key === "Tab";
-          setTimeout(() => { tabbing = false; });
-        }, true);
-        document.addEventListener("focusin", ({ target }) => {
-          if (!tabbing || !(target instanceof HTMLElement) || fab.contains(target)) return;
-          const box = target.getBoundingClientRect();
-          const area = fab.getBoundingClientRect();
-          if (box.right <= area.left || box.left >= area.right || box.top >= area.bottom) return;
-          const style = getComputedStyle(target);
-          const ring = Math.max(0, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)) || 0;
-          const overlap = box.bottom + ring - area.top;
-          if (overlap > 0) window.scrollBy({ top: Math.ceil(Math.min(overlap, Math.max(box.top, 0))), behavior: "instant" });
+      const reveal = (target: Element | null) => {
+        if (!fab || !(target instanceof HTMLElement) || target === document.body || fab.contains(target)) return;
+        const box = target.getBoundingClientRect();
+        const area = fab.getBoundingClientRect();
+        const covers = box.right > area.left && box.left < area.right && box.top < area.bottom;
+        const style = getComputedStyle(target);
+        const ring = Math.max(0, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)) || 0;
+        // Iframes (mapas) não recebem a rolagem automática do foco em todos os motores.
+        const limit = covers ? area.top : innerHeight;
+        const overlap = box.bottom + ring - limit;
+        if (overlap > 0) window.scrollBy({ top: Math.ceil(Math.min(overlap, Math.max(box.top, 0))), behavior: "instant" });
+      };
+      // Último foco conhecido, para reconhecer a saída de um mapa por Tab (o teclado estava dentro do iframe).
+      let tabbing = false;
+      let lastFocus: Element | null = null;
+      document.addEventListener("keydown", ({ key }) => {
+        tabbing = key === "Tab";
+        setTimeout(() => {
+          // O foco num iframe (mapa) não dispara focusin aqui: confere depois que o Tab termina.
+          const active = document.activeElement;
+          if (tabbing && active instanceof HTMLIFrameElement) {
+            lastFocus = active;
+            reveal(active);
+            // O conteúdo do mapa pode rolar a página de novo ao receber o foco: confere outra vez em seguida.
+            requestAnimationFrame(() => reveal(active));
+            setTimeout(() => reveal(active), 250);
+          }
+          tabbing = false;
         });
-      }
+      }, true);
+      // Com o foco dentro de um mapa, a página não vê o teclado: o botão flutuante se esconde até o foco voltar.
+      window.addEventListener("blur", () => {
+        setTimeout(() => {
+          if (!(document.activeElement instanceof HTMLIFrameElement)) return;
+          lastFocus = document.activeElement;
+          document.documentElement.classList.add("is-map-focus");
+        });
+      });
+      window.addEventListener("focus", () => document.documentElement.classList.remove("is-map-focus"));
+      document.addEventListener("focusin", ({ target }) => {
+        const fromFrame = lastFocus instanceof HTMLIFrameElement;
+        lastFocus = target as Element;
+        if (!tabbing && !fromFrame) return;
+        // O WebKit rola até o foco só depois do focusin: confere de novo no quadro seguinte.
+        const focused = lastFocus;
+        reveal(focused);
+        requestAnimationFrame(() => reveal(focused));
+      });
     </script>
   </body>
 </html>
