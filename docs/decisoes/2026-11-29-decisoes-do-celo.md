@@ -1,0 +1,11 @@
+# Decisões do Celo: 29/11/2026
+
+Registradas pelo Orquestrador a partir do chat com o Celo. Continua a numeração de `2026-11-28-decisoes-do-celo.md`.
+
+| # | Decisão | Impacto |
+|---|---|---|
+| 12 | Merge do PR #34 em `main` antes do domínio oficial. Produção fica pública em `*.vercel.app`, com `noindex, nofollow`. | Lançamento indexável só com domínio, conteúdo real e liberação do Celo. |
+| 13 | Domínio oficial ainda não definido. | `site` do Astro, canonical, 301, `robots.txt` e sitemap continuam `PENDENTE` (#9). |
+| 14 | WhatsApp do site: +55 81 8685-7441. | `src/data/` (#6), #16. Número com 8 dígitos após o DDD, conferir que o link `wa.me` abre a conversa certa. |
+| 15 | Feed automático do Instagram @oticasavam pela API oficial da Meta. | Issue #47. Exceção à proibição de feed em `docs/security/REQUISITOS.md` §2: só no build ou no servidor, imagens no próprio site, nenhum script da Meta na página, token em variável de ambiente. O Celo cria a conta profissional e o app na Meta. |
+| 16 | Prioridade: marcas com logos (#13), lojas com mapa (#14), botão flutuante e chamadas de WhatsApp (#16), Instagram (#47). | Distribuídas em 29/11/2026. |
