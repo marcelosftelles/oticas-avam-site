@@ -21,7 +21,24 @@ const { label, src } = Astro.props;
 <script>
   // A origem só entra quando a seção chega perto da tela, para não pedir nada ao Google na primeira dobra.
   const frames = document.querySelectorAll<HTMLIFrameElement>("iframe[data-src]");
-  const load = (frame: HTMLIFrameElement) => { frame.src = frame.dataset.src!; frame.removeAttribute("data-src"); };
+  // Só o mapa incorporado do Google entra; qualquer outra origem ou caminho remove o iframe e deixa o "Como chegar".
+  const isGoogleEmbed = (value: string | undefined) => {
+    try {
+      const url = new URL(value ?? "");
+      return url.protocol === "https:" && url.hostname === "www.google.com" && url.pathname.startsWith("/maps/embed");
+    } catch {
+      return false;
+    }
+  };
+  const load = (frame: HTMLIFrameElement) => {
+    const source = frame.dataset.src;
+    if (isGoogleEmbed(source)) {
+      frame.src = source!;
+      frame.removeAttribute("data-src");
+    } else {
+      frame.closest(".store-map")?.remove();
+    }
+  };
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
