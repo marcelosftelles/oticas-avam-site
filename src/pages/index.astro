@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
 import InstagramFeed from "../components/InstagramFeed.astro";
 import { locations } from "../components/StoreLocations";
@@ -30,6 +31,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
   socialDescription="Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em 3 lojas no Boa Vista, Recife."
   place
 >
+  <StructuredData slot="head" />
 
   <section class="campaign" aria-labelledby="hero-title" data-testid="hero">
     <div class="site-container wrap campaign-inner">

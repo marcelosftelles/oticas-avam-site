@@ -16,8 +16,6 @@ export const brandLogos: Record<string, BrandLogo[]> = {
   "Varilux / Essilor": [
     { name: "Varilux, uma marca Essilor", src: "/img/marcas/varilux.webp", width: 480, height: 177, id: "varilux" },
   ],
-  "Hoya / Transitions": [
-    { name: "Hoya", src: "/img/marcas/hoya.svg", width: 124, height: 28, id: "hoya", onDark: true },
-    { name: "Transitions", src: "/img/marcas/transitions.webp", width: 480, height: 128, id: "transitions" },
-  ],
+  Hoya: [{ name: "Hoya", src: "/img/marcas/hoya.svg", width: 124, height: 28, id: "hoya", onDark: true }],
+  Transitions: [{ name: "Transitions", src: "/img/marcas/transitions.webp", width: 480, height: 128, id: "transitions" }],
 };
