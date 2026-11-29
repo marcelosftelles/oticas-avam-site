@@ -1,15 +1,15 @@
 export const home = {
   hero: {
-    heading: "Ótica em Recife",
+    heading: "Ótica em Recife: óculos de grau e de sol",
     lead: "Óculos de grau e de sol em três lojas no Boa Vista.",
     storesAction: "Ver endereços",
   },
   about: {
-    heading: "Sobre a AVAM",
-    body: "Em uma visita à AVAM, você pode comparar armações no rosto antes de escolher a sua.",
+    heading: "Sobre a Óticas AVAM",
+    body: "São três lojas da AVAM no Boa Vista, Recife. Os endereços e as marcas confirmadas estão nesta página.",
   },
   services: {
-    heading: "Óculos e lentes",
+    heading: "Óculos de grau, óculos de sol e lentes",
     items: [
       {
         heading: "Óculos de grau",
@@ -26,8 +26,8 @@ export const home = {
     ],
   },
   brands: {
-    heading: "Marcas de armações e lentes",
-    body: "Se você procura um modelo específico, consulte a disponibilidade antes de ir à loja.",
+    heading: "Marcas que trabalhamos",
+    body: "A AVAM trabalha com Ray-Ban, Zeiss, Oakley, Varilux / Essilor e Hoya / Transitions.",
   },
   stores: {
     heading: "Nossas lojas no Boa Vista, Recife",
@@ -92,7 +92,7 @@ export const home = {
     ],
   },
   contact: {
-    heading: "Contato pelo WhatsApp",
+    heading: "Fale com a Óticas AVAM",
     body: "Mande sua dúvida sobre armações, lentes ou a unidade que você pretende visitar.",
     whatsappAction: "Chamar a AVAM no WhatsApp",
   },
