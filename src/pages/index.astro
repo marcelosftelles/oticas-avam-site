@@ -5,6 +5,7 @@ import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
 import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
+import InstagramCall from "../components/InstagramCall.astro";
 import { brandLogos } from "../components/brandLogos";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
@@ -184,6 +185,8 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
       </div>
     </div>
   </section>
+
+  <InstagramCall />
 
   <section class="contact-section home-section" id="contato" aria-labelledby="contact-title" data-testid="contact">
     <div class="site-container wrap contact-inner">

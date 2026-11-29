@@ -1,0 +1,147 @@
+---
+import { company } from "../data";
+
+// Chamada para o perfil da AVAM, sem integração: o fundo é um print da grade pública do perfil (29/11/2026),
+// recortado sem a barra do Instagram e sem números do perfil, em cinza e com desfoque leve; o vermelho vem do CSS.
+const profileUrl = company.social.instagram;
+const handle = `@${new URL(profileUrl).pathname.split("/").filter(Boolean)[0]}`;
+
+// PROVISÓRIO: aguarda revisão do SEO via Orquestrador. O título repete a chamada que já está na seção Sobre.
+const copy = {
+  heading: "Acompanhe a AVAM no Instagram",
+  body: "Veja as novidades das lojas no perfil oficial.",
+  action: "Abrir o Instagram",
+};
+---
+
+<section class="instagram-call" id="instagram" aria-labelledby="instagram-title" data-testid="instagram">
+  <img
+    class="instagram-bg"
+    src="/img/instagram-grade-1280.webp"
+    srcset="/img/instagram-grade-640.webp 640w, /img/instagram-grade-1280.webp 1280w"
+    sizes="100vw"
+    width="1280"
+    height="1217"
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="site-container wrap instagram-inner">
+    <svg class="instagram-glyph" viewBox="0 0 24 24" width="64" height="64" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.4" />
+      <circle class="glyph-dot" cx="17.6" cy="6.4" r="1.25" />
+    </svg>
+    <p class="instagram-handle">{handle}</p>
+    <h2 id="instagram-title">{copy.heading}</h2>
+    <p class="instagram-body">{copy.body}</p>
+    <a class="instagram-action" href={profileUrl} target="_blank" rel="noopener noreferrer" data-testid="instagram-follow">
+      {copy.action} <span class="sr-only">{handle} (abre em nova aba)</span>
+      <span class="instagram-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Fundo: print em cinza multiplicado sobre o vermelho da marca. O multiply só escurece, então o texto branco
+     fica com contraste igual ou maior que sobre o vermelho puro (7,2:1). */
+  .instagram-call {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--section-space);
+    background: var(--color-brand-hover);
+    color: var(--color-paper);
+    text-align: center;
+  }
+
+  .instagram-bg {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+  }
+
+  .instagram-call::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(70% 80% at 50% 50%, #b3000099 0%, #b3000033 60%, #17050680 100%);
+  }
+
+  .instagram-inner {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    max-inline-size: 40rem;
+  }
+
+  .instagram-glyph {
+    inline-size: clamp(3.5rem, 8vw, 4.5rem);
+    block-size: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+  }
+
+  .instagram-glyph .glyph-dot { fill: currentColor; stroke: none; }
+
+  .instagram-handle {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  h2 {
+    font-family: var(--font-editorial);
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .instagram-body { max-inline-size: 32ch; }
+
+  .instagram-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-block-size: 3.25rem;
+    margin-block-start: 0.75rem;
+    padding: 0.5rem 0.6rem 0.5rem 1.4rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-brand-hover);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .instagram-arrow {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 50%;
+    background: var(--color-brand-hover);
+    color: var(--color-paper);
+  }
+
+  .instagram-action:hover { background: var(--color-ink); color: var(--color-paper); }
+  .instagram-action:focus-visible { outline-color: var(--color-paper); box-shadow: 0 0 0 0.35rem var(--color-ink); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .instagram-action, .instagram-arrow { transition: background-color 220ms ease-out, color 220ms ease-out, transform 220ms ease-out; }
+    .instagram-action:is(:hover, :focus-visible) .instagram-arrow { transform: translate(2px, -2px); }
+  }
+
+  @media print {
+    .instagram-bg, .instagram-call::after { display: none; }
+  }
+</style>
