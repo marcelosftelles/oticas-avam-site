@@ -1,0 +1,87 @@
+---
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+const message = encodeURIComponent("Olá, vim pelo site.");
+const href = number ? `https://wa.me/${number}?text=${message}` : undefined;
+---
+
+<div class="action-dock">
+  {href ? (
+    <a class="action" href={href} data-testid="whatsapp-action">
+      Falar pelo WhatsApp <span aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <button class="action" type="button" disabled data-testid="whatsapp-action">
+      WhatsApp <small>PENDENTE</small>
+    </button>
+  )}
+</div>
+
+<style>
+  .action-dock {
+    position: fixed;
+    z-index: 10;
+    right: calc(var(--gutter) + env(safe-area-inset-right));
+    bottom: calc(var(--action-gap) + env(safe-area-inset-bottom));
+    left: calc(var(--gutter) + env(safe-area-inset-left));
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--space) * 2);
+    min-block-size: calc(var(--space) * 12);
+    max-inline-size: 100%;
+    padding: calc(var(--space) * 2) calc(var(--space) * 4);
+    border: 1px solid var(--color-paper);
+    border-radius: var(--radius-control);
+    background: var(--color-brand);
+    box-shadow: var(--shadow-control);
+    color: var(--color-paper);
+    font-weight: 750;
+    pointer-events: auto;
+  }
+
+  a:hover {
+    background: var(--color-brand-hover);
+  }
+
+  a:focus-visible {
+    outline-color: var(--color-paper);
+    box-shadow: 0 0 0 calc(var(--space) * 2) var(--color-ink);
+  }
+
+  small {
+    border-inline-start: 1px solid currentColor;
+    padding-inline-start: calc(var(--space) * 2);
+    font-size: var(--text-status);
+    letter-spacing: 0.08em;
+  }
+
+  @media (width < 48rem) {
+    .action-dock {
+      inset: auto 0 0;
+      padding: var(--action-gap) calc(var(--gutter) + env(safe-area-inset-right))
+        calc(var(--action-gap) + env(safe-area-inset-bottom))
+        calc(var(--gutter) + env(safe-area-inset-left));
+      background: var(--color-ink);
+    }
+
+    .action {
+      inline-size: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: background-color var(--motion-fast);
+    }
+  }
+</style>

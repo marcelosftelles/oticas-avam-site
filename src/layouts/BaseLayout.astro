@@ -1,0 +1,57 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import WhatsAppAction from "../components/WhatsAppAction.astro";
+import fontUrl from "../styles/fonts/dm-sans-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  privacyHref?: string | undefined;
+}
+
+const { title, privacyHref } = Astro.props;
+
+// PENDENTE: substituir pelo número oficial (55 + DDD + número, só dígitos) de src/data/.
+const whatsappNumber = "";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo" data-testid="skip-link">Pular para o conteúdo</a>
+    <SiteHeader />
+    <main id="conteudo" tabindex="-1" data-testid="main-content">
+      <slot />
+    </main>
+    <SiteFooter privacyHref={privacyHref} />
+    <WhatsAppAction number={whatsappNumber} />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    z-index: 20;
+    inset: calc(var(--space) * 2) auto auto var(--gutter);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target);
+    padding-inline: calc(var(--space) * 3);
+    border-radius: var(--radius-control);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-weight: 750;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+</style>

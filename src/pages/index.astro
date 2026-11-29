@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Óticas AVAM">
+  <!-- #11: substituir esta amostra de tipografia pelo hero e manter um único h1. -->
+  <div class="site-container layout-sample">
+    <div class="sample-panel" data-testid="layout-sample">
+      <div class="sample-text">
+        <p>Prévia do layout</p>
+        <h1>Óticas AVAM</h1>
+      </div>
+      <div class="sample-art" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- #12: Sobre e Serviços. -->
+  <!-- #13: Marcas. -->
+  <!-- #14: Nossas lojas. Endereços confirmados no rodapé; telefones e horários PENDENTE. -->
+  <!-- #15: Avaliações e FAQ. -->
+  <!-- #16: Contato. -->
+</BaseLayout>
+
+<style>
+  .layout-sample {
+    padding-block: clamp(calc(var(--space) * 5), 5vw, calc(var(--space) * 12));
+  }
+
+  .sample-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-block-size: clamp(calc(var(--space) * 60), 34vw, calc(var(--space) * 96));
+    overflow: hidden;
+    padding: clamp(calc(var(--space) * 5), 5vw, calc(var(--space) * 16));
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-panel);
+    background: var(--color-paper);
+  }
+
+  .sample-text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .sample-text p {
+    color: var(--color-brand);
+    font-size: var(--text-small);
+    font-weight: 750;
+  }
+
+  h1 {
+    max-inline-size: 10ch;
+    margin-block-start: calc(var(--space) * 3);
+    font-size: var(--text-display);
+    font-weight: 850;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
+
+  .sample-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .sample-art::before,
+  .sample-art::after {
+    position: absolute;
+    inset-block-end: calc(-1 * calc(var(--space) * 24));
+    inset-inline-end: calc(-1 * calc(var(--space) * 16));
+    inline-size: clamp(calc(var(--space) * 48), 38vw, calc(var(--space) * 112));
+    aspect-ratio: 1;
+    border: 1px solid var(--color-rule);
+    border-radius: 50%;
+    background: var(--color-blush);
+    content: "";
+  }
+
+  .sample-art::after {
+    inset-block-end: calc(-1 * calc(var(--space) * 32));
+    inset-inline-end: calc(var(--space) * 7);
+    background: transparent;
+    border-color: var(--color-brand);
+  }
+</style>
