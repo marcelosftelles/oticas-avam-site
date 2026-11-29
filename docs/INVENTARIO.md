@@ -20,7 +20,12 @@ Não há fotos (lojas, fachada, equipe, produtos), textos institucionais, lista 
 | Instagram | https://www.instagram.com/oticasavam/ | `materiais/informacoes-da-otica.txt` |
 | TikTok | https://www.tiktok.com/@oticasavam | `materiais/informacoes-da-otica.txt` |
 | Marcas | Ray-Ban, Zeiss | Celo, no chat, em 28/11/2026 |
+| Marcas | Oakley, Varilux / Essilor, Hoya / Transitions; há outras ainda não listadas (`PENDENTE`) | Celo, no chat, em 28/11/2026 |
+| Unidades em funcionamento | Av. Manoel Borba, 33 (Boa Vista); R. Dom Bôsco, 859 (Boa Vista); R. Imperatriz Tereza Cristina, 134, loja 2 (Boa Vista) | Celo, no chat, em 28/11/2026 |
+| Unidade fora | R. Joaquim Nabuco: não está em funcionamento, não entra no site | Celo, no chat, em 28/11/2026 |
 | Venda online | Não vende online | Regra do produto |
+
+Telefone, WhatsApp, CEP e horário de cada unidade continuam `PENDENTE` até o Celo confirmar.
 
 ## 3. Dados públicos, não confirmados (consultados em 28/11/2026)
 
@@ -81,9 +86,9 @@ Fontes: Google Maps (busca "Óticas Avam Recife"), [Instagram](https://www.insta
 
 ## 6. O que o Celo precisa confirmar
 
-1. **Unidades:** quantas e quais são hoje, com endereço completo, telefone, WhatsApp e horário de cada uma.
+1. **Unidades:** as 3 unidades estão confirmadas (seção 2). Falta telefone, WhatsApp, CEP e horário de cada uma, e qual delas é a "Manoel Borba 2" da página de links.
 2. **WhatsApp principal** do site e se cada unidade tem o seu.
-3. **Marcas:** lista completa além de Ray-Ban e Zeiss, e se há permissão para usar as logos.
+3. **Marcas:** as "outras" marcas além das confirmadas, e se há permissão para usar as logos.
 4. **Serviços** e a regra do exame de vista grátis.
 5. **Promoções** para o carrossel, com validade.
 6. **História** da AVAM (desde quando existe, o que a diferencia).

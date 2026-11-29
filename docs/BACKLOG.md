@@ -1,6 +1,6 @@
 # Backlog: site Óticas AVAM
 
-Proposto pelo Orquestrador em 28/11/2026. **Status: aguardando aprovação do Celo.** Nenhuma tarefa foi distribuída.
+Proposto pelo Orquestrador e **aprovado pelo Celo em 28/11/2026**. Distribuídas: #2 (Backend), #5 (Security), #7 (SEO).
 
 Cada item é uma issue no GitHub com objetivo, critério de aceite, dependências e o que fica fora do escopo. O rótulo `aguardando-celo` marca as issues que dependem de decisão ou dado do Celo.
 
