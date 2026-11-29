@@ -1,8 +1,8 @@
 /* Home da Óticas AVAM: vermelho da logo (#ff0000 / #e00000), tinta escura e Archivo nos títulos. */
 
 @keyframes copy-arrives {
-  from { opacity: 0.85; transform: translateY(0.9rem); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(0.9rem); }
+  to { transform: translateY(0); }
 }
 
 @keyframes drift {
@@ -506,7 +506,10 @@
 
 
   .home-button,
-  .home-button span,
+  .home-button span {
+    transition: transform 220ms ease-out;
+  }
+
   .visit-list a span,
   .brand-list li,
   .poster,
