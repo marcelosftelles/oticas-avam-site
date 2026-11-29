@@ -8,42 +8,63 @@ const { label, src } = Astro.props;
 ---
 
 <div class="store-map">
-  <button disabled type="button" data-store-map={src} data-title={`Mapa de ${label}`}
-    aria-label={`Ver mapa de ${label} no Google Maps`} data-testid="store-map-load">
-    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-      <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/>
-    </svg>
-    <strong>Ver mapa</strong>
-    <small>Carregar Google Maps</small>
-  </button>
+  <iframe
+    data-src={src}
+    title={`Mapa de ${label}`}
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+    data-testid="store-map-frame"
+  ></iframe>
 </div>
 
 <script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-store-map]")) {
-    button.disabled = false;
-    button.addEventListener("click", () => {
-      const frame = document.createElement("iframe");
-      frame.title = button.dataset.title!;
-      frame.loading = "lazy";
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.src = button.dataset.storeMap!;
-      button.replaceWith(frame);
-      frame.focus({ preventScroll: true });
-    }, { once: true });
+  // A origem só entra quando a seção chega perto da tela, para não pedir nada ao Google na primeira dobra.
+  const frames = document.querySelectorAll<HTMLIFrameElement>("iframe[data-src]");
+  // Só o mapa incorporado do Google entra; qualquer outra origem ou caminho remove o iframe e deixa o "Como chegar".
+  const isGoogleEmbed = (value: string | undefined) => {
+    try {
+      const url = new URL(value ?? "");
+      return url.protocol === "https:" && url.hostname === "www.google.com" && url.pathname.startsWith("/maps/embed");
+    } catch {
+      return false;
+    }
+  };
+  const load = (frame: HTMLIFrameElement) => {
+    const source = frame.dataset.src;
+    if (isGoogleEmbed(source)) {
+      frame.src = source!;
+      frame.removeAttribute("data-src");
+    } else {
+      frame.closest(".store-map")?.remove();
+    }
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        load(target as HTMLIFrameElement);
+      }
+    }, { rootMargin: "400px 0px" });
+    frames.forEach((frame) => observer.observe(frame));
+  } else {
+    frames.forEach(load);
   }
 </script>
 
 <style>
-  .store-map { overflow: hidden; border-radius: var(--radius-control); }
-  .store-map button, .store-map :global(iframe) {
-    display: block; width: 100%; height: clamp(12rem, 22vw, 16rem); border: 0;
-  }
-  .store-map button {
-    display: grid; place-content: center; justify-items: center; gap: .35rem;
-    cursor: pointer; color: var(--color-brand-deep); background: var(--color-blush);
+  /* Altura fixa e fundo próprio: o mapa carrega depois sem deslocar o layout. */
+  .store-map {
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background-color: var(--color-blush);
     background-image: repeating-linear-gradient(135deg, transparent 0 1.4rem, #ffffff55 1.4rem 1.46rem);
   }
-  .store-map button:disabled { cursor: default; }
-  .store-map button:focus-visible { outline-offset: -.35rem; }
-  .store-map button:hover strong { text-decoration: underline; }
+  .store-map iframe {
+    display: block;
+    width: 100%;
+    height: clamp(12rem, 22vw, 16rem);
+    border: 0;
+  }
 </style>
