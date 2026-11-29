@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StoreMap from "../components/StoreMap.astro";
 import { locations } from "../components/StoreLocations";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
@@ -86,18 +87,19 @@ const brands = company.brands.confirmed;
         <p class="home-lead">{home.stores.body}</p>
       </div>
       <ul class="visit-list" id="como-chegar" tabindex="-1">
-        {locations.map(({ label, district, directions }) => (
+        {locations.map(({ label, district, directions, embed }) => (
           <li>
             <address><strong>{label}</strong><br />{district}</address>
             <a
               href={directions}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${home.stores.directionsAction} para ${label} no Google Maps (nova aba)`}
+              aria-label={`Como chegar a ${label} no Google Maps (nova aba)`}
               data-testid="store-directions"
             >
-              {home.stores.directionsAction} <span aria-hidden="true">↗</span>
+              Como chegar <span aria-hidden="true">↗</span>
             </a>
+            {embed && <StoreMap label={label} src={embed} />}
           </li>
         ))}
       </ul>
