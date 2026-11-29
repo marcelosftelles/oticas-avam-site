@@ -3,7 +3,7 @@ import BrandLogo from "./BrandLogo.astro";
 ---
 
 <header class="nav" data-testid="site-header">
-  <a class="skip-link" href="#conteudo" data-testid="skip-link">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo" tabindex="0" data-testid="skip-link">Pular para o conteúdo</a>
   <div class="site-container wrap header-inner">
     <a class="home-link" href="/" data-testid="home-link"><BrandLogo /></a>
     <nav aria-label="Navegação principal">

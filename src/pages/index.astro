@@ -5,6 +5,7 @@ import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
 import InstagramFeed from "../components/InstagramFeed.astro";
 import { locations } from "../components/StoreLocations";
+import WhatsAppAction from "../components/WhatsAppAction.astro";
 import { brandLogos } from "../components/brandLogos";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
@@ -42,6 +43,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
           <a class="home-button is-light" href="#lojas" data-testid="hero-stores">
             {home.hero.storesAction} <span aria-hidden="true">↗</span>
           </a>
+          <WhatsAppAction placement="hero" />
           <a class="home-button is-ghost" href="#servicos">
             Óculos e lentes <span aria-hidden="true">↓</span>
           </a>
@@ -80,7 +82,9 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
           </article>
         ))}
       </div>
+      <div class="button-row"><WhatsAppAction placement="services" />
       <a class="profile-link" href="#lojas" data-testid="services-stores">Escolher uma loja <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
 
@@ -107,6 +111,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
           </li>
         ))}
       </ul>
+      <div class="button-row"><WhatsAppAction placement="stores" /></div>
     </div>
   </section>
 
@@ -195,7 +200,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
         ) : (
           <>
             <p class="contact-statement">{home.contact.body}</p>
-            <a class="home-button is-light" href={whatsappHref}>{home.contact.whatsappAction} <span aria-hidden="true">↗</span></a>
+            <WhatsAppAction placement="contact" />
           </>
         )}
       </div>
