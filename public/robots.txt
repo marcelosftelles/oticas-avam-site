@@ -1,0 +1,4 @@
+# Pré-lançamento: o site não está liberado para indexação (meta noindex no BaseLayout).
+# No lançamento, troque este arquivo pelo modelo de docs/seo/lancamento.md (Allow + Sitemap com o domínio oficial).
+User-agent: *
+Disallow: /
