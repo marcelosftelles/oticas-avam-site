@@ -9,19 +9,25 @@ interface Props {
 const { floating = false, placement } = Astro.props;
 ---
 
-{whatsappHref !== null && (
-  <a
-    class:list={["whatsapp-link", { floating }]}
-    href={whatsappHref}
-    data-testid={floating ? "whatsapp-action" : `whatsapp-${placement}`}
-  >
+{whatsappHref !== null && (floating ? (
+  <nav class="contact-fab" aria-label="Atendimento">
+    <a class="whatsapp-link floating" href={whatsappHref} data-testid="whatsapp-action">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z" />
+        <path d="M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2.7-1.4l-2.6-1.5-1.1 1c-1.6-.8-3.1-2.1-3.9-3.8l.9-1.2-1.3-2.5Z" />
+      </svg>
+      <span class="fab-label">Fale no WhatsApp</span>
+    </a>
+  </nav>
+) : (
+  <a class="whatsapp-link" href={whatsappHref} data-testid={`whatsapp-${placement}`}>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
       <path d="M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z" />
       <path d="M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2.7-1.4l-2.6-1.5-1.1 1c-1.6-.8-3.1-2.1-3.9-3.8l.9-1.2-1.3-2.5Z" />
     </svg>
     Fale no WhatsApp
   </a>
-)}
+))}
 
 <style>
   .whatsapp-link {
@@ -40,8 +46,42 @@ const { floating = false, placement } = Astro.props;
   }
   .whatsapp-link:hover { background: var(--color-whatsapp-hover); }
   .whatsapp-link:focus-visible { outline-color: white; box-shadow: 0 0 0 .45rem var(--color-ink); }
-  .floating { box-shadow: var(--shadow-control); }
+  /* Botão circular que acompanha a rolagem; o rótulo só aparece em hover ou foco, sem ocupar espaço. */
+  .contact-fab {
+    position: fixed;
+    z-index: 14;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  }
+  .floating {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: var(--fab-size);
+    block-size: var(--fab-size);
+    padding: 0;
+    border-width: 2px;
+    box-shadow: var(--shadow-control);
+  }
+  .floating:focus-visible { box-shadow: 0 0 0 .45rem var(--color-ink), var(--shadow-control); }
+  .fab-label {
+    position: absolute;
+    inset-inline-end: calc(100% + .75rem);
+    inset-block-start: 50%;
+    padding: .55rem .95rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: white;
+    font-size: var(--text-small);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(.5rem, -50%);
+    pointer-events: none;
+  }
+  .floating:hover .fab-label,
+  .floating:focus-visible .fab-label { opacity: 1; transform: translate(0, -50%); }
   @media (prefers-reduced-motion: no-preference) {
     .whatsapp-link { transition: background-color var(--motion-fast); }
+    .fab-label { transition: opacity var(--motion-fast), transform var(--motion-fast); }
   }
+  @media print { .contact-fab { display: none; } }
 </style>

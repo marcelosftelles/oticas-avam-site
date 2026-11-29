@@ -2,10 +2,6 @@
 @import "./tokens.css";
 
 @layer base {
-  html {
-    scroll-padding-block-end: var(--action-clearance);
-  }
-
   [id] {
     scroll-margin-block-start: 6rem;
   }
@@ -28,22 +24,4 @@
     inline-size: min(100% - 2 * var(--gutter), var(--content-width));
     margin-inline: auto;
   }
-}
-
-/* A faixa ocupa sua altura real após o rodapé e acompanha a rolagem do documento. */
-.contact-dock {
-  position: sticky;
-  inset-block-end: 0;
-  z-index: 14;
-  display: flex;
-  justify-content: flex-end;
-  padding: .375rem max(var(--gutter), env(safe-area-inset-right)) max(.375rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--color-rule);
-  background: var(--color-paper);
-}
-@media (width < 42rem) {
-  .contact-dock { justify-content: center; }
-}
-@media print {
-  .contact-dock { display: none; }
 }
