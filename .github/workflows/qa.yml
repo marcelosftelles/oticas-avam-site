@@ -57,11 +57,7 @@ jobs:
         run: npm run build
       - name: Varrer dist/ atrás de segredos
         # docs/security/CHECKLIST-GATE.md, seção 1.
-        run: |
-          if [ -d dist ] && grep -rEIn "(sk_live|sk_test|api[_-]?key[\"' ]*[:=]|secret[\"' ]*[:=]|BEGIN (RSA |EC )?PRIVATE KEY)" dist/; then
-            echo "::error::Possível segredo em dist/. Revogue e troque a chave, depois corrija o PR."
-            exit 1
-          fi
+        run: node tests/support/segredos.ts dist
       - name: Contar páginas geradas
         id: pages
         run: |
@@ -98,6 +94,8 @@ jobs:
           cache-dependency-path: tests/package-lock.json
       - name: Instalar as ferramentas de QA
         run: npm ci --prefix tests
+      - name: Auditar ferramentas de QA (inclui devDependencies)
+        run: npm audit --prefix tests --include=dev --audit-level=high
       - name: Checar tipos dos testes
         working-directory: tests
         run: npm run typecheck
@@ -193,57 +191,78 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  preview:
+    name: Cabeçalhos no preview da Vercel
+    needs: build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Identificar o preview pelo commit do PR
+        id: deployment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: node tests/support/preview.ts
+      - run: npm ci --prefix tests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.build.outputs.has_pages == 'true'
+        with:
+          name: dist
+          path: dist/
+      - name: Instalar Chromium para conferir a política do HTML
+        if: needs.build.outputs.has_pages == 'true'
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
+      - name: Conferir as respostas públicas do preview
+        working-directory: tests
+        env:
+          BASE_URL: ${{ steps.deployment.outputs.url }}
+          EXPECT_PAGES: ${{ needs.build.outputs.has_pages }}
+          CHECK_HEADERS: "1"
+        run: npx playwright test security/headers.spec.ts --project=chromium-desktop
+      - name: Confirmar que o alias continua associado à revisão em teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .head.sha)" = "$SHA"
+
   gate:
     name: QA gate
-    needs: [build, unit, e2e, lighthouse]
+    needs: [build, unit, e2e, lighthouse, preview]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
       - name: Decidir o resultado
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BUILD: ${{ needs.build.result }}
           UNIT: ${{ needs.unit.result }}
           E2E: ${{ needs.e2e.result }}
           LIGHTHOUSE: ${{ needs.lighthouse.result }}
+          PREVIEW: ${{ needs.preview.result }}
           HAS_PAGES: ${{ needs.build.outputs.has_pages }}
           PAGE_COUNT: ${{ needs.build.outputs.page_count }}
-          PRE_LAUNCH: ${{ env.PRE_LAUNCH }}
-        run: |
-          {
-            echo "## QA gate"
-            echo
-            echo "| Etapa | Resultado |"
-            echo "|---|---|"
-            echo "| Build e auditoria | $BUILD |"
-            echo "| Testes das regras do gate | $UNIT |"
-            echo "| Playwright (3 navegadores, mobile e desktop) | $E2E |"
-            echo "| Lighthouse CI (mobile) | $LIGHTHOUSE |"
-            echo
-            echo "Páginas geradas pelo build: ${PAGE_COUNT:-?}"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-          for result in "$BUILD" "$UNIT" "$E2E" "$LIGHTHOUSE"; do
-            if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
-              echo "::error::QA gate REPROVADO: veja as etapas acima."
-              echo "**REPROVADO.**" >> "$GITHUB_STEP_SUMMARY"
-              exit 1
-            fi
-          done
-
-          if [ "$PRE_LAUNCH" = "1" ]; then
-            echo "::warning::Modo pré-lançamento (PRE_LAUNCH=1): o Lighthouse não audita is-crawlable (noindex proposital) e exige SEO = 100 no restante. Remover no lançamento."
-            echo "> **Modo pré-lançamento:** o Lighthouse exclui só a auditoria \`is-crawlable\` (por causa do \`noindex\` temporário) e continua exigindo SEO = 100 no restante. Remover \`PRE_LAUNCH\` do workflow no lançamento." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-          if [ "$HAS_PAGES" != "true" ]; then
-            echo "::warning::Sem páginas no build: Playwright, axe e Lighthouse NÃO foram avaliados."
-            {
-              echo
-              echo "> **Atenção:** o build gerou 0 páginas, então Playwright, axe e Lighthouse **não foram avaliados**."
-              echo "> Este check verde vale só para build, auditoria de dependências e varredura de segredos."
-              echo "> Os testes de página rodam sozinhos quando a primeira página existir em \`src/pages/\`."
-            } >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "**APROVADO nas etapas automáticas.** Teste exploratório e revisão visual seguem manuais." >> "$GITHUB_STEP_SUMMARY"
-          fi
+        run: node tests/support/gate.ts

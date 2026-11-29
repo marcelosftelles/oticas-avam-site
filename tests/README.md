@@ -30,7 +30,7 @@ Relatório HTML do Playwright em `tests/playwright-report/`. Relatório do Light
 | `seo/seo` (canonical e og:url) | canonical = `site` + caminho, único; `og:url` igual | `site` definido na configuração (valor efetivo) |
 | `seo/seo` (robots, sitemap) | `robots.txt` 200, sem `Disallow: /` para `*`, com `Sitemap:` na **mesma origem** do `site`; sitemap na mesma origem, 200 e com todas as páginas do build | `site` definido e páginas existem: **obrigatórios** (ausência reprova). Sem `site`, pulados com aviso |
 | `seo/seo` (404) | `404.html` com title e description | `src/pages/404.astro` existe |
-| `security/headers` | cabeçalhos de `docs/security/headers.md`; com `PRODUCTION=1`, sem `x-robots-tag: noindex` | `BASE_URL` (preview da Vercel) e `CHECK_HEADERS=1` |
+| `security/headers` | cabeçalhos de `docs/security/headers.md`; com `PRODUCTION=1`, sem `x-robots-tag: noindex` | em cada PR, no preview público identificado pelo SHA, inclusive com zero páginas |
 | `seo/regras.unit` | testes das próprias regras (origem do sitemap, robots, resolução do `site`), com casos bons e ruins; sem navegador | sempre (job "Testes das regras do gate") |
 | `e2e/pendentes` | carrossel, lojas, WhatsApp, regressão visual | `test.fixme`: viram testes no PR de cada seção |
 
@@ -43,10 +43,20 @@ As páginas são descobertas no build (`dist/**/*.html`), então nenhum teste as
 - O job `QA gate` escreve no resumo e na anotação do PR que, com 0 páginas, Playwright, axe e Lighthouse **não foram avaliados**.
 - Sem `retries`: teste instável aparece vermelho e não é aprovado.
 
-## Contra o preview da Vercel (depois da issue #3)
+## Segurança no CI
+
+O build varre os arquivos de `dist/` e relata arquivo, linha e regra. Uma ocorrência ou falha de leitura reprova. O job unitário executa `npm audit --prefix tests --include=dev --audit-level=high` para cobrir as ferramentas do runner.
+
+O job de cabeçalhos espera o status de deploy do SHA do PR e obtém o alias do check publicado pelo app Vercel. Rejeita origens fora do projeto e da equipe e redirecionamentos. O alias é de branch e pode mudar com um novo push. O CI cancela a execução anterior e reconfere o SHA do PR depois das requisições. Falha de deploy, timeout e cabeçalho incorreto bloqueiam o gate. A consulta ao GitHub usa somente as permissões de leitura do token temporário do runner.
+
+O teste compara os sete cabeçalhos com `docs/security/headers.md` na home, nas páginas internas do build e em uma rota inexistente. Confere o status, as nove permissões, a CSP do cabeçalho e a política do HTML de sucesso. A API ainda não existe. Sua rota e contrato entram com a implementação. No disparo manual sem PR, o job do preview aparece como não aplicável.
+
+Sem páginas, apenas `PRE_LAUNCH=1` admite o resultado com aviso. Com páginas, o gate exige sucesso explícito de Playwright e Lighthouse. Em todo PR também exige sucesso do build, do job unitário e dos cabeçalhos.
+
+Para repetir a verificação de um preview com página, rode em `tests/`:
 
 ```bash
-BASE_URL=https://<preview>.vercel.app CHECK_HEADERS=1 npx playwright test
+BASE_URL=https://<preview>.vercel.app CHECK_HEADERS=1 EXPECT_PAGES=true npx playwright test security/headers.spec.ts --project=chromium-desktop
 ```
 
 ## noindex temporário (modo pré-lançamento)
@@ -55,7 +65,7 @@ Enquanto o layout tiver `noindex` de propósito (decisão do Orquestrador, até 
 
 - **Playwright:** o teste só **anota um aviso**. Com `PRODUCTION=1` ele passa a reprovar `noindex` no HTML, na 404 e no cabeçalho `x-robots-tag`.
 - **Lighthouse:** `PRE_LAUNCH=1` (definido em `env:` do `qa.yml`) **exclui só a auditoria `is-crawlable`** da coleta (`skipAudits` em `lighthouserc.cjs`). Ela deixa de entrar na nota agregada, e SEO continua exigindo **1,0** para todo o resto (description, canonical, `lang`, links, robots.txt). Desligar a asserção sozinha não bastaria, porque a auditoria continuaria derrubando a nota (63 com `noindex`, 100 sem).
-- **No lançamento:** remover `PRE_LAUNCH` do `qa.yml` (junto com o `noindex` do layout). A auditoria volta sozinha e `noindex` passa a reprovar. Conferir também o `X-Robots-Tag` da URL de produção: `BASE_URL=<produção> CHECK_HEADERS=1 PRODUCTION=1`.
+- **No lançamento:** remover `PRE_LAUNCH` do `qa.yml` (junto com o `noindex` do layout). A auditoria volta sozinha e `noindex` passa a reprovar. Conferir também o `X-Robots-Tag` da URL de produção: `BASE_URL=<produção> PRODUCTION_ORIGIN=<produção> CHECK_HEADERS=1 PRODUCTION=1`.
 
 ## Como o `site` é resolvido
 
