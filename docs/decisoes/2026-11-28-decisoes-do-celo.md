@@ -11,7 +11,7 @@ Registradas pelo Orquestrador a partir do chat com o Celo.
 | 5 | CNPJ exibido no rodapé: 02.860.894/0001-15. | Razão social segundo diretório público: Imperatriz Diamond Vision Ltda (`PENDENTE` de confirmação do Celo). |
 | 6 | Unidades ativas: Av. Manoel Borba, 33; R. Dom Bôsco, 859; R. Imperatriz Tereza Cristina, 134, loja 2 (todas no Boa Vista). A da R. Joaquim Nabuco não entra. | `src/data/` (#6), SEO e JSON-LD. |
 | 7 | Marcas: Ray-Ban, Zeiss, Oakley, Varilux/Essilor, Hoya/Transitions; há outras ainda não listadas. | Issue #13. |
-
-Ação técnica do Orquestrador: `main` protegida (merge só por PR, sem push direto nem force push, inclusive para admin).
 | 8 | WhatsApp do site: por enquanto, máscara (placeholder) claramente marcada `PENDENTE`; o número real entra depois. | Issues #10, #14, #16. Nenhum número inventado. |
 | 9 | Marcas com os logos oficiais. O Celo assume a autorização de uso junto aos fornecedores. | Issue #13: logos em arquivo próprio em `public/img/` (sem hotlink), versão oficial da marca, sem alterar cores ou proporções. |
+
+Ação técnica do Orquestrador: `main` protegida (merge só por PR, sem push direto nem force push, inclusive para admin).
