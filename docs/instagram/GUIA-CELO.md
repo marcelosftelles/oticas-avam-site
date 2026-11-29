@@ -35,7 +35,7 @@ Na mesma tela, ao lado da conta @oticasavam, clique em **Gerar token**, entre no
 1. [vercel.com](https://vercel.com) > projeto `oticas-avam-site` > Settings > Environment Variables.
 2. Nome: `INSTAGRAM_ACCESS_TOKEN` (exatamente assim, sem `PUBLIC_`).
 3. Valor: o token copiado. Marque como **Sensitive**, se a opção aparecer.
-4. Ambientes: **Production** (obrigatório). Marque Preview também só se quiser ver o feed real nos links de teste de PR.
+4. Ambientes: **somente Production**. Não marque Preview nem Development: o token não deve ficar disponível nos builds de PR.
 5. Salve e faça um novo deploy (Deployments > menu do deploy > Redeploy). O deploy do passo 5 também serve.
 
 ## Passo 5. Atualização automática a cada 6 horas
@@ -57,10 +57,10 @@ Depois do deploy, abra o site e veja a seção "No Instagram". Nos logs do build
 ## Renovação
 
 - O token dura 60 dias, mas a cada deploy o site pede à Meta mais 60 dias. Com deploy a cada 6 horas, ele não deve vencer.
-- Se o log avisar "a Meta devolveu um token diferente", gere e cole o novo token (passos 3 e 4). A documentação da Meta não deixa claro se o texto muda; só a primeira renovação real mostra.
+- **Na primeira renovação real**, confira o log do build (`[instagram] token renovado`): se aparecer "a Meta devolveu um token diferente", gere e cole o novo token (passos 3 e 4). A documentação da Meta não deixa claro se o texto muda; só a primeira renovação real mostra.
 - O GitHub **desativa agendamentos de repositório sem atividade por 60 dias**. Se o feed parar de atualizar, abra a aba Actions e reative o workflow (ou faça qualquer commit).
 - Se o token vencer, nada quebra: o site volta ao botão "Siga no Instagram" até você gerar outro.
-- Sugestão: lembrete no calendário para daqui a 45 dias, para conferir o log do build.
+- Revise o token a cada 45 dias: lembrete no calendário para conferir o log do build e, se preciso, gerar um novo.
 
 ## Se você trocar a senha do Instagram ou remover o app
 
