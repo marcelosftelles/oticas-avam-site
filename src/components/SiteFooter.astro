@@ -4,8 +4,8 @@ import { locations } from "./StoreLocations";
 import WhatsAppAction from "./WhatsAppAction.astro";
 
 const socialLinks = [
-  { label: "Instagram", href: company.social.instagram },
-  { label: "TikTok", href: company.social.tiktok },
+  { label: "Instagram", href: company.social.instagram, icon: "instagram" },
+  { label: "TikTok", href: company.social.tiktok, icon: "tiktok" },
 ];
 
 interface Props {
@@ -19,7 +19,28 @@ const { privacyHref } = Astro.props;
   <div class="site-container wrap">
     <div class="footer-top">
       <div>
-        <p class="footer-name">{company.name}</p>
+        <a class="footer-brand" href="/" aria-label="Óticas AVAM, página inicial">
+          <img src="/img/logo-avam.webp" alt="" width="576" height="90" loading="lazy" />
+        </a>
+        <p class="footer-copy">Varejo óptico com três lojas no bairro da Boa Vista, Recife.</p>
+        <p class="footer-brands-label">Marcas confirmadas</p>
+        <p class="footer-brands">{company.brands.confirmed.join(" · ")}</p>
+        <nav aria-label="Redes sociais">
+          <ul class="social-list">
+            {socialLinks.map(({ label, href, icon }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Óticas AVAM no ${label} (abre em nova aba)`}>
+                  {icon === "instagram" ? (
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle class="icon-dot" cx="18" cy="6" r="1" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.7 1.8 4.3 4.4 4.5v4a10 10 0 0 1-4.4-1.4v6.3c0 4.2-4.6 6.5-8.2 4.4-3.8-2.2-3.2-8.1.9-9.6 1.1-.4 2.1-.4 3.3-.1v4.1c-2-1-4.1.1-3.8 2.1.3 1.9 3 2.4 4 .7.2-.4.3-.9.3-1.4V3z" /></svg>
+                  )}
+                  <span>{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <div>
         <p class="footer-name">Nossas lojas</p>
@@ -45,7 +66,6 @@ const { privacyHref } = Astro.props;
     <div class="footer-bottom">
       <p>CNPJ {company.legal.cnpj}</p>
       <ul class="footer-links" data-testid="footer-links">
-        {socialLinks.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
         {privacyHref && <li><a href={privacyHref}>Política de privacidade</a></li>}
       </ul>
     </div>
@@ -71,6 +91,17 @@ const { privacyHref } = Astro.props;
     font-size: var(--text-section);
     font-weight: 750;
   }
+
+  .footer-brand { inline-size: fit-content; min-block-size: auto; }
+  .footer-brand img { display: block; inline-size: min(14rem, 70vw); block-size: auto; }
+  .footer-copy { max-inline-size: 34ch; margin-block-start: 1.25rem; color: var(--color-on-dark); }
+  .footer-brands-label { margin-block-start: 1.5rem; color: white; font-weight: 800; }
+  .footer-brands { max-inline-size: 38ch; margin-block-start: .35rem; color: var(--color-on-dark); }
+  .social-list { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1rem; }
+  .social-list a { gap: .55rem; color: white; }
+  .social-list svg { inline-size: 1.4rem; block-size: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .social-list svg .icon-dot { fill: currentColor; stroke: none; }
+  .social-list li:last-child svg { fill: currentColor; stroke: none; }
 
   address span,
   a,
