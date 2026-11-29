@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title, description, socialDescription = description, path = Astro.url.pathname,
-  image, privacyHref, place,
+  image, privacyHref = "/privacidade", place,
 } = Astro.props;
 
 // Até a definição de Astro.site, a prévia usa o endereço da própria branch.

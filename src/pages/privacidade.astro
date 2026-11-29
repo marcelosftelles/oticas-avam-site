@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { privacidade } from "../content/privacidade";
+import { company } from "../data";
+
+const { meta, heading, updatedAt, lead, sections, contactAction } = privacidade;
+const { number } = company.contacts.whatsapp;
+const contactHref = number === null ? null : `https://wa.me/${number}`;
+---
+
+<BaseLayout title={meta.title} description={meta.description} path="/privacidade">
+  <div class="policy-hero">
+    <div class="site-container policy-hero-inner">
+      <h1 data-testid="privacy-title">{heading}</h1>
+      <p class="policy-updated">
+        Última atualização: <time datetime={updatedAt.iso}>{updatedAt.label}</time>
+      </p>
+    </div>
+  </div>
+
+  <article class="site-container policy" data-testid="privacy-policy">
+    <p class="policy-lead">{lead}</p>
+    {sections.map((section) => (
+      <section class="policy-section">
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((text) => <p>{text}</p>)}
+        {"items" in section && section.items && (
+          <ul>
+            {section.items.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+        {section.heading === "Como exercer seus direitos" && contactHref !== null && (
+          <a class="policy-button" href={contactHref} data-testid="privacy-contact">{contactAction}</a>
+        )}
+      </section>
+    ))}
+  </article>
+</BaseLayout>
+
+<style>
+  .policy-hero {
+    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem);
+    background: var(--color-brand-hover);
+    color: var(--color-paper);
+  }
+
+  .policy-hero h1 {
+    max-inline-size: 18ch;
+    font-family: var(--font-editorial);
+    font-size: clamp(2.25rem, 7vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .policy-updated {
+    margin-block-start: 1.25rem;
+    font-size: var(--text-small);
+    color: var(--color-on-dark);
+  }
+
+  .policy {
+    max-inline-size: 46rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .policy-lead {
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  .policy-section {
+    margin-block-start: clamp(2rem, 5vw, 3rem);
+    padding-block-start: 1.5rem;
+    border-block-start: 3px solid var(--color-brand);
+  }
+
+  .policy-section h2 {
+    font-family: var(--font-editorial);
+    font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .policy-section p {
+    margin-block-start: 1rem;
+  }
+
+  .policy-section ul {
+    margin-block-start: 1rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+
+  .policy-section li {
+    margin-block-start: 0.5rem;
+  }
+
+  .policy-button {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target);
+    margin-block-start: 1.25rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius-control);
+    background: #096741;
+    color: var(--color-paper);
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .policy-button:hover {
+    background: #07553a;
+  }
+</style>
