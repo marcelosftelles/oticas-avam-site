@@ -72,3 +72,17 @@ export function buildStructuredData(site?: URL): Json[] {
 
   return [organization, ...opticians];
 }
+
+// Serializa para dentro de <script type="application/ld+json">. Escapa < > & e U+2028/U+2029 como escape JSON (barra invertida + u + 4 dígitos hexadecimais)
+// para que texto dos dados, como "</script>" ou "<!--", nunca feche ou abra o bloco.
+const backslash = String.fromCharCode(92);
+// "<", ">", "&", U+2028 e U+2029.
+const unsafeCodes = [0x3c, 0x3e, 0x26, 0x2028, 0x2029];
+const unsafeChars = new RegExp(`[${unsafeCodes.map((code) => String.fromCharCode(code)).join("")}]`, "g");
+
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(
+    unsafeChars,
+    (char) => `${backslash}u${char.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
+}

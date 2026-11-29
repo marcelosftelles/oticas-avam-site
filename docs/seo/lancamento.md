@@ -23,6 +23,7 @@ Estado atual (pré-lançamento): indexação **bloqueada** de propósito. Nada a
 ## Como ativar (ordem)
 
 1. **Domínio.** O Celo confirma o domínio oficial e se é com ou sem `www`.
+   **Religar os deploys da Vercel** (Backend, decisão 21): sem isso, nada do que está abaixo chega à produção. Passo a passo em `docs/deploy.md` ("Como religar"): PR que remove `"git": { "deploymentEnabled": false }` do `vercel.json`, depois conferir o plano da Vercel (Hobby, limite de deploys) e a liberação do Celo.
 2. **`site` no `astro.config.mjs`** (Backend): `site: "https://<domínio>"`. O `BaseLayout` passa a usar `Astro.site` no canonical e no `og:url`, e o JSON-LD ganha `url` e `@id` absolutos. Confira no HTML do build.
 3. **Sitemap** (Backend, porque mexe em `package.json` e `astro.config.mjs`): `npx astro add sitemap`, com `integrations: [sitemap()]`. A [documentação oficial](https://docs.astro.build/en/guides/integrations-guide/sitemap/) diz que o build passa a gerar `sitemap-index.xml` e `sitemap-0.xml` e que a integração exige `site`. Páginas que não devem entrar (por exemplo, `/privacidade`, se ficar noindex) saem com a opção `filter`. Opcional: `<link rel="sitemap" href="/sitemap-index.xml">` no `<head>`.
 4. **`robots.txt`** (SEO): trocar `public/robots.txt` por:
@@ -42,6 +43,7 @@ Estado atual (pré-lançamento): indexação **bloqueada** de propósito. Nada a
 ## Check-list de lançamento SEO
 
 - [ ] Celo liberou o lançamento por escrito no canal.
+- [ ] Deploys da Vercel religados (`docs/deploy.md`, "Como religar"): a produção tem o build novo, não o anterior à pausa.
 - [ ] Domínio oficial definido; `site` no `astro.config.mjs`.
 - [ ] Canonical e `og:url` com o domínio oficial (sem URL de branch ou de prévia).
 - [ ] `noindex` removido da meta e do `PRE_LAUNCH` do CI (e de qualquer cabeçalho no `vercel.json`), no mesmo PR.

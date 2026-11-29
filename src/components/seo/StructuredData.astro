@@ -1,10 +1,9 @@
 ---
-import { buildStructuredData } from "./structuredData";
+import { buildStructuredData, serializeJsonLd } from "./structuredData";
 
 // Um único bloco JSON-LD com @graph. Coloque no slot "head" do BaseLayout.
 // `Astro.site` só existe depois que o domínio for definido no astro.config (docs/seo/lancamento.md).
-const json = JSON.stringify({ "@context": "https://schema.org", "@graph": buildStructuredData(Astro.site) })
-  .replaceAll("<", "\u003c");
+const json = serializeJsonLd({ "@context": "https://schema.org", "@graph": buildStructuredData(Astro.site) });
 ---
 
 <script type="application/ld+json" set:html={json} />
