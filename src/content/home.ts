@@ -1,12 +1,12 @@
 export const home = {
   hero: {
     heading: "Ótica em Recife: óculos de grau e de sol",
-    lead: "Óculos de grau e de sol em três lojas no Boa Vista.",
+    lead: "Óculos de grau e de sol em duas lojas no Boa Vista.",
     storesAction: "Ver endereços",
   },
   about: {
     heading: "Sobre a Óticas AVAM",
-    body: "São três lojas da AVAM no Boa Vista, Recife. Os endereços e as marcas confirmadas estão nesta página.",
+    body: "São duas lojas da AVAM no Boa Vista, Recife. Os endereços e as marcas confirmadas estão nesta página.",
   },
   services: {
     heading: "Óculos de grau, óculos de sol e lentes",

@@ -276,10 +276,18 @@
   --lead: var(--color-on-dark);
 }
 
+/* A grade acompanha a quantidade de lojas de src/data: colunas iguais que ocupam toda a largura. */
 .visit-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 2rem var(--gutter);
   margin-block-start: 2rem;
+}
+
+/* Mapa proporcional à largura do card (o espaço fica reservado antes de carregar). */
+.visit .visit-list li .store-map > :is(button, iframe) {
+  block-size: auto;
+  aspect-ratio: 16 / 10;
 }
 .visit-list li {
   display: grid;
@@ -492,7 +500,6 @@
   }
 
 
-  .visit-list,
   .poster-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
