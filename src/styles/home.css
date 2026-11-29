@@ -592,7 +592,7 @@
 .visit { background: linear-gradient(135deg, var(--color-ink), #3a080b); }
 @media (max-width: 41.99rem) {
   .campaign-inner {
-    block-size: calc(100svh - 111px - var(--action-clearance));
+    block-size: calc(100svh - 111px - var(--hero-peek));
     min-block-size: min-content;
     grid-template-rows: auto minmax(10rem, 1fr);
     row-gap: 1rem;
@@ -621,7 +621,7 @@
 @media (min-width: 42rem) {
   header.nav { position: fixed; inset: 0 0 auto; }
   .campaign-inner {
-    min-block-size: calc(100svh - var(--action-clearance));
+    min-block-size: calc(100svh - var(--hero-peek));
     padding-block: calc(83px + 1.5rem) 1.5rem;
     align-content: center;
   }

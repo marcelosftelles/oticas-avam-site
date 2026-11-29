@@ -1,7 +1,6 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
-import { whatsappHref } from "../components/whatsapp";
 import SiteFooter from "../components/SiteFooter.astro";
 import { company } from "../data";
 import fontUrl from "../styles/fonts/dm-sans-latin-wght-normal.woff2?url";
@@ -76,22 +75,24 @@ const blockIndexing = true;
       <slot />
     </main>
     <SiteFooter privacyHref={privacyHref} />
-    {whatsappHref !== null && <nav class="contact-dock" aria-label="Atendimento"><WhatsAppAction floating /></nav>}
+    <WhatsAppAction floating />
     <script>
-      // O Firefox só rola ao focar um controle totalmente fora da tela: a faixa fixa pode cobrir a borda de um controle parcialmente visível.
-      const dock = document.querySelector<HTMLElement>(".contact-dock");
-      if (dock) {
+      // O foco por Tab não pode deixar um controle sob o botão flutuante: rola o documento o necessário.
+      const fab = document.querySelector<HTMLElement>(".contact-fab");
+      if (fab) {
         let tabbing = false;
         document.addEventListener("keydown", ({ key }) => {
           tabbing = key === "Tab";
           setTimeout(() => { tabbing = false; });
         }, true);
         document.addEventListener("focusin", ({ target }) => {
-          if (!tabbing || !(target instanceof HTMLElement) || dock.contains(target)) return;
+          if (!tabbing || !(target instanceof HTMLElement) || fab.contains(target)) return;
           const box = target.getBoundingClientRect();
+          const area = fab.getBoundingClientRect();
+          if (box.right <= area.left || box.left >= area.right || box.top >= area.bottom) return;
           const style = getComputedStyle(target);
           const ring = Math.max(0, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)) || 0;
-          const overlap = box.bottom + ring - dock.getBoundingClientRect().top;
+          const overlap = box.bottom + ring - area.top;
           if (overlap > 0) window.scrollBy({ top: Math.ceil(Math.min(overlap, Math.max(box.top, 0))), behavior: "instant" });
         });
       }
