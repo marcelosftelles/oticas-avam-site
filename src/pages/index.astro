@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StoreMap from "../components/StoreMap.astro";
 import InstagramFeed from "../components/InstagramFeed.astro";
 import { locations } from "../components/StoreLocations";
+import { brandLogos } from "../components/brandLogos";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
 import { company } from "../data";
@@ -18,7 +20,7 @@ const posters = [
 
 const [heroCategory, heroCity] = home.hero.heading.split(" em ");
 const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
-const brands = company.brands.confirmed;
+const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{ name, src: null }]);
 ---
 
 <BaseLayout
@@ -87,18 +89,19 @@ const brands = company.brands.confirmed;
         <p class="home-lead">{home.stores.body}</p>
       </div>
       <ul class="visit-list" id="como-chegar" tabindex="-1">
-        {locations.map(({ label, district, directions }) => (
+        {locations.map(({ label, district, directions, embed }) => (
           <li>
             <address><strong>{label}</strong><br />{district}</address>
             <a
               href={directions}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${home.stores.directionsAction} para ${label} no Google Maps (nova aba)`}
+              aria-label={`Como chegar a ${label} no Google Maps (nova aba)`}
               data-testid="store-directions"
             >
-              {home.stores.directionsAction} <span aria-hidden="true">↗</span>
+              Como chegar <span aria-hidden="true">↗</span>
             </a>
+            {embed && <StoreMap label={label} src={embed} />}
           </li>
         ))}
       </ul>
@@ -110,8 +113,24 @@ const brands = company.brands.confirmed;
       <div>
         <h2 id="brands-title">{home.brands.heading}</h2>
         <p class="home-lead">{home.brands.body}</p>
-        <ul class="brand-list">
-          {brands.map((brand) => <li>{brand}</li>)}
+        <ul class="brand-logos" data-testid="brand-logos">
+          {brands.map((brand) => (
+            <li class:list={["brand-logo", { "brand-logo-dark": "onDark" in brand && brand.onDark }]} data-testid="brand-logo">
+              {brand.src ? (
+                <img
+                  src={brand.src}
+                  alt={brand.name}
+                  width={brand.width}
+                  height={brand.height}
+                  class={`logo-${brand.id}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span>{brand.name}</span>
+              )}
+            </li>
+          ))}
         </ul>
       </div>
       <div class="photo-frame brand-photo parallax">
