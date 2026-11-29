@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "text": "Av. Manoel Borba, 33Boa Vista, Recife – PEVer rota ↗",
+      "href": "https://www.google.com/maps/dir/?api=1&destination=Av.+Manoel+Borba%2C+33%2C+Boa+Vista%2C+Recife+-+PE%2C+Brasil",
+      "rel": "noopener noreferrer",
+      "target": "_blank"
+    },
+    {
+      "text": "R. Dom Bôsco, 859Boa Vista, Recife – PEVer rota ↗",
+      "href": "https://www.google.com/maps/dir/?api=1&destination=R.+Dom+B%C3%B4sco%2C+859%2C+Boa+Vista%2C+Recife+-+PE%2C+Brasil",
+      "rel": "noopener noreferrer",
+      "target": "_blank"
+    },
+    {
+      "text": "R. Imperatriz Tereza Cristina, 134, loja 2Boa Vista, Recife – PEVer rota ↗",
+      "href": "https://www.google.com/maps/dir/?api=1&destination=R.+Imperatriz+Tereza+Cristina%2C+134%2C+loja+2%2C+Boa+Vista%2C+Recife+-+PE%2C+Brasil",
+      "rel": "noopener noreferrer",
+      "target": "_blank"
+    }
+  ]
+}

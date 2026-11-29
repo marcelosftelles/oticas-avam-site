@@ -1,0 +1,116 @@
+[
+  {
+    "browser": "chromium-desktop",
+    "frames": 61,
+    "minRatio": 5.036625019264309,
+    "first": {
+      "ms": 0,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    },
+    "last": {
+      "ms": 1016.6000000000001,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    }
+  },
+  {
+    "browser": "chromium-mobile",
+    "frames": 60,
+    "minRatio": 5.036625019264309,
+    "first": {
+      "ms": 0,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    },
+    "last": {
+      "ms": 1000.0000000000001,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    }
+  },
+  {
+    "browser": "firefox-desktop",
+    "frames": 163,
+    "minRatio": 5.036625019264309,
+    "first": {
+      "ms": 0,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    },
+    "last": {
+      "ms": 1000.22,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    }
+  },
+  {
+    "browser": "firefox-mobile",
+    "frames": 169,
+    "minRatio": 5.036625019264309,
+    "first": {
+      "ms": 0,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    },
+    "last": {
+      "ms": 1000.2,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    }
+  },
+  {
+    "browser": "webkit-desktop",
+    "frames": 52,
+    "minRatio": 5.036625019264309,
+    "first": {
+      "ms": 0,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    },
+    "last": {
+      "ms": 1003,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    }
+  },
+  {
+    "browser": "webkit-mobile",
+    "frames": 53,
+    "minRatio": 5.036625019264309,
+    "first": {
+      "ms": 0,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    },
+    "last": {
+      "ms": 1001,
+      "fg": "rgb(224, 0, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 5.036625019264309
+    }
+  }
+]
