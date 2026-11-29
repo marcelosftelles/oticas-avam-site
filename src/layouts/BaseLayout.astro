@@ -70,15 +70,12 @@ const blockIndexing = true;
     <link rel="preload" href={titleFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <slot name="head" />
   </head>
-  <body class:list={[{ "with-contact-dock": whatsappHref !== null }]}>
-    {/* Com a faixa de atendimento, .site-view rola em vez da página; tabindex="-1" evita que o Firefox o ponha no Tab antes do skip link. */}
-    <div class="site-view" tabindex={whatsappHref !== null ? "-1" : undefined}>
-      <SiteHeader />
-      <main id="conteudo" tabindex="-1" data-testid="main-content">
-        <slot />
-      </main>
-      <SiteFooter privacyHref={privacyHref} />
-    </div>
+  <body>
+    <SiteHeader />
+    <main id="conteudo" tabindex="-1" data-testid="main-content">
+      <slot />
+    </main>
+    <SiteFooter privacyHref={privacyHref} />
     {whatsappHref !== null && <nav class="contact-dock" aria-label="Atendimento"><WhatsAppAction floating /></nav>}
   </body>
 </html>

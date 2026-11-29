@@ -3,7 +3,11 @@
 
 @layer base {
   html {
-    scroll-padding-block: 6rem var(--action-clearance);
+    scroll-padding-block-end: var(--action-clearance);
+  }
+
+  [id] {
+    scroll-margin-block-start: 6rem;
   }
 
   body {
@@ -26,15 +30,11 @@
   }
 }
 
-/* A faixa de atendimento tem espaço próprio, inclusive com zoom e área segura. */
-.with-contact-dock {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  block-size: 100dvh;
-}
-.with-contact-dock .site-view { overflow-y: auto; scroll-padding-block: 6rem 1rem; }
-.with-contact-dock .site-view:focus { outline: none; }
+/* A faixa ocupa sua altura real após o rodapé e acompanha a rolagem do documento. */
 .contact-dock {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 14;
   display: flex;
   justify-content: flex-end;
   padding: .375rem max(var(--gutter), env(safe-area-inset-right)) max(.375rem, env(safe-area-inset-bottom));
@@ -45,7 +45,5 @@
   .contact-dock { justify-content: center; }
 }
 @media print {
-  .with-contact-dock { display: block; block-size: auto; }
-  .with-contact-dock .site-view { overflow: visible; }
   .contact-dock { display: none; }
 }
