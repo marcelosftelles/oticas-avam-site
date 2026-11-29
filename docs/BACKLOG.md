@@ -1,6 +1,6 @@
 # Backlog: site Óticas AVAM
 
-Proposto pelo Orquestrador e **aprovado pelo Celo em 28/11/2026**. Distribuídas: #2 (Backend), #5 (Security), #7 (SEO).
+Proposto pelo Orquestrador e **aprovado pelo Celo em 28/11/2026**. Concluídas: #5, #7. Em andamento: #2 (gate QA), #3 (Backend).
 
 Cada item é uma issue no GitHub com objetivo, critério de aceite, dependências e o que fica fora do escopo. O rótulo `aguardando-celo` marca as issues que dependem de decisão ou dado do Celo.
 
@@ -22,8 +22,10 @@ Cada item é uma issue no GitHub com objetivo, critério de aceite, dependência
 | 3. Seções | #13 | frontend | Marcas com que trabalhamos | #10, #6 |
 | 3. Seções | #14 | frontend | Nossas lojas com mapa e Como chegar | #10, #6, #5 |
 | 3. Seções | #15 | frontend | Avaliações e FAQ | #10, #8 |
-| 3. Seções | #16 | frontend | Contato e botão flutuante de WhatsApp | #10, #17 |
-| 3. Seções | #17 | backend | Função serverless do formulário de contato | #3, #5, e-mail de destino |
+| 3. Seções | #16 | frontend | Contato e botão flutuante de WhatsApp (sem formulário) | #10 |
+| ~~3. Seções~~ | ~~#17~~ | ~~backend~~ | ~~Função serverless do formulário~~: **cancelada**, o site não terá formulário | — |
+
+Decisões do Celo que mudaram o backlog: `docs/decisoes/2026-11-28-decisoes-do-celo.md`.
 
 ## Ordem de distribuição proposta
 
