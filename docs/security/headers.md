@@ -33,7 +33,7 @@ style-src 'self' <hashes gerados no build>;
 img-src 'self' data:;
 font-src 'self';
 connect-src 'self';
-frame-src [https://www.google.com] [https://challenges.cloudflare.com];
+frame-src https://www.google.com [https://challenges.cloudflare.com];
 object-src 'none';
 base-uri 'self';
 form-action 'self';
@@ -41,7 +41,7 @@ frame-ancestors 'none';
 upgrade-insecure-requests
 ```
 
-Itens entre `[ ]` só entram quando o recurso correspondente for aprovado (ver `REQUISITOS.md`, seção 2): `www.google.com` para o mapa embutido e `challenges.cloudflare.com` para o Cloudflare Turnstile. Nenhum outro domínio entra sem PR com aprovação do Security.
+`https://www.google.com` em `frame-src` está liberado (decisão 4 do Celo; iframe do mapa criado só depois do clique). Itens entre `[ ]` só entram quando o recurso correspondente for aprovado (ver `REQUISITOS.md`, seção 2): `challenges.cloudflare.com` para o Cloudflare Turnstile. Nenhum outro domínio entra sem PR com aprovação do Security.
 
 Proibido: `'unsafe-inline'` e `'unsafe-eval'` em `script-src`, curingas (`*`, `https:`) em qualquer diretiva, `data:` em `script-src`.
 
