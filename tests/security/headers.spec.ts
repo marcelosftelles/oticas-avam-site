@@ -14,7 +14,7 @@ const EXPECTED: Record<string, RegExp> = {
   "referrer-policy": /^strict-origin-when-cross-origin$/,
   "x-frame-options": /^DENY$/,
   "cross-origin-opener-policy": /^same-origin$/,
-  "permissions-policy": /camera=\(\).*microphone=\(\).*geolocation=\(\)/,
+  "permissions-policy": /^(?=.*camera=\(\))(?=.*microphone=\(\))(?=.*geolocation=\(\))(?=.*payment=\(\))(?=.*browsing-topics=\(\))/,
   "content-security-policy": /frame-ancestors 'none'/,
 };
 
