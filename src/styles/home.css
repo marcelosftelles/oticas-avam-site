@@ -602,28 +602,6 @@
   .poster:nth-child(2):hover {
     transform: translateY(-6px);
   }
-
-  /* Cards: elevação e zoom leve da foto em hover; mesma resposta no foco dos links internos. */
-  .poster,
-  .faq details {
-    transition: transform 220ms ease-out, box-shadow 220ms ease-out;
-  }
-
-  .poster:is(:hover, :focus-within) {
-    box-shadow: 0 1.25rem 2.5rem #17050633;
-  }
-
-  .poster-image img {
-    transition: scale 400ms ease-out;
-  }
-
-  .poster:is(:hover, :focus-within) .poster-image img {
-    scale: 1.04;
-  }
-
-  .faq details:hover {
-    transform: translateX(4px);
-  }
 }
 
 
@@ -633,33 +611,12 @@
 }
 
 
-@keyframes reveal {
-  from { opacity: 0; translate: 0 1.5rem; }
-  to { opacity: 1; translate: 0 0; }
-}
-
 @supports (animation-timeline: view()) {
-  :root { --timeline-view: view(); }
-
   @media (prefers-reduced-motion: no-preference) {
     /* Parallax leve nas imagens e barra de progresso, só com transform. */
-    /* A timeline vai por variável: o minificador do build juntaria animation e animation-timeline num shorthand inválido. */
     .parallax img {
       animation: drift linear both;
-      animation-timeline: var(--timeline-view);
-    }
-
-    /* Entrada das seções ao rolar: opacidade e translate curto, sem tocar no layout.
-       Sem suporte a view(), o conteúdo aparece direto. */
-    .home-section :is(h2, .home-lead, .poster, .visit-list > li, .brand-logos > li, .photo-frame, .faq details, .contact-statement, .link-row, .button-row) {
-      animation: reveal linear both;
-      animation-timeline: var(--timeline-view);
-      animation-range: entry 0% entry 70%;
-    }
-
-    /* Um controle focado nunca fica translúcido, mesmo na borda da tela. */
-    .home-section :is(.poster, .visit-list > li, .brand-logos > li, .faq details, .link-row, .button-row):focus-within {
-      animation: none;
+      animation-timeline: view();
     }
 
 
@@ -720,13 +677,32 @@
 }
 
 /* Camadas de fundo: ficam abaixo do conteúdo e não mudam o contraste do texto. */
-.campaign {
-  background:
-    radial-gradient(120% 95% at 50% 40%, transparent 58%, #1705063d 100%),
-    var(--padrao-aneis-claro) no-repeat right -12% top -34% / min(85vw, 760px) auto,
-    var(--padrao-armacao-claro) center / 240px 160px,
-    var(--color-brand-hover);
+/* Trama do hero como máscara de uma camada branca: o desenho é o mesmo dos outros fundos, mas máscara não é
+   candidata a LCP, então o título segue como LCP. A vinheta fica em outra camada, só com gradiente. */
+.campaign::before,
+.campaign::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
 }
+
+.campaign::before {
+  background: radial-gradient(120% 95% at 50% 40%, transparent 58%, #1705063d 100%);
+}
+
+.campaign::after {
+  background-color: #fff;
+  -webkit-mask:
+    var(--padrao-aneis-claro) no-repeat right -12% top -34% / min(85vw, 760px) auto,
+    var(--padrao-armacao-claro) center / 240px 160px;
+  mask:
+    var(--padrao-aneis-claro) no-repeat right -12% top -34% / min(85vw, 760px) auto,
+    var(--padrao-armacao-claro) center / 240px 160px;
+}
+
+.campaign-inner { z-index: 1; }
 
 .services {
   background:
@@ -763,11 +739,13 @@
     var(--color-blush);
 }
 
+/* Contato usa o vermelho mais claro (#e00000, 5,04:1 com branco): os padrões aqui são escuros, para nenhum ponto do fundo
+   ficar mais claro que a cor base (padrões claros somados chegavam a 4,26:1 no WebKit com DPR 2). */
 .contact-section {
   background:
     radial-gradient(120% 95% at 50% 40%, transparent 58%, #1705063d 100%),
-    var(--padrao-aneis-claro) no-repeat right -14% bottom -40% / min(85vw, 760px) auto,
-    var(--padrao-armacao-claro) center / 240px 160px,
+    var(--padrao-aneis-escuro) no-repeat right -14% bottom -40% / min(85vw, 760px) auto,
+    var(--padrao-armacao-escuro) center / 240px 160px,
     var(--color-brand);
 }
 
