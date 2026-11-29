@@ -1,0 +1,27 @@
+# Refaz o deploy de produção a cada 6 horas para o site buscar os posts novos do Instagram (issue #47).
+# Só chama o Deploy Hook da Vercel. Nenhuma action de terceiros, nenhuma permissão no repositório.
+# Secret necessário (criado pelo Celo): VERCEL_DEPLOY_HOOK_URL. Passo a passo: docs/instagram/GUIA-CELO.md
+name: Rebuild do feed do Instagram
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chamar o Deploy Hook da Vercel
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "::warning::Secret VERCEL_DEPLOY_HOOK_URL não cadastrado; nada a fazer."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$VERCEL_DEPLOY_HOOK_URL" > /dev/null
+          echo "Deploy solicitado."

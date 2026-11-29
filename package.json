@@ -8,13 +8,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node --env-file-if-exists=.env scripts/instagram-sync.mjs && astro build",
+    "instagram:sync": "node --env-file-if-exists=.env scripts/instagram-sync.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5"
   }
 }
