@@ -1,0 +1,73 @@
+---
+import BrandLogo from "./BrandLogo.astro";
+---
+
+<header data-testid="site-header">
+  <div class="site-container header-inner">
+    <a class="home-link" href="/" data-testid="home-link"><BrandLogo /></a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="/#lojas" data-testid="nav-stores">Nossas lojas</a></li>
+        <li><a class="directions-link" href="/#como-chegar" data-testid="nav-directions">Como chegar <span aria-hidden="true">↘</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    border-block-start: calc(var(--space) * 1) solid var(--color-logo-red);
+    border-block-end: 1px solid var(--color-rule);
+    background: var(--color-paper);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--space) * 2) calc(var(--space) * 5);
+    padding-block: calc(var(--space) * 3);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target);
+    padding-inline: calc(var(--space) * 3);
+    border-radius: var(--radius-control);
+  }
+
+  .home-link {
+    background: var(--color-ink);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space) * 1);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .directions-link {
+    gap: calc(var(--space) * 2);
+    background: var(--color-blush);
+    color: var(--color-brand);
+  }
+
+  @media (width >= 48rem) {
+    .header-inner {
+      padding-block: calc(var(--space) * 4);
+    }
+
+    ul {
+      font-size: 1rem;
+    }
+  }
+</style>

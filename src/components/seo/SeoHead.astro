@@ -1,0 +1,42 @@
+---
+import { existsSync } from "node:fs";
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  path?: string | undefined;
+  image?: string | undefined;
+}
+
+const { title, description, path = Astro.url.pathname, image } = Astro.props;
+const siteName = "Óticas AVAM";
+const isHome = path === "/";
+const pageTitle = isHome && title === siteName
+  ? "Ótica em Recife: óculos de grau e de sol | Óticas AVAM"
+  : title;
+const pageDescription = description ?? (isHome
+  ? "Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. 3 lojas no Boa Vista, Recife. Veja endereços e fale com a gente."
+  : undefined);
+const socialDescription = description ?? (isHome
+  ? "Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em 3 lojas no Boa Vista, Recife."
+  : undefined);
+
+const site = Astro.site;
+const canonical = site ? new URL(path, site).href : undefined;
+const defaultImage = "/og-avam.png";
+// O arquivo de compartilhamento chega em outro PR (#39).
+const imagePath = image ?? (existsSync(`public${defaultImage}`) ? defaultImage : undefined);
+const socialImage = site && imagePath ? new URL(imagePath, site).href : undefined;
+---
+
+<title>{pageTitle}</title>
+{pageDescription && <meta name="description" content={pageDescription} />}
+{canonical && <link rel="canonical" href={canonical} />}
+<meta property="og:title" content={pageTitle} />
+{socialDescription && <meta property="og:description" content={socialDescription} />}
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={siteName} />
+{canonical && <meta property="og:url" content={canonical} />}
+{socialImage && <meta property="og:image" content={socialImage} />}
+{socialImage && <meta name="twitter:card" content="summary_large_image" />}

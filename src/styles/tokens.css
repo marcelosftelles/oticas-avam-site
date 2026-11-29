@@ -1,0 +1,41 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme static {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-logo-red: #ff0000;
+  --color-ink: #1b1518;
+  --color-paper: #fff;
+  --color-canvas: #faf7f6;
+  --color-brand: #a81e30;
+  --color-brand-hover: #851426;
+  --color-blush: #f8e2e1;
+  --color-on-dark: #e2d7da;
+  --color-rule: #e9dddf;
+  --color-rule-dark: #53454c;
+  --text-status: 0.75rem;
+  --text-small: 0.875rem;
+  --text-section: 1.375rem;
+  --text-display: clamp(2.75rem, 8vw, 6.5rem);
+  --leading-display: 0.94;
+  --tracking-display: -0.065em;
+  --radius-panel: 1.5rem;
+  --radius-control: 0.75rem;
+  --shadow-control: 0 0.5rem 1.5rem #1b151830;
+}
+
+:root {
+  --space: 0.25rem;
+  --content-width: 72rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --touch-target: 2.75rem;
+  --focus-width: 0.1875rem;
+  --action-gap: 0.75rem;
+  --action-clearance: calc(4.5rem + env(safe-area-inset-bottom));
+  --motion-fast: 140ms;
+}
