@@ -90,9 +90,9 @@ const blockIndexing = true;
           if (!tabbing || !(target instanceof HTMLElement) || dock.contains(target)) return;
           const box = target.getBoundingClientRect();
           const style = getComputedStyle(target);
-          const ring = (parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)) || 0;
+          const ring = Math.max(0, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)) || 0;
           const overlap = box.bottom + ring - dock.getBoundingClientRect().top;
-          if (overlap > 0) window.scrollBy({ top: Math.min(overlap, Math.max(box.top, 0)), behavior: "instant" });
+          if (overlap > 0) window.scrollBy({ top: Math.ceil(Math.min(overlap, Math.max(box.top, 0))), behavior: "instant" });
         });
       }
     </script>
