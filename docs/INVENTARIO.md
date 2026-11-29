@@ -21,7 +21,7 @@ Não há fotos (lojas, fachada, equipe, produtos), textos institucionais, lista 
 | TikTok | https://www.tiktok.com/@oticasavam | `materiais/informacoes-da-otica.txt` |
 | Marcas | Ray-Ban, Zeiss | Celo, no chat, em 28/11/2026 |
 | Marcas | Oakley, Varilux / Essilor, Hoya e Transitions (duas marcas, decisão 17); há outras ainda não listadas (`PENDENTE`) | Celo, no chat, em 28/11/2026 |
-| Unidades em funcionamento | Av. Manoel Borba, 33 (Boa Vista); R. Dom Bôsco, 859 (Boa Vista); R. Imperatriz Tereza Cristina, 134, loja 2 (Boa Vista) | Celo, no chat, em 28/11/2026 |
+| Unidades em funcionamento | Av. Manoel Borba, 33 (Boa Vista); R. Dom Bôsco, 859 (Boa Vista). A unidade da R. Imperatriz Tereza Cristina, 134, loja 2, fechou (decisão 23) | Celo, no chat, em 28/11/2026 e 29/11/2026 |
 | Unidade fora | R. Joaquim Nabuco: não está em funcionamento, não entra no site | Celo, no chat, em 28/11/2026 |
 | Venda online | Não vende online | Regra do produto |
 
@@ -50,7 +50,7 @@ Telefone, CEP e horário de cada unidade continuam `PENDENTE` até o Celo confir
 | CNPJ | Razão social (segundo o diretório) | Endereço |
 |---|---|---|
 | 02.860.894/0001-15 | Imperatriz Diamond Vision Ltda | Av. Manoel Borba, 33, Boa Vista |
-| 33.614.155/0001-77 | Imperatriz Visão Óptica Ltda | R. Imperatriz Tereza Cristina, 134, loja 2, Boa Vista |
+| 33.614.155/0001-77 | Imperatriz Visão Óptica Ltda | R. Imperatriz Tereza Cristina, 134, loja 2, Boa Vista (unidade fechada, decisão 23) |
 | 33.610.766/0001-47 | não verificado | Av. Manoel Borba, 71, Edf. Katiana, Boa Vista |
 | 50.226.194/0001-16 | Imperatriz Gold Vision Ltda | R. Dom Bosco, 859, Boa Vista |
 | 59.960.576/0001-43 | não verificado | R. Joaquim Nabuco, 747, Derby |
@@ -86,7 +86,7 @@ Fontes: Google Maps (busca "Óticas Avam Recife"), [Instagram](https://www.insta
 
 ## 6. O que o Celo precisa confirmar
 
-1. **Unidades:** as 3 unidades estão confirmadas (seção 2). Falta telefone, WhatsApp, CEP e horário de cada uma, e qual delas é a "Manoel Borba 2" da página de links.
+1. **Unidades:** as 2 unidades ativas estão confirmadas (seção 2). Falta telefone, WhatsApp, CEP e horário de cada uma, e qual delas é a "Manoel Borba 2" da página de links.
 2. ~~WhatsApp principal~~: confirmado (decisão 14). Falta saber se cada unidade tem o seu.
 3. **Marcas:** as "outras" marcas além das confirmadas, e se há permissão para usar as logos.
 4. **Serviços** e a regra do exame de vista grátis.
