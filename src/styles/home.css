@@ -591,6 +591,19 @@
 .campaign-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, #17050642); }
 .visit { background: linear-gradient(135deg, var(--color-ink), #3a080b); }
 @media (max-width: 41.99rem) {
+  .campaign-inner {
+    block-size: calc(100svh - 111px - var(--action-clearance));
+    min-block-size: min-content;
+    grid-template-rows: auto minmax(10rem, 1fr);
+    row-gap: 1rem;
+    padding-block: 1rem 1.5rem;
+  }
+  .campaign-stage { align-self: stretch; }
+  .campaign-media {
+    position: absolute;
+    inset: 0;
+    max-block-size: 100%;
+  }
   .home-section { min-block-size: calc(100svh - 111px); }
   .about-photo { aspect-ratio: 1; }
 }
@@ -608,8 +621,8 @@
 @media (min-width: 42rem) {
   header.nav { position: fixed; inset: 0 0 auto; }
   .campaign-inner {
-    min-block-size: 100svh;
-    padding-block-start: calc(83px + clamp(2rem, 4vw, 4.5rem));
+    min-block-size: calc(100svh - var(--action-clearance));
+    padding-block: calc(83px + 1.5rem) 1.5rem;
     align-content: center;
   }
   .visit-heading .home-lead { margin-block-start: 0; max-inline-size: none; }

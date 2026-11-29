@@ -77,5 +77,19 @@ const blockIndexing = true;
     </main>
     <SiteFooter privacyHref={privacyHref} />
     {whatsappHref !== null && <nav class="contact-dock" aria-label="Atendimento"><WhatsAppAction floating /></nav>}
+    <script>
+      // O Firefox só rola ao focar um controle totalmente fora da tela: a faixa fixa pode cobrir a borda de um controle parcialmente visível.
+      const dock = document.querySelector<HTMLElement>(".contact-dock");
+      if (dock) {
+        document.addEventListener("focusin", ({ target }) => {
+          if (!(target instanceof HTMLElement) || dock.contains(target)) return;
+          const box = target.getBoundingClientRect();
+          const style = getComputedStyle(target);
+          const ring = (parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)) || 0;
+          const overlap = box.bottom + ring - dock.getBoundingClientRect().top;
+          if (overlap > 0) window.scrollBy({ top: Math.min(overlap, Math.max(box.top, 0)), behavior: "instant" });
+        });
+      }
+    </script>
   </body>
 </html>
