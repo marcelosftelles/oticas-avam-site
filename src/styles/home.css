@@ -1,0 +1,595 @@
+/* Home da Óticas AVAM: vermelho da logo (#ff0000 / #e00000), tinta escura e Archivo nos títulos. */
+
+@keyframes copy-arrives {
+  from { transform: translateY(0.9rem); }
+  to { transform: translateY(0); }
+}
+
+@keyframes drift {
+  from { transform: translateY(-6%) scale(1.14); }
+  to { transform: translateY(6%) scale(1.14); }
+}
+
+.home-section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+/* ---------- tipografia ---------- */
+
+.campaign h1,
+.home-section h2,
+.poster-band h3 {
+  font-family: var(--font-editorial);
+  text-transform: uppercase;
+}
+
+.campaign h1 {
+  font-size: clamp(2.6rem, 5vw + 1.2rem, 8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.campaign h1 em {
+  display: block;
+  color: var(--color-paper);
+  font-style: normal;
+}
+
+.home-section h2 {
+  font-size: clamp(2rem, 3.6vw + 1rem, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.home-lead {
+  max-inline-size: 38ch;
+  margin-block-start: 1.25rem;
+  color: var(--lead, var(--color-muted));
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.63rem;
+  margin-block-end: 1rem;
+  font-size: var(--text-status);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-label span {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- botões ---------- */
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-block-size: 3.25rem;
+  padding: 0.5rem 0.6rem 0.5rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.home-button span {
+  display: grid;
+  inline-size: 2rem;
+  block-size: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.home-button.is-light {
+  background: var(--color-paper);
+  color: var(--color-brand);
+}
+
+.home-button.is-light span {
+  background: var(--color-brand);
+  color: var(--color-paper);
+}
+
+.home-button.is-light:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.home-button.is-ghost {
+  border-color: var(--color-paper);
+  color: var(--color-paper);
+}
+
+.home-button.is-ghost span {
+  background: var(--color-paper);
+  color: var(--color-brand);
+}
+
+.home-button.is-ghost:hover {
+  background: var(--color-paper);
+  color: var(--color-brand);
+}
+
+.home-button.is-ghost:hover span {
+  background: var(--color-brand);
+  color: var(--color-paper);
+}
+
+.home-button:focus-visible {
+  outline-color: var(--color-paper);
+  box-shadow: 0 0 0 0.35rem var(--color-ink);
+}
+
+/* ---------- hero ---------- */
+
+.campaign {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-brand-hover);
+  color: var(--color-paper);
+  --lead: #fff;
+}
+
+.campaign-inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 2.5rem clamp(1.5rem, 4vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 4.5rem);
+}
+
+.campaign-stage {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.campaign-media,
+.photo-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-brand-deep);
+}
+
+.campaign-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  box-shadow: 0.9rem 0.9rem 0 var(--color-ink);
+}
+
+.campaign-media img,
+.photo-frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.campaign-media img {
+  object-position: 50% 36%;
+}
+
+.services {
+  background: var(--color-paper);
+}
+
+.services h2,
+.about-section h2,
+.faq-section h2 {
+  position: relative;
+  padding-block-start: 1.25rem;
+}
+
+.services h2::before,
+.about-section h2::before,
+.faq-section h2::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 4rem;
+  block-size: 0.5rem;
+  background: var(--color-logo-red);
+  content: "";
+}
+
+.poster-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.poster {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--color-brand);
+  color: var(--color-paper);
+}
+
+.poster-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  background: var(--color-brand-deep);
+}
+
+.poster-image img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.poster-band {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.poster-band h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2.35rem);
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+.poster-band p:last-child {
+  max-inline-size: 34ch;
+  margin-block-start: 0.4rem;
+}
+
+.image-disclosure {
+  position: absolute;
+  inset: auto auto 0.75rem 0.75rem;
+  max-inline-size: calc(100% - 1.5rem);
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-status);
+  font-weight: 800;
+}
+
+/* ---------- lojas ---------- */
+
+.visit {
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  --lead: var(--color-on-dark);
+}
+
+.visit-list address {
+  margin-block-start: 0.6rem;
+  font-style: normal;
+}
+
+.visit-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: var(--touch-target);
+  margin-block-start: 1rem;
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  font-weight: 800;
+}
+
+.visit-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.visit-list a:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* ---------- marcas ---------- */
+
+.brand-section {
+  background: var(--color-brand-hover);
+  color: var(--color-paper);
+  --lead: #fff;
+}
+
+.about,
+.brand-inner,
+.contact-inner,
+.faq,
+.visit-heading {
+  display: grid;
+  gap: 2rem 24px;
+  align-items: center;
+}
+
+.brand-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.6rem;
+  margin-block-start: 1.75rem;
+}
+
+.brand-list li {
+  display: grid;
+  min-block-size: 3.5rem;
+  place-items: center;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.brand-photo,
+.contact-photo,
+.about-photo {
+  border-radius: 1.5rem;
+}
+
+.brand-photo {
+  aspect-ratio: 4 / 3;
+  box-shadow: 0.9rem 0.9rem 0 var(--color-ink);
+}
+
+/* ---------- sobre ---------- */
+
+.about-section {
+  background: var(--color-paper);
+}
+
+.about-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.about-stage { position: relative; }
+@media (min-width: 42rem) {
+  /* Alinha o topo da foto com a primeira linha do título, que começa abaixo da barra vermelha. */
+  .about-stage { padding-block-start: 1.25rem; }
+}
+
+/* ---------- perguntas ---------- */
+
+.faq-section {
+  background: var(--color-blush);
+}
+
+.faq details {
+  border-block-start: 2px solid var(--color-ink);
+}
+
+.faq details:last-child {
+  border-block-end: 2px solid var(--color-ink);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  font-weight: 800;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary span::before {
+  display: grid;
+  inline-size: 2rem;
+  block-size: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-paper);
+  content: "+";
+}
+
+.faq details[open] summary span::before {
+  content: "−";
+}
+
+.faq details p {
+  max-inline-size: 54ch;
+  padding-block-end: 1rem;
+  color: var(--color-muted);
+}
+
+/* ---------- contato ---------- */
+
+.contact-section {
+  overflow: hidden;
+  background: var(--color-brand);
+  color: var(--color-paper);
+  --lead: #fff;
+}
+
+.contact-statement {
+  max-inline-size: 26ch;
+  margin-block: 1.25rem 0.5rem;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.contact-photo {
+  aspect-ratio: 5 / 4;
+  box-shadow: 0.9rem 0.9rem 0 var(--color-ink);
+}
+
+.contact-section .home-button {
+  margin-block-start: 1rem;
+}
+
+/* ---------- breakpoints ---------- */
+
+@media (min-width: 42rem) {
+  .campaign-inner,
+  .visit-heading,
+  .about,
+  .brand-inner,
+  .contact-inner,
+  .faq {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .campaign-media {
+    aspect-ratio: 1;
+    max-block-size: calc(100svh - 12rem);
+  }
+
+
+  .visit-list,
+  .poster-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .visit-heading {
+    align-items: end;
+  }
+
+}
+
+@media (min-width: 64rem) {
+  .campaign-inner {
+    min-block-size: calc(100svh - 83px);
+  }
+
+  .home-section:is(.visit, .services, .about-section, .brand-section, .contact-section, .faq-section) {
+    display: grid;
+    align-items: center;
+    min-block-size: 100svh;
+  }
+
+  .services,
+  .visit {
+    padding-block: clamp(3rem, 6vh, 5rem);
+  }
+}
+
+/* ---------- movimento (só com preferência normal) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .campaign-copy > * {
+    animation: copy-arrives 520ms both;
+  }
+
+  .campaign-copy > :nth-child(2) { animation-delay: 60ms; }
+  .campaign-copy > :nth-child(3) { animation-delay: 120ms; }
+  .campaign-copy > :nth-child(4) { animation-delay: 180ms; }
+
+
+  .home-button,
+  .home-button span {
+    transition: transform 220ms ease-out;
+  }
+
+  .visit-list a span,
+  .brand-list li,
+  .poster,
+  .photo-frame img,
+  .poster-image img {
+    transition: transform 220ms ease-out, background-color 220ms ease-out, color 220ms ease-out;
+  }
+
+  /* Seta inspirada no Forge Lime CTA (uiverse-astronaut, MIT): https://uiverse.io/uiverse-astronaut/good-treefrog-19 */
+  .home-button:is(:hover, :focus-visible) span,
+  .visit-list a:is(:hover, :focus-visible) span {
+    transform: translate(2px, -2px);
+  }
+
+  .home-button:active {
+    transform: translateY(2px);
+  }
+
+  .brand-list li:hover {
+    background: var(--color-paper);
+    color: var(--color-brand);
+    transform: translateY(-3px);
+  }
+
+  .poster:hover {
+    transform: translateY(-6px);
+  }
+
+  .poster:nth-child(2):hover {
+    transform: translateY(-6px);
+  }
+}
+
+
+@media (max-width: 63.99rem) {
+  .campaign-inner { min-block-size: calc(100svh - 111px); }
+  .home-section { min-block-size: 100svh; display: grid; align-items: center; }
+}
+
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Parallax leve nas imagens e barra de progresso, só com transform. */
+    .parallax img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+
+  }
+}
+
+.profile-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; color: var(--color-brand-hover); text-decoration: underline; font-weight: 700; }
+.campaign-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, #17050642); }
+.visit { background: linear-gradient(135deg, var(--color-ink), #3a080b); }
+.brand-list { grid-template-columns: none; gap: 0; }
+.brand-list li { display: flex; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding-inline: 0; }
+@media (max-width: 41.99rem) {
+  .home-section { min-block-size: calc(100svh - 111px); }
+  .about-photo { aspect-ratio: 1; }
+}
+
+.visit-list address strong { font: 750 clamp(1.25rem, 2vw, 1.85rem)/1.15 var(--font-editorial); }
+.visit-list li { background: transparent; border-radius: 0; border-top: 1px solid currentColor; padding-inline: 0; }
+.poster-band { background: var(--color-brand-deep); }
+.faq-photo { width: 100%; height: clamp(11rem, 35vh, 22rem); object-fit: cover; object-position: center 36%; border-radius: var(--radius-panel); margin-top: 1.75rem; }
+@media (min-width: 42rem) {
+  .campaign-inner, .about, .visit-heading, .brand-inner, .contact-inner, .faq { align-items: start; column-gap: 24px; }
+  .poster-grid { column-gap: 24px; }
+}
+
+/* O cabeçalho ocupa a primeira faixa do hero nas telas largas. */
+@media (min-width: 42rem) {
+  header.nav { position: fixed; inset: 0 0 auto; }
+  .campaign-inner {
+    min-block-size: 100svh;
+    padding-block-start: calc(83px + clamp(2rem, 4vw, 4.5rem));
+    align-content: center;
+  }
+  .visit-heading .home-lead { margin-block-start: 0; max-inline-size: none; }
+  .faq { align-items: stretch; }
+}
+.visit { background: var(--color-ink); }

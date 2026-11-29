@@ -1,0 +1,112 @@
+---
+import BrandLogo from "./BrandLogo.astro";
+---
+
+<header class="nav" data-testid="site-header">
+  <a class="skip-link" href="#conteudo" data-testid="skip-link">Pular para o conteúdo</a>
+  <div class="site-container wrap header-inner">
+    <a class="home-link" href="/" data-testid="home-link"><BrandLogo /></a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li class="nav-extra"><a href="/#servicos">Óculos e lentes</a></li>
+        <li><a href="/#lojas" data-testid="nav-stores">Nossas lojas</a></li>
+        <li><a class="directions-link" href="/#como-chegar" data-testid="nav-directions">Como chegar <span aria-hidden="true">↘</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    z-index: 15;
+    inset-block-start: 0;
+    border-block-start: 6px solid var(--color-logo-red);
+    border-block-end: 1px solid var(--color-rule);
+    background: var(--color-paper);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--space) * 2) calc(var(--space) * 5);
+    padding-block: calc(var(--space) * 2);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target);
+    padding-inline: calc(var(--space) * 3);
+    border-radius: var(--radius-control);
+  }
+
+  .home-link {
+    padding-inline: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    z-index: 20;
+    inset: calc(var(--space) * 2) auto auto var(--gutter);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-weight: 750;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space) * 1);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .directions-link {
+    gap: calc(var(--space) * 2);
+    color: var(--color-brand-hover);
+    font-weight: 800;
+  }
+
+  .directions-link:focus-visible { outline: 3px solid var(--color-ink); }
+
+  .directions-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (width < 42rem) {
+    .nav-extra {
+      display: none;
+    }
+
+    .header-inner {
+      flex-direction: column;
+      gap: 0 0.75rem;
+    }
+
+    nav a {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  @media (width >= 42rem) {
+    .header-inner {
+      padding-block: calc(var(--space) * 4);
+    }
+
+    ul {
+      font-size: 1rem;
+    }
+  }
+</style>

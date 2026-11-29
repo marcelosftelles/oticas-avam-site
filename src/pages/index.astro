@@ -1,0 +1,189 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { locations } from "../components/StoreLocations";
+import { whatsappHref } from "../components/whatsapp";
+import { home } from "../content/home";
+import { company } from "../data";
+import "../styles/home.css";
+
+// Chamadas de campanha sem preço, prazo, percentual ou condição: só descrevem a categoria.
+// Textos de apoio de cada pôster vêm de src/content/home.ts.
+const posters = [
+  { src: "/img/armacoes.webp", width: 800, height: 600, alt: "Duas armações de grau sem marca sobre uma pedra clara" },
+  { src: "/img/sol-vermelho.webp", width: 800, height: 600, alt: "Óculos escuros de acetato preto sobre fundo vermelho" },
+  { src: "/img/lentes.webp", width: 800, height: 600, alt: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa" },
+];
+
+const [heroCategory, heroCity] = home.hero.heading.split(" em ");
+const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
+const brands = company.brands.confirmed;
+---
+
+<BaseLayout
+  title="Ótica em Recife: óculos de grau e de sol | Óticas AVAM"
+  description="Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. 3 lojas no Boa Vista, Recife. Veja endereços e fale com a gente."
+  socialDescription="Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em 3 lojas no Boa Vista, Recife."
+  place
+>
+
+  <section class="campaign" aria-labelledby="hero-title" data-testid="hero">
+    <div class="site-container wrap campaign-inner">
+      <div class="campaign-copy hero-text" data-enter>
+        <p class="section-label"><span aria-hidden="true"></span> Óticas AVAM · Boa Vista</p>
+        <h1 id="hero-title">{heroCategory}{heroCity && <> <em>em {heroCity}</em></>}</h1>
+        <p class="home-lead">{home.hero.lead}</p>
+        <div class="button-row">
+          <a class="home-button is-light" href="#lojas" data-testid="hero-stores">
+            {home.hero.storesAction} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="home-button is-ghost" href="#servicos">
+            Óculos e lentes <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <div class="campaign-stage">
+        <picture class="campaign-media">
+          <source media="(max-width: 639px)" srcset="/img/campanha-grau-480.webp" />
+          <Image
+            src="/img/campanha-grau.webp"
+            width={896}
+            height={1120}
+            alt="Retrato ilustrativo de mulher com óculos de grau em acetato vinho"
+            fetchpriority="high"
+            loading="eager"
+          />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section services" id="servicos" aria-labelledby="services-title" data-testid="services">
+    <div class="site-container wrap">
+      <h2 id="services-title">{home.services.heading}</h2>
+      <div class="poster-grid">
+        {home.services.items.map(({ heading, body }, index) => (
+          <article class="poster">
+            <div class="poster-image parallax">
+              <Image {...posters[index]} class="poster-img" loading="lazy" />
+              <span class="image-disclosure">Imagem ilustrativa</span>
+            </div>
+            <div class="poster-band">
+              <h3>{heading}</h3>
+              <p>{body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <a class="profile-link" href="#lojas" data-testid="services-stores">Escolher uma loja <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="visit home-section" id="lojas" aria-labelledby="stores-title" data-testid="stores">
+    <div class="site-container wrap visit-content">
+      <div class="visit-heading">
+        <h2 id="stores-title">{home.stores.heading}</h2>
+        <p class="home-lead">{home.stores.body}</p>
+      </div>
+      <ul class="visit-list" id="como-chegar" tabindex="-1">
+        {locations.map(({ label, district, directions }) => (
+          <li>
+            <address><strong>{label}</strong><br />{district}</address>
+            <a
+              href={directions}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${home.stores.directionsAction} para ${label} no Google Maps (nova aba)`}
+              data-testid="store-directions"
+            >
+              {home.stores.directionsAction} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
+    <div class="site-container wrap brand-inner">
+      <div>
+        <h2 id="brands-title">{home.brands.heading}</h2>
+        <p class="home-lead">{home.brands.body}</p>
+        <ul class="brand-list">
+          {brands.map((brand) => <li>{brand}</li>)}
+        </ul>
+      </div>
+      <div class="photo-frame brand-photo parallax">
+        <Image src="/img/detalhe-armacao.webp" width={800} height={600} alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section about-section" id="sobre" aria-labelledby="about-title" data-testid="about">
+    <div class="site-container wrap about">
+      <div class="about-copy">
+        <h2 id="about-title">{home.about.heading}</h2>
+        <p class="home-lead">{home.about.body}</p>
+        <a class="profile-link" href={company.social.instagram}>Acompanhe a AVAM no Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="about-stage">
+        <div class="photo-frame about-photo parallax">
+          <Image
+            src="/img/otica-ilustrativa.webp"
+            width={1120}
+            height={630}
+            alt="Ambiente fictício de ótica, com armações expostas em prateleiras de madeira"
+            loading="lazy"
+          />
+          <span class="image-disclosure">Imagem ilustrativa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- #15: publicar avaliações somente com fonte e autorização. -->
+  <section class="home-section faq-section" id="faq" aria-labelledby="faq-title" data-testid="faq">
+    <div class="site-container wrap faq">
+      <div>
+        <h2 id="faq-title">{home.faq.heading}</h2>
+        <img class="faq-photo" src="/img/campanha-sol.webp" width="600" height="750" alt="Retrato ilustrativo de homem com óculos escuros" loading="lazy" />
+      </div>
+      <div>
+        {faqItems.map(({ question, answer }) => (
+          <details>
+            <summary data-testid="faq-question">{question}<span aria-hidden="true"></span></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section home-section" id="contato" aria-labelledby="contact-title" data-testid="contact">
+    <div class="site-container wrap contact-inner">
+      <div>
+        <h2 id="contact-title">{whatsappHref === null ? "Visite a AVAM" : home.contact.heading}</h2>
+        {whatsappHref === null ? (
+          <>
+            <p class="contact-statement">Para conversar sobre armações e lentes, visite uma das nossas lojas no Boa Vista.</p>
+            <a class="home-button is-light" href="#lojas">{home.hero.storesAction} <span aria-hidden="true">↗</span></a>
+          </>
+        ) : (
+          <>
+            <p class="contact-statement">{home.contact.body}</p>
+            <a class="home-button is-light" href={whatsappHref}>{home.contact.whatsappAction} <span aria-hidden="true">↗</span></a>
+          </>
+        )}
+      </div>
+      <div class="photo-frame contact-photo parallax">
+        <Image
+          src="/img/prova-de-armacao.webp"
+          width={800}
+          height={640}
+          alt="Retrato ilustrativo de mulher experimentando uma armação diante de um espelho"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

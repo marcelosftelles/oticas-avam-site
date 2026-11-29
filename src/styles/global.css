@@ -1,1 +1,27 @@
 @import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    scroll-padding-block: 6rem var(--action-clearance);
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid currentColor;
+    outline-offset: var(--focus-width);
+  }
+}
+
+@layer components {
+  .site-container {
+    inline-size: min(100% - 2 * var(--gutter), var(--content-width));
+    margin-inline: auto;
+  }
+}

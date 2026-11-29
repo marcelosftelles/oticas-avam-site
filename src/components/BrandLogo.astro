@@ -1,0 +1,19 @@
+---
+import { Image } from "astro:assets";
+---
+
+<Image
+  src="/img/logo-avam.webp"
+  alt="Óticas AVAM"
+  width={576}
+  height={90}
+  class="logo"
+  loading="eager"
+/>
+
+<style>
+  .logo {
+    inline-size: clamp(8rem, 14vw, 11.5rem);
+    block-size: auto;
+  }
+</style>
