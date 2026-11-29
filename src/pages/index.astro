@@ -5,6 +5,7 @@ import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
 import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 import { brandLogos } from "../components/brandLogos";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
@@ -113,6 +114,8 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
       <div class="button-row"><WhatsAppAction placement="stores" /></div>
     </div>
   </section>
+
+  <GoogleReviews />
 
   <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
     <div class="site-container wrap brand-inner">
