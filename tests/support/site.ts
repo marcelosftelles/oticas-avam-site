@@ -51,27 +51,3 @@ export function readRepoFile(relative: string): string | null {
   const file = path.join(repoRoot, relative);
   return existsSync(file) ? readFileSync(file, "utf8") : null;
 }
-
-/**
- * URL do site (`site` em astro.config.mjs), ou `null` enquanto o domínio é PENDENTE.
- * Comentários são ignorados, para que um "site:" escrito num comentário não conte.
- */
-function readSiteUrl(): string | null {
-  const source = readRepoFile("astro.config.mjs");
-  if (!source) return null;
-  const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
-  const match = code.match(/\bsite\s*:\s*(["'`])(https?:\/\/[^"'`]+)\1/);
-  return match ? match[2] : null;
-}
-
-/** Ativação automática: canonical, og:url, robots e sitemap dependem do `site`. */
-export const siteUrl = readSiteUrl();
-
-export const NO_SITE_REASON =
-  "PENDENTE: `site` não definido em astro.config.mjs (domínio do Celo). Canonical, og:url, robots.txt e sitemap NÃO foram avaliados.";
-
-/** URL canônica esperada de uma página: `site` + caminho. */
-export function expectedCanonical(urlPath: string): string {
-  if (!siteUrl) throw new Error("expectedCanonical exige `site` definido");
-  return new URL(urlPath, siteUrl).href;
-}

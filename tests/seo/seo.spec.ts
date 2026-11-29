@@ -1,14 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { metaContent } from "../support/dom";
 import { skipWithoutPages } from "../support/guard";
-import {
-  baseURL,
-  distDir,
-  expectedCanonical,
-  NO_SITE_REASON,
-  pages,
-  siteUrl,
-} from "../support/site";
+import { baseURL, distDir, pages } from "../support/site";
+import { blocksEverything, declaredSitemaps, isSameOrigin, sitemapLocs } from "../support/seo-rules";
+import { expectedCanonical, NO_SITE_REASON, resolveSiteUrl } from "../support/site-url";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -24,6 +19,10 @@ const FORBIDDEN_TERMS = [
 ];
 
 skipWithoutPages();
+
+// Valor efetivo do `site` (variável de ambiente incluída). Lança erro se `site` estiver
+// configurado e não puder ser resolvido: isso reprova, não pula.
+const siteUrl = await resolveSiteUrl();
 
 for (const url of pages) {
   test(`seo ${url}`, async ({ page }, testInfo) => {
@@ -110,7 +109,7 @@ for (const url of pages) {
   test(`canonical e og:url ${url}`, async ({ page }) => {
     test.skip(!siteUrl, NO_SITE_REASON);
     await page.goto(url);
-    const expected = expectedCanonical(url);
+    const expected = expectedCanonical(siteUrl!, url);
 
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical, "um único canonical").toHaveCount(1);
@@ -169,62 +168,45 @@ test("404 com title e description, sem noindex", async ({ page }) => {
 
 // ---------- robots.txt e sitemap: obrigatórios quando há `site` e páginas ----------
 
-/** True se o robots.txt bloqueia `/` para todos os robôs (`User-agent: *`). */
-function blocksEverything(robotsTxt: string): boolean {
-  let applies = false;
-  let previousWasAgent = false;
-  for (const rawLine of robotsTxt.split(/\r?\n/)) {
-    const line = rawLine.replace(/#.*/, "").trim();
-    if (!line) continue;
-    const [rawKey, ...rest] = line.split(":");
-    const key = rawKey.trim().toLowerCase();
-    const value = rest.join(":").trim();
-    if (key === "user-agent") {
-      applies = previousWasAgent ? applies || value === "*" : value === "*";
-      previousWasAgent = true;
-      continue;
-    }
-    previousWasAgent = false;
-    if (applies && key === "disallow" && value === "/") return true;
-  }
-  return false;
-}
-
-test("robots.txt: 200, sem Disallow: /, com Sitemap absoluto", async ({ request }) => {
+test("robots.txt: 200, sem Disallow: /, com Sitemap no mesmo host do site", async ({ request }) => {
   test.skip(!siteUrl, NO_SITE_REASON);
   const response = await request.get("/robots.txt");
   expect(response.status(), "robots.txt precisa existir (public/robots.txt)").toBe(200);
   const body = await response.text();
   expect(blocksEverything(body), "robots.txt bloqueia o site inteiro (Disallow: /)").toBe(false);
-  const sitemapLine = body.match(/^sitemap:\s*(\S+)/im);
-  expect(sitemapLine, "linha Sitemap: ausente no robots.txt").not.toBeNull();
-  expect(
-    sitemapLine![1].startsWith(new URL(siteUrl!).origin),
-    `Sitemap deve ser absoluto no domínio do site: ${sitemapLine![1]}`,
-  ).toBe(true);
+
+  const sitemaps = declaredSitemaps(body);
+  expect(sitemaps.length, "linha Sitemap: ausente no robots.txt").toBeGreaterThan(0);
+  for (const sitemap of sitemaps) {
+    // Origem inteira (esquema, host e porta), não só o começo do texto.
+    expect(isSameOrigin(sitemap, siteUrl!), `Sitemap fora do domínio do site: ${sitemap}`).toBe(true);
+  }
 });
 
-test("sitemap: 200 e lista todas as páginas do build", async ({ request }) => {
+test("sitemap: mesmo host do site, 200 e lista todas as páginas do build", async ({ request }) => {
   test.skip(!siteUrl, NO_SITE_REASON);
   const robots = await request.get("/robots.txt");
-  const declared = (await robots.text()).match(/^sitemap:\s*(\S+)/im)?.[1];
-  expect(declared, "robots.txt sem linha Sitemap:").toBeTruthy();
+  const declared = declaredSitemaps(await robots.text());
+  expect(declared.length, "robots.txt sem linha Sitemap:").toBeGreaterThan(0);
 
   const fetchXml = async (absolute: string): Promise<string> => {
-    // O arquivo é servido por BASE_URL (preview ou local), mas o caminho vem do robots.txt.
+    // Confere a origem ANTES de servir o caminho local: o arquivo vem de BASE_URL (preview
+    // ou local), então um sitemap declarado em outro domínio passaria despercebido.
+    expect(isSameOrigin(absolute, siteUrl!), `sitemap fora do domínio do site: ${absolute}`).toBe(true);
     const response = await request.get(new URL(new URL(absolute).pathname, baseURL).href);
     expect(response.status(), `sitemap ${absolute}`).toBe(200);
     return response.text();
   };
-  const locs = (xml: string) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
 
   const entries: string[] = [];
-  for (const loc of locs(await fetchXml(declared!))) {
-    // Índice de sitemaps: abre cada sitemap filho.
-    if (loc.endsWith(".xml")) entries.push(...locs(await fetchXml(loc)));
-    else entries.push(loc);
+  for (const sitemap of declared) {
+    for (const loc of sitemapLocs(await fetchXml(sitemap))) {
+      // Índice de sitemaps: abre cada sitemap filho (também no mesmo host).
+      if (loc.endsWith(".xml")) entries.push(...sitemapLocs(await fetchXml(loc)));
+      else entries.push(loc);
+    }
   }
   for (const url of pages) {
-    expect(entries, `página fora do sitemap: ${url}`).toContain(expectedCanonical(url));
+    expect(entries, `página fora do sitemap: ${url}`).toContain(expectedCanonical(siteUrl!, url));
   }
 });

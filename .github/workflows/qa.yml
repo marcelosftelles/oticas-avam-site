@@ -82,6 +82,30 @@ jobs:
           path: dist/
           retention-days: 7
 
+  unit:
+    name: Testes das regras do gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Instalar as ferramentas de QA
+        run: npm ci --prefix tests
+      - name: Checar tipos dos testes
+        working-directory: tests
+        run: npm run typecheck
+      - name: Rodar os testes das regras (sem navegador)
+        working-directory: tests
+        run: npx playwright test --project=unit
+        env:
+          CI: "true"
+
   e2e:
     name: Playwright (${{ matrix.browser }}, mobile e desktop)
     needs: build
@@ -170,7 +194,7 @@ jobs:
 
   gate:
     name: QA gate
-    needs: [build, e2e, lighthouse]
+    needs: [build, unit, e2e, lighthouse]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -178,6 +202,7 @@ jobs:
       - name: Decidir o resultado
         env:
           BUILD: ${{ needs.build.result }}
+          UNIT: ${{ needs.unit.result }}
           E2E: ${{ needs.e2e.result }}
           LIGHTHOUSE: ${{ needs.lighthouse.result }}
           HAS_PAGES: ${{ needs.build.outputs.has_pages }}
@@ -190,13 +215,14 @@ jobs:
             echo "| Etapa | Resultado |"
             echo "|---|---|"
             echo "| Build e auditoria | $BUILD |"
+            echo "| Testes das regras do gate | $UNIT |"
             echo "| Playwright (3 navegadores, mobile e desktop) | $E2E |"
             echo "| Lighthouse CI (mobile) | $LIGHTHOUSE |"
             echo
             echo "Páginas geradas pelo build: ${PAGE_COUNT:-?}"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          for result in "$BUILD" "$E2E" "$LIGHTHOUSE"; do
+          for result in "$BUILD" "$UNIT" "$E2E" "$LIGHTHOUSE"; do
             if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
               echo "::error::QA gate REPROVADO: veja as etapas acima."
               echo "**REPROVADO.**" >> "$GITHUB_STEP_SUMMARY"

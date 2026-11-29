@@ -49,7 +49,11 @@ export default defineConfig({
     locale: "pt-BR",
     timezoneId: "America/Recife",
   },
-  projects,
+  projects: [
+    // Testes das regras do gate (casos bons e ruins): sem navegador, sem páginas.
+    { name: "unit", testMatch: /.*\.unit\.spec\.ts$/ },
+    ...projects.map((project) => ({ ...project, testIgnore: /.*\.unit\.spec\.ts$/ })),
+  ],
   // Sem páginas não há o que servir; os testes de página são pulados.
   webServer:
     hasPages && !isRemote
