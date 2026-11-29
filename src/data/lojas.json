@@ -22,7 +22,8 @@
       "saturday": null,
       "sunday": null
     },
-    "coordinates": null
+    "coordinates": null,
+    "googlePlaceId": null
   },
   {
     "id": "dom-bosco-859",
@@ -47,7 +48,8 @@
       "saturday": null,
       "sunday": null
     },
-    "coordinates": null
+    "coordinates": null,
+    "googlePlaceId": null
   },
   {
     "id": "imperatriz-134-loja-2",
@@ -72,6 +74,7 @@
       "saturday": null,
       "sunday": null
     },
-    "coordinates": null
+    "coordinates": null,
+    "googlePlaceId": null
   }
 ]

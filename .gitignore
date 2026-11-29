@@ -12,3 +12,6 @@ npm-debug.log*
 *.pem
 *.key
 
+# Gerados por scripts/google-reviews-sync.mjs a cada build (avaliações do Google)
+src/data/avaliacoes.generated.json
+public/img/avaliacoes/

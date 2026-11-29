@@ -21,6 +21,8 @@ interface Store {
   whatsapp: string | null;
   hours: Record<Day, { opensAt: string; closesAt: string }[] | null>;
   coordinates: { latitude: number; longitude: number } | null;
+  /** Place ID do Google (avaliações, #15). null = PENDENTE: obter com `npm run places:find` e conferir no Maps. */
+  googlePlaceId: string | null;
 }
 
 interface Company {

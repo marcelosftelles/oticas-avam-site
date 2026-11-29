@@ -1,0 +1,108 @@
+---
+import { getGoogleReviews } from "../data/avaliacoes";
+
+// Versão mínima e acessível; o Frontend refina o visual. Regras do Google (atribuição, autor,
+// texto sem edição): docs/avaliacoes/regras-google.md. Não use set:html com os campos das avaliações.
+const { generatedAt, stores } = getGoogleReviews();
+const hasData = generatedAt !== null;
+const queriedOn = generatedAt
+  ? new Date(generatedAt).toLocaleDateString("pt-BR", { timeZone: "America/Recife" })
+  : null;
+const formatRating = (value: number) => value.toFixed(1).replace(".", ",");
+---
+
+<section class="reviews home-section" id="avaliacoes" aria-labelledby="reviews-title" data-testid="reviews">
+  <div class="site-container wrap reviews-inner">
+    <h2 id="reviews-title">Avaliações no Google</h2>
+    <ul class="reviews-stores">
+      {stores.map((store) => (
+        <li class="reviews-store" data-testid="reviews-store">
+          <h3>{store.label}</h3>
+          {store.status === "ok" && store.rating !== null && store.ratingCount !== null && (
+            <p class="reviews-summary">
+              <strong>{formatRating(store.rating)}</strong> de 5 · {store.ratingCount} {store.ratingCount === 1 ? "avaliação" : "avaliações"}
+            </p>
+          )}
+          {store.reviews.length > 0 && (
+            <ul class="reviews-list">
+              {store.reviews.map((review) => (
+                <li>
+                  <figure>
+                    <figcaption>
+                      {review.avatar && <img src={review.avatar} width="48" height="48" alt="" loading="lazy" decoding="async" />}
+                      <span>
+                        {review.authorUri ? (
+                          <a href={review.authorUri} target="_blank" rel="noopener noreferrer">{review.authorName}</a>
+                        ) : (
+                          review.authorName
+                        )}
+                        <span class="visually-hidden"> deu {review.rating} de 5 estrelas</span>
+                        <span aria-hidden="true" class="reviews-stars">{"★".repeat(Math.round(review.rating))}{"☆".repeat(5 - Math.round(review.rating))}</span>
+                        {review.relativeTime && <small>{review.relativeTime}</small>}
+                      </span>
+                    </figcaption>
+                    {review.text && <blockquote lang={review.language ?? undefined}><p>{review.text}</p></blockquote>}
+                    <p class="reviews-links">
+                      {review.reviewUri && <a href={review.reviewUri} target="_blank" rel="noopener noreferrer">Ver no Google Maps<span class="visually-hidden"> (nova aba)</span></a>}
+                      {review.flagUri && <a href={review.flagUri} target="_blank" rel="noopener noreferrer">Denunciar<span class="visually-hidden"> esta avaliação (nova aba)</span></a>}
+                    </p>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
+          <a class="reviews-all" href={store.mapsUrl} target="_blank" rel="noopener noreferrer" data-testid="reviews-all">
+            {store.status === "ok" ? "Ver todas no Google" : "Ver avaliações no Google"}<span class="visually-hidden"> de {store.label} (nova aba)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {hasData && (
+      <p class="reviews-note">
+        Avaliações de clientes publicadas no Google Maps, na ordem de relevância definida pelo Google. Consultadas em {queriedOn}.
+        <span class="reviews-attribution">Google Maps</span>
+      </p>
+    )}
+  </div>
+</section>
+
+<style>
+  .reviews-inner { display: grid; gap: 1.5rem; }
+  .reviews-stores, .reviews-list { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .reviews-stores { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .reviews-store { display: grid; align-content: start; gap: 0.75rem; }
+  .reviews-summary { margin: 0; color: var(--color-muted); }
+  .reviews-list li { padding-block-start: 0.75rem; border-block-start: 1px solid var(--color-rule); }
+  .reviews-list figure { display: grid; gap: 0.5rem; margin: 0; }
+  .reviews-list figcaption { display: flex; align-items: center; gap: 0.75rem; }
+  .reviews-list figcaption > span { display: grid; gap: 0.125rem; }
+  .reviews-list img { border-radius: 50%; object-fit: cover; }
+  .reviews-list blockquote { margin: 0; }
+  .reviews-list blockquote p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .reviews-stars { color: var(--color-brand-deep); letter-spacing: 0.1em; }
+  .reviews-list small { color: var(--color-muted); }
+  .reviews-links { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; font-size: var(--text-small); }
+  .reviews-all {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target);
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: var(--color-paper);
+    font-weight: 800;
+  }
+  .reviews-all:hover { background: var(--color-brand-hover); }
+  .reviews-note { margin: 0; color: var(--color-muted); font-size: var(--text-small); }
+  .reviews-attribution { margin-inline-start: 0.5rem; font-weight: 800; }
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
