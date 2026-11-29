@@ -71,7 +71,8 @@ const blockIndexing = true;
     <slot name="head" />
   </head>
   <body class:list={[{ "with-contact-dock": whatsappHref !== null }]}>
-    <div class="site-view">
+    {/* Com a faixa de atendimento, .site-view rola em vez da página; tabindex="-1" evita que o Firefox o ponha no Tab antes do skip link. */}
+    <div class="site-view" tabindex={whatsappHref !== null ? "-1" : undefined}>
       <SiteHeader />
       <main id="conteudo" tabindex="-1" data-testid="main-content">
         <slot />

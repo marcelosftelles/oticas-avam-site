@@ -33,6 +33,7 @@
   block-size: 100dvh;
 }
 .with-contact-dock .site-view { overflow-y: auto; scroll-padding-block: 6rem 1rem; }
+.with-contact-dock .site-view:focus { outline: none; }
 .contact-dock {
   display: flex;
   justify-content: flex-end;
