@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StructuredData from "../components/seo/StructuredData.astro";
@@ -22,6 +23,9 @@ const posters = [
 const [heroCategory, heroCity] = home.hero.heading.split(" em ");
 const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
 const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{ name, src: null }]);
+// Espaço preparado para a foto real da fachada, que o Celo vai enviar: o cartão só aparece quando o arquivo existir.
+const facadeSrc = "/img/fachada-avam.webp";
+const hasFacade = existsSync(`public${facadeSrc}`);
 ---
 
 <BaseLayout
@@ -47,6 +51,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
         <a class="hero-more" href="#servicos">Óculos e lentes <span aria-hidden="true">↓</span></a>
       </div>
       <div class="campaign-stage">
+        <span class="hero-frame" aria-hidden="true"></span>
         <picture class="campaign-media">
           <source media="(max-width: 639px)" srcset="/img/campanha-grau-480.webp" />
           <Image
@@ -58,6 +63,24 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
             loading="eager"
           />
         </picture>
+        {/* Cartões que montam a composição; repetem informação da página, por isso ficam fora da árvore de acessibilidade. */}
+        <img class="hero-sign" src="/img/logo-avam.webp" alt="" width="576" height="90" aria-hidden="true" data-testid="hero-sign" />
+        <p class="hero-chip" aria-hidden="true">{storeCount} lojas no Boa Vista, Recife</p>
+        <div class="hero-brands" aria-hidden="true" data-testid="hero-brands">
+          <p>{home.brands.heading}</p>
+          <ul>
+            {brands.filter((brand) => brand.src).map((brand) => (
+              <li class:list={{ "is-dark": "onDark" in brand && brand.onDark }}>
+                <img src={brand.src} alt="" width={"width" in brand ? brand.width : undefined} height={"height" in brand ? brand.height : undefined} loading="eager" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        {hasFacade && (
+          <figure class="hero-facade">
+            <img src={facadeSrc} alt="Fachada de uma loja da Óticas AVAM no Boa Vista" width="480" height="360" loading="lazy" />
+          </figure>
+        )}
       </div>
     </div>
   </section>

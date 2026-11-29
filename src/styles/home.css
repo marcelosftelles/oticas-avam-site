@@ -782,3 +782,148 @@
 @media print {
   .campaign, .services, .visit, .brand-section, .about-section, .faq-section, .contact-section { background-image: none; }
 }
+
+/* ---------- hero que se monta: placa da marca, cartões e marcas chegando em camadas ---------- */
+/* A foto e o título ficam estáveis desde o primeiro quadro (LCP); só os cartões secundários se movem.
+   Cartões com texto entram por clip-path: cada pixel visível é opaco, então o contraste vale em todos os quadros. */
+
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ffffff59;
+  border-radius: 1.5rem;
+  translate: 1.6rem -1.1rem;
+  pointer-events: none;
+}
+
+.hero-sign {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 1rem;
+  inset-inline-start: -0.75rem;
+  inline-size: clamp(10rem, 44%, 19rem);
+  block-size: auto;
+  box-shadow: 0.45rem 0.45rem 0 var(--color-ink);
+}
+
+.hero-chip {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 1.1rem;
+  inset-inline-end: 1rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-small);
+  font-weight: 750;
+}
+
+.hero-brands {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 1rem;
+  inset-block-end: 1rem;
+  padding: 0.55rem 0.75rem 0.65rem;
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 0.75rem 1.75rem #17050640;
+}
+
+.hero-brands p {
+  margin-block-end: 0.35rem;
+  font-size: var(--text-status);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-brands ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.hero-brands li {
+  display: grid;
+  place-items: center;
+  block-size: 2rem;
+  padding-inline: 0.3rem;
+  border-radius: 0.4rem;
+}
+
+.hero-brands li.is-dark { justify-self: center; padding-inline: 0.45rem; background: var(--color-ink); }
+
+.hero-brands img {
+  inline-size: 100%;
+  max-inline-size: 4.5rem;
+  block-size: 1.35rem;
+  object-fit: contain;
+}
+
+.hero-facade {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 5.5rem;
+  inset-inline-end: -1rem;
+  inline-size: 34%;
+  overflow: hidden;
+  border: 4px solid var(--color-paper);
+  border-radius: var(--radius-control);
+  box-shadow: 0.45rem 0.45rem 0 var(--color-ink);
+}
+
+.hero-facade img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+@media (max-width: 41.99rem) {
+  /* No celular a foto preenche o palco inteiro, para os cartões ficarem dentro dela. */
+  .campaign-media { inline-size: 100%; block-size: 100%; aspect-ratio: auto; }
+  .campaign-media img { object-position: 50% 28%; }
+  .hero-frame { translate: 0.9rem -0.6rem; }
+  .hero-sign { inset-block-start: 0.75rem; inset-inline-start: 0.75rem; inline-size: 9.5rem; box-shadow: 0.3rem 0.3rem 0 var(--color-ink); }
+  .hero-chip, .hero-facade { display: none; }
+  .hero-brands { inset-inline: 0.6rem; inset-block-end: 0.6rem; padding: 0.4rem 0.5rem; }
+  .hero-brands p { display: none; }
+  .hero-brands ul { gap: 0.2rem; }
+  .hero-brands li { block-size: 1.6rem; padding-inline: 0.15rem; }
+  .hero-brands img { block-size: 1.05rem; }
+}
+
+@keyframes hero-frame-in {
+  from { translate: 3rem -2.25rem; opacity: 0; }
+}
+
+@keyframes hero-sign-in {
+  from { translate: 0 -1.25rem; rotate: -3deg; opacity: 0; }
+}
+
+@keyframes hero-clip-in {
+  from { clip-path: inset(0 100% 0 0 round 999px); }
+  to { clip-path: inset(0 0 0 0 round 999px); }
+}
+
+@keyframes hero-card-in {
+  from { clip-path: inset(0 100% 0 0 round var(--radius-control)); translate: 0 0.75rem; }
+  to { clip-path: inset(0 0 0 0 round var(--radius-control)); translate: 0 0; }
+}
+
+@keyframes hero-logo-in {
+  from { translate: 0 0.6rem; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-frame { animation: hero-frame-in 620ms cubic-bezier(.2, .8, .2, 1) both; }
+  .hero-sign { animation: hero-sign-in 460ms 140ms cubic-bezier(.2, .8, .2, 1) both; }
+  .hero-chip { animation: hero-clip-in 380ms 420ms cubic-bezier(.3, .7, .2, 1) both; }
+  .hero-facade { animation: hero-sign-in 460ms 480ms cubic-bezier(.2, .8, .2, 1) both; }
+  .hero-brands { animation: hero-card-in 460ms 560ms cubic-bezier(.3, .7, .2, 1) both; }
+  .hero-brands li { animation: hero-logo-in 260ms cubic-bezier(.2, .8, .2, 1) both; }
+  .hero-brands li:nth-child(1) { animation-delay: 700ms; }
+  .hero-brands li:nth-child(2) { animation-delay: 760ms; }
+  .hero-brands li:nth-child(3) { animation-delay: 820ms; }
+  .hero-brands li:nth-child(4) { animation-delay: 880ms; }
+  .hero-brands li:nth-child(5) { animation-delay: 940ms; }
+  .hero-brands li:nth-child(6) { animation-delay: 1000ms; }
+}
