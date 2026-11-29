@@ -13,7 +13,7 @@ const directionsUrl = getDirectionsUrl(stores[0].address);
 - O WhatsApp do site tem uma única máscara em `company.contacts.whatsapp.placeholder`. Se `number` voltar a ser `null`, exiba a máscara sem link. Com número, use `https://wa.me/<number>` com código do país e DDD, apenas dígitos. Telefones das lojas seguem o mesmo formato nos dados, com `+` adicionado na hora de montar `tel:`.
 - Cada dia em `hours` recebe `null` enquanto pendente, `[]` quando a loja estiver confirmada como fechada ou uma lista de intervalos `{ opensAt, closesAt }` em `HH:mm` no horário local. `coordinates` recebe `{ latitude, longitude }` apenas com confirmação. O complemento vazio indica que o endereço confirmado veio sem complemento.
 - Use `getDirectionsUrl(store.address)` no link “Como chegar”. Ele monta a rota do Google Maps a partir do endereço confirmado. O link de rota não é a ficha da loja e não deve ser usado como `sameAs`.
-- Exiba somente `brands.confirmed`. `brands.additional` fica pendente até o Celo confirmar outros nomes.
+- Exiba somente `brands.confirmed`. `brands.additional` fica pendente até o Celo confirmar outros nomes. Cada item é uma marca (Hoya e Transitions são entradas separadas, decisão 17); quem mapeia logos por nome deve usar os mesmos textos.
 
 ## Fontes
 

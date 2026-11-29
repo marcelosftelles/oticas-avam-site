@@ -20,7 +20,7 @@ Não há fotos (lojas, fachada, equipe, produtos), textos institucionais, lista 
 | Instagram | https://www.instagram.com/oticasavam/ | `materiais/informacoes-da-otica.txt` |
 | TikTok | https://www.tiktok.com/@oticasavam | `materiais/informacoes-da-otica.txt` |
 | Marcas | Ray-Ban, Zeiss | Celo, no chat, em 28/11/2026 |
-| Marcas | Oakley, Varilux / Essilor, Hoya / Transitions; há outras ainda não listadas (`PENDENTE`) | Celo, no chat, em 28/11/2026 |
+| Marcas | Oakley, Varilux / Essilor, Hoya e Transitions (duas marcas, decisão 17); há outras ainda não listadas (`PENDENTE`) | Celo, no chat, em 28/11/2026 |
 | Unidades em funcionamento | Av. Manoel Borba, 33 (Boa Vista); R. Dom Bôsco, 859 (Boa Vista); R. Imperatriz Tereza Cristina, 134, loja 2 (Boa Vista) | Celo, no chat, em 28/11/2026 |
 | Unidade fora | R. Joaquim Nabuco: não está em funcionamento, não entra no site | Celo, no chat, em 28/11/2026 |
 | Venda online | Não vende online | Regra do produto |

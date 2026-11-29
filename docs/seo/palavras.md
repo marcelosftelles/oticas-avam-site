@@ -18,7 +18,7 @@ Fonte: `docs/INVENTARIO.md` (PR #18), seção "Dados confirmados pelo Celo" (28/
 
 - Três unidades em funcionamento, todas no bairro **Boa Vista**, Recife (PE): Av. Manoel Borba, 33; R. Dom Bôsco, 859; R. Imperatriz Tereza Cristina, 134, loja 2.
 - A unidade da R. Joaquim Nabuco **não** está ativa. Nenhum termo de bairro ou rua dela (Derby, Joaquim Nabuco) deve ser usado.
-- Marcas confirmadas: Ray-Ban, Zeiss, Oakley, Varilux/Essilor, Hoya/Transitions. Há outras pendentes.
+- Marcas confirmadas: Ray-Ban, Zeiss, Oakley, Varilux/Essilor, Hoya, Transitions. Há outras pendentes.
 - Não vende online.
 - "Exame de vista grátis na compra dos óculos completo" (bio do Instagram) está **PENDENTE**.
 
@@ -63,7 +63,7 @@ Fonte: `docs/INVENTARIO.md` (PR #18), seção "Dados confirmados pelo Celo" (28/
 | armações de óculos Recife | Serviços, Marcas | USAR | Uso natural |
 | lentes multifocais Recife | Serviços, FAQ | USAR com cuidado | A marca Varilux é confirmada e é conhecida por lentes multifocais. Dizer que a AVAM vende lentes multifocais exige confirmação do Celo. Até lá, falar só da marca |
 | lentes para óculos Recife | Serviços | USAR | Zeiss, Varilux/Essilor e Hoya são marcas de lentes confirmadas |
-| lentes fotossensíveis / Transitions Recife | Marcas, Serviços | USAR com cuidado | Marca Hoya/Transitions confirmada. Citar o tipo de lente só como nome da marca, sem prometer características técnicas |
+| lentes fotossensíveis / Transitions Recife | Marcas, Serviços | USAR com cuidado | Marca Transitions confirmada (decisão 17). Citar o tipo de lente só como nome da marca, sem prometer características técnicas |
 | lentes de contato Recife | Serviços | PENDENTE | Não confirmado que a AVAM vende |
 | óculos infantil Recife | Serviços | PENDENTE | Não confirmado |
 | óculos de grau barato / ótica barata Recife | — | NÃO USAR | Promessa de preço sem prova |
@@ -111,7 +111,7 @@ Regra de uso das marcas: citar o **nome em texto**. O uso do **logo** de cada ma
 Sem volume, a ordem de trabalho vem da intenção e da confirmação:
 
 1. **Núcleo (entra já):** ótica em Recife, ótica Boa Vista Recife, óticas AVAM, óculos de grau e de sol Recife.
-2. **Marcas (entra já):** Ray-Ban, Oakley, Zeiss, Varilux/Essilor, Hoya/Transitions + Recife. É a diferenciação mais concreta que a AVAM tem.
+2. **Marcas (entra já):** Ray-Ban, Oakley, Zeiss, Varilux/Essilor, Hoya, Transitions + Recife. É a diferenciação mais concreta que a AVAM tem.
 3. **Por loja:** nome da rua e do bairro nos cartões de cada unidade e, na fase 2, em páginas próprias.
 4. **Aguardando o Celo:** exame de vista, lentes de contato, conserto, convênios, horário.
 

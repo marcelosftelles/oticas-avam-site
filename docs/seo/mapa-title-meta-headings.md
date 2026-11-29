@@ -61,7 +61,7 @@ H2  Sobre a Óticas AVAM
 
 H2  Marcas que trabalhamos
       H3  Armações e óculos de sol: Ray-Ban, Oakley          (confirmadas)
-      H3  Lentes: Zeiss, Varilux/Essilor, Hoya/Transitions    (confirmadas)
+      H3  Lentes: Zeiss, Varilux/Essilor, Hoya, Transitions    (confirmadas)
       (outras marcas: PENDENTE)
 
 H2  Óculos de grau, óculos de sol e lentes
