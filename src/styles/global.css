@@ -25,3 +25,26 @@
     margin-inline: auto;
   }
 }
+
+/* A faixa de atendimento tem espaço próprio, inclusive com zoom e área segura. */
+.with-contact-dock {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: 100dvh;
+}
+.with-contact-dock .site-view { overflow-y: auto; scroll-padding-block: 6rem 1rem; }
+.contact-dock {
+  display: flex;
+  justify-content: flex-end;
+  padding: .375rem max(var(--gutter), env(safe-area-inset-right)) max(.375rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-paper);
+}
+@media (width < 42rem) {
+  .contact-dock { justify-content: center; }
+}
+@media print {
+  .with-contact-dock { display: block; block-size: auto; }
+  .with-contact-dock .site-view { overflow: visible; }
+  .contact-dock { display: none; }
+}

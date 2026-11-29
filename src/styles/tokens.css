@@ -18,6 +18,8 @@
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-editorial: "Archivo", "DM Sans", system-ui, sans-serif;
   /* Vermelho vivo da logo (#ff0000) só em detalhes decorativos; blocos com texto usam --color-brand (branco 5,05:1); texto sobre --color-brand-hover passa de 7:1. */
+  --color-whatsapp: #096741;
+  --color-whatsapp-hover: #075135;
   --color-logo-red: #ff0000;
   --color-ink: #170506;
   --color-paper: #fff;

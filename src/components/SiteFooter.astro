@@ -25,6 +25,7 @@ const { privacyHref } = Astro.props;
         <p class="footer-copy">Varejo óptico com três lojas no bairro da Boa Vista, Recife.</p>
         <p class="footer-brands-label">Marcas confirmadas</p>
         <p class="footer-brands">{company.brands.confirmed.join(" · ")}</p>
+        <WhatsAppAction placement="footer" />
         <nav aria-label="Redes sociais">
           <ul class="social-list">
             {socialLinks.map(({ label, href, icon }) => (
@@ -70,7 +71,6 @@ const { privacyHref } = Astro.props;
       </ul>
     </div>
   </div>
-  <WhatsAppAction />
 </footer>
 
 <style>

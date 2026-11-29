@@ -1,5 +1,7 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
+import WhatsAppAction from "../components/WhatsAppAction.astro";
+import { whatsappHref } from "../components/whatsapp";
 import SiteFooter from "../components/SiteFooter.astro";
 import { company } from "../data";
 import fontUrl from "../styles/fonts/dm-sans-latin-wght-normal.woff2?url";
@@ -68,11 +70,14 @@ const blockIndexing = true;
     <link rel="preload" href={titleFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <slot name="head" />
   </head>
-  <body>
-    <SiteHeader />
-    <main id="conteudo" tabindex="-1" data-testid="main-content">
-      <slot />
-    </main>
-    <SiteFooter privacyHref={privacyHref} />
+  <body class:list={[{ "with-contact-dock": whatsappHref !== null }]}>
+    <div class="site-view">
+      <SiteHeader />
+      <main id="conteudo" tabindex="-1" data-testid="main-content">
+        <slot />
+      </main>
+      <SiteFooter privacyHref={privacyHref} />
+    </div>
+    {whatsappHref !== null && <nav class="contact-dock" aria-label="Atendimento"><WhatsAppAction floating /></nav>}
   </body>
 </html>
