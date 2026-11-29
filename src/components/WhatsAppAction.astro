@@ -83,5 +83,7 @@ const { floating = false, placement } = Astro.props;
     .whatsapp-link { transition: background-color var(--motion-fast); }
     .fab-label { transition: opacity var(--motion-fast), transform var(--motion-fast); }
   }
+  /* Com o teclado dentro de um mapa, o botão sai de cena para não cobrir os controles do Google. */
+  :global(.is-map-focus) .contact-fab { visibility: hidden; }
   @media print { .contact-fab { display: none; } }
 </style>
