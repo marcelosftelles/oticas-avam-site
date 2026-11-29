@@ -1,0 +1,21 @@
+{
+  "name": "oticas-avam-site-tests",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas de QA isoladas do site: não entram no build da Vercel.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "lhci": "lhci autorun --config=../lighthouserc.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}
