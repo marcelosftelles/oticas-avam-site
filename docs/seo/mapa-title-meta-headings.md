@@ -88,7 +88,7 @@ H2  Fale com a Óticas AVAM
       (WhatsApp, e-mail e formulário: PENDENTE)
 
 Rodapé (sem heading): nome, endereço e telefone das 3 lojas, Instagram, TikTok,
-CNPJ/razão social PENDENTE.
+CNPJ e razão social (confirmados, decisão 18).
 ```
 
 ### Sobre os termos nos headings
@@ -147,3 +147,14 @@ CNPJ/razão social PENDENTE.
 | Telefone, horário, CEP de cada loja | Celo | seção lojas, JSON-LD |
 | História e diferenciais | Celo | Sobre |
 | Avaliações reais com autorização | Celo | seção Avaliações |
+
+## 6. Página `/privacidade` (issue #63)
+
+| Item | Valor | Caracteres |
+|---|---|---|
+| `<title>` | Política de privacidade \| Óticas AVAM | 38 |
+| `<meta name="description">` | Como o site da Óticas AVAM trata dados pessoais: o que coleta, serviços de terceiros, seus direitos pela LGPD e como pedir. | 123 |
+| `robots` | `noindex, nofollow` no pré-lançamento, como o resto do site; remover junto com os demais no lançamento | — |
+| canonical, `og:*` | mesma regra da home, com a URL da própria página | — |
+
+Headings: H1 "Política de privacidade"; H2 por seção (responsável, o que coleta, cookies, serviços de terceiros, transferência, finalidade e retenção, direitos, como exercer, mudanças). Texto em `src/content/privacidade.ts`. 

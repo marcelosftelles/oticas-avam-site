@@ -9,3 +9,7 @@ Em `src/pages/index.astro`, importe `home` de `../content/home`. Use `hero.headi
 - A história e os diferenciais da AVAM, os serviços adicionais, as promoções e as avaliações seguem **PENDENTE**. Mantenha esses trechos fora da página até a confirmação do Celo.
 
 Fontes: [mapa de SEO](../../docs/seo/mapa-title-meta-headings.md), [inventário](../../docs/INVENTARIO.md) e [decisões do Celo](../../docs/decisoes/2026-11-28-decisoes-do-celo.md).
+
+## Política de privacidade
+
+`privacidade.ts` traz o texto da rota `/privacidade`. Use `privacidade.heading` como o único H1, cada `sections[].heading` como H2, `paragraphs` como parágrafos e `items` como lista. Mostre “Última atualização” com `updatedAt.label` (e `updatedAt.iso` no `<time datetime>`). Coloque o `contactAction` como botão com o link `https://wa.me/<company.contacts.whatsapp.number>`. Leia razão social e CNPJ de `company.legal` em `src/data/` e exiba-os no cabeçalho da seção “Quem é o responsável”, se quiser destacar. Título e description da rota estão em `privacidade.meta`. O texto não passou por validação jurídica e não deve ser apresentado como validado. Mantenha o `noindex` do pré-lançamento.
