@@ -18,7 +18,7 @@
 | # | Sev. | Onde | Observação |
 |---|------|------|------------|
 | 1 | Baixo (persistente) | Preview | Barra da Vercel (`vercel.live`) bloqueada pela CSP (PRs #34, #50, #55, #51, #57). Não afeta produção. |
-| 2 | Info | LGPD | Depois do clique, o iframe do Google pode gravar cookies do Google no navegador do visitante. Como o clique é a escolha do visitante e o botão diz "Carregar Google Maps", o site não precisa de banner (REQUISITOS.md §4, item 9). A política de privacidade deve dizer isso antes do lançamento (REQUISITOS.md §4, item 5: Google só se o visitante clicar). |
+| 2 | Info | LGPD | Depois do clique, o iframe do Google pode gravar cookies do Google no navegador do visitante. Como o clique é a escolha do visitante e o botão diz "Carregar Google Maps", o site não precisa de banner (REQUISITOS.md §4.5, item 9). A política de privacidade deve dizer isso antes do lançamento (REQUISITOS.md §4.5, item 5: Google só se o visitante clicar). |
 | 3 | Info | `StoreLocations.ts` | As URLs de embed estão no componente, não em `src/data/lojas.json`, a fonte única. Sem risco; é manutenção (trocar de loja exige mexer em código). |
 | 4 | Info | Acessibilidade | Foco vai para o iframe após o clique; o texto "Carregar Google Maps" informa o terceiro. Nada a corrigir. |
 
