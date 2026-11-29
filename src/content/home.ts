@@ -1,0 +1,99 @@
+export const home = {
+  hero: {
+    heading: "Ótica em Recife",
+    lead: "Óculos de grau e de sol em três lojas no Boa Vista.",
+    storesAction: "Ver endereços",
+  },
+  about: {
+    heading: "Sobre a AVAM",
+    body: "Em uma visita à AVAM, você pode comparar armações no rosto antes de escolher a sua.",
+  },
+  services: {
+    heading: "Óculos e lentes",
+    items: [
+      {
+        heading: "Óculos de grau",
+        body: "Se você já tem uma receita, leve-a quando for escolher a armação.",
+      },
+      {
+        heading: "Óculos de sol",
+        body: "Experimente a armação e repare no apoio sobre o nariz e atrás das orelhas.",
+      },
+      {
+        heading: "Lentes",
+        body: "Conte em que situações você mais usa os óculos, como leitura, computador ou direção.",
+      },
+    ],
+  },
+  brands: {
+    heading: "Marcas de armações e lentes",
+    body: "Se você procura um modelo específico, consulte a disponibilidade antes de ir à loja.",
+  },
+  stores: {
+    heading: "Nossas lojas no Boa Vista, Recife",
+    body: "Escolha uma unidade para abrir o trajeto no Google Maps.",
+    directionsAction: "Ver rota",
+  },
+  faq: {
+    heading: "Perguntas frequentes",
+    items: [
+      {
+        question: "Vocês vendem óculos pela internet?",
+        answer: "A venda é presencial, nas lojas da AVAM.",
+      },
+      {
+        question: "Onde ficam as lojas da Óticas AVAM?",
+        answer: "Todas ficam no Boa Vista, no Recife. Veja os endereços na seção Nossas lojas.",
+      },
+      {
+        question: "Com quais marcas a AVAM trabalha?",
+        answer: "Na seção Marcas, você encontra os nomes das marcas de armações, óculos de sol e lentes.",
+      },
+      {
+        question: "Quais são os horários das lojas?",
+        answer: null,
+      },
+      {
+        question: "Quanto tempo leva para os óculos de grau ficarem prontos?",
+        answer: null,
+      },
+      {
+        question: "Preciso levar receita para comprar óculos de grau?",
+        answer: null,
+      },
+      {
+        question: "Quais formas de pagamento vocês aceitam?",
+        answer: null,
+      },
+      {
+        question: "Vocês oferecem exame de vista? Há condições para fazer o exame?",
+        answer: null,
+      },
+      {
+        question: "Vocês fazem ajuste ou conserto de óculos?",
+        answer: null,
+      },
+      {
+        question: "Vocês vendem lentes de contato?",
+        answer: null,
+      },
+      {
+        question: "Vocês aceitam convênios?",
+        answer: null,
+      },
+      {
+        question: "Os óculos têm garantia? O que ela cobre?",
+        answer: null,
+      },
+      {
+        question: "Onde posso consultar as promoções da AVAM?",
+        answer: null,
+      },
+    ],
+  },
+  contact: {
+    heading: "Contato pelo WhatsApp",
+    body: "Mande sua dúvida sobre armações, lentes ou a unidade que você pretende visitar.",
+    whatsappAction: "Chamar a AVAM no WhatsApp",
+  },
+} as const;
