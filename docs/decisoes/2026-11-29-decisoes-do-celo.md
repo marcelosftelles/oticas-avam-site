@@ -10,3 +10,5 @@ Registradas pelo Orquestrador a partir do chat com o Celo. Continua a numeraçã
 | 15 | Feed automático do Instagram @oticasavam pela API oficial da Meta. | Issue #47. Exceção à proibição de feed em `docs/security/REQUISITOS.md` §2: só no build ou no servidor, imagens no próprio site, nenhum script da Meta na página, token em variável de ambiente. O Celo cria a conta profissional e o app na Meta. |
 | 16 | Prioridade: marcas com logos (#13), lojas com mapa (#14), botão flutuante e chamadas de WhatsApp (#16), Instagram (#47). | Distribuídas em 29/11/2026. |
 | 17 | Hoya e Transitions são duas marcas distintas com que a AVAM trabalha. | `brands.confirmed` em `src/data/` passa a listar "Hoya" e "Transitions" separadas (#6); a seção Marcas (#13, PR #57) mostra os dois logos. |
+| 18 | Razão social confirmada: Imperatriz Diamond Vision Ltda (CNPJ 02.860.894/0001-15). | Fecha o `PENDENTE` da decisão 5. Rodapé e política de privacidade (#63). |
+| 19 | Canal do titular (LGPD) é o WhatsApp do site, +55 81 8685-7441. O Celo pediu para não complicar, e o Orquestrador escolheu o canal que já existe. | #63. Sem e-mail novo. |
