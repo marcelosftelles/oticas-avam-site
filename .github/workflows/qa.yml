@@ -21,8 +21,9 @@ env:
   DO_NOT_TRACK: "1"
   # Node validado localmente; o site exige >=22.23.4 (engines do package.json).
   NODE_VERSION: "24"
-  # Pré-lançamento: o layout tem noindex de propósito. Com isso o Lighthouse aceita SEO >= 0,9.
-  # REMOVER esta linha no lançamento para voltar a exigir SEO = 100.
+  # Pré-lançamento: o layout tem noindex de propósito. Com isso o Lighthouse EXCLUI só a
+  # auditoria `is-crawlable` (skipAudits em lighthouserc.cjs) e segue exigindo SEO = 100 no resto.
+  # REMOVER esta linha no lançamento: a auditoria volta sozinha e o noindex passa a reprovar.
   PRE_LAUNCH: "1"
 
 # Actions fixadas por SHA do commit (tag no comentário).
@@ -231,8 +232,8 @@ jobs:
           done
 
           if [ "$PRE_LAUNCH" = "1" ]; then
-            echo "::warning::Modo pré-lançamento (PRE_LAUNCH=1): Lighthouse aceita SEO >= 0,9 por causa do noindex proposital. Remover no lançamento."
-            echo "> **Modo pré-lançamento:** SEO do Lighthouse exige 0,9 (não 1) por causa do \`noindex\` temporário. Remover \`PRE_LAUNCH\` do workflow no lançamento." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Modo pré-lançamento (PRE_LAUNCH=1): o Lighthouse não audita is-crawlable (noindex proposital) e exige SEO = 100 no restante. Remover no lançamento."
+            echo "> **Modo pré-lançamento:** o Lighthouse exclui só a auditoria \`is-crawlable\` (por causa do \`noindex\` temporário) e continua exigindo SEO = 100 no restante. Remover \`PRE_LAUNCH\` do workflow no lançamento." >> "$GITHUB_STEP_SUMMARY"
           fi
 
           if [ "$HAS_PAGES" != "true" ]; then

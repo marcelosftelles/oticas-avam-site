@@ -49,9 +49,13 @@ As páginas são descobertas no build (`dist/**/*.html`), então nenhum teste as
 BASE_URL=https://<preview>.vercel.app CHECK_HEADERS=1 npx playwright test
 ```
 
-## noindex temporário
+## noindex temporário (modo pré-lançamento)
 
-Enquanto o layout tiver `noindex` de propósito (decisão do Orquestrador, até o lançamento), o teste só **anota um aviso**. Com `PRODUCTION=1` ele passa a reprovar `noindex` no HTML, na 404 e no cabeçalho `x-robots-tag`. O Lighthouse reprova SEO enquanto houver `noindex`; isso é esperado até o lançamento.
+Enquanto o layout tiver `noindex` de propósito (decisão do Orquestrador, até o lançamento):
+
+- **Playwright:** o teste só **anota um aviso**. Com `PRODUCTION=1` ele passa a reprovar `noindex` no HTML, na 404 e no cabeçalho `x-robots-tag`.
+- **Lighthouse:** `PRE_LAUNCH=1` (definido em `env:` do `qa.yml`) **exclui só a auditoria `is-crawlable`** da coleta (`skipAudits` em `lighthouserc.cjs`). Ela deixa de entrar na nota agregada, e SEO continua exigindo **1,0** para todo o resto (description, canonical, `lang`, links, robots.txt). Desligar a asserção sozinha não bastaria, porque a auditoria continuaria derrubando a nota (63 com `noindex`, 100 sem).
+- **No lançamento:** remover `PRE_LAUNCH` do `qa.yml` (junto com o `noindex` do layout). A auditoria volta sozinha e `noindex` passa a reprovar. Conferir também o `X-Robots-Tag` da URL de produção: `BASE_URL=<produção> CHECK_HEADERS=1 PRODUCTION=1`.
 
 ## Como o `site` é resolvido
 

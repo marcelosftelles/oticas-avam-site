@@ -52,6 +52,12 @@ for (const url of pages) {
       }
     });
 
+    // Uma única tag de cada, para não esconder duplicata atrás do primeiro valor.
+    await expect.soft(page.locator("head title"), "uma única <title>").toHaveCount(1);
+    await expect
+      .soft(page.locator('meta[name="description"]'), "uma única meta description")
+      .toHaveCount(1);
+
     const title = await page.title();
     expect.soft(title.trim(), "title presente").not.toBe("");
     expect.soft(title.length, `title com ${title.length} caracteres`).toBeLessThanOrEqual(TITLE_MAX);
@@ -199,7 +205,9 @@ test("sitemap: toda origem no mesmo host do site, 200 e lista todas as páginas 
   // O arquivo vem de BASE_URL (preview ou local), mas só é buscado depois de a origem da URL
   // declarada ter sido conferida por walkSitemaps. Aceita .xml, .xml.gz e qualquer extensão.
   const fetchDocument = async (absolute: string): Promise<string> => {
-    const response = await request.get(new URL(new URL(absolute).pathname, baseURL).href, {
+    const declaredUrl = new URL(absolute);
+    // Mantém caminho e query, trocando só a origem pela do ambiente testado (BASE_URL).
+    const response = await request.get(new URL(declaredUrl.pathname + declaredUrl.search, baseURL).href, {
       maxRedirects: 0,
     });
     if (response.status() !== 200) throw new Error(`respondeu ${response.status()}`);
