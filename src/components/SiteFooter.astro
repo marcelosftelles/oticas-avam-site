@@ -1,0 +1,152 @@
+---
+// Dados temporários do rodapé. Trocar pela fonte oficial em src/data/ (#6).
+const stores = [
+  "Av. Manoel Borba, 33",
+  "R. Dom Bôsco, 859",
+  "R. Imperatriz Tereza Cristina, 134, loja 2",
+];
+const district = "Boa Vista, Recife – PE";
+const cnpj = "02.860.894/0001-15";
+const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/oticasavam/" },
+  { label: "TikTok", href: "https://www.tiktok.com/@oticasavam" },
+];
+
+interface Props {
+  privacyHref?: string;
+}
+
+const { privacyHref } = Astro.props;
+---
+
+<footer data-testid="site-footer">
+  <div class="site-container">
+    <div class="footer-top">
+      <div>
+        <p class="footer-name">Óticas AVAM</p>
+        <p class="footer-district">{district}</p>
+      </div>
+      <div>
+        <!-- Mover as duas âncoras para a seção Nossas lojas na #14. -->
+        <h2 id="lojas" tabindex="-1">Nossas lojas</h2>
+        <ul id="como-chegar" tabindex="-1" class="store-list" data-testid="footer-stores">
+          {stores.map((address) => {
+            const query = encodeURIComponent(`Óticas AVAM, ${address}, ${district}`);
+            return (
+              <li>
+                <p>{address}</p>
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${query}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Como chegar à unidade ${address} no Google Maps`}
+                  data-testid="footer-store-directions"
+                >
+                  Como chegar <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>CNPJ {cnpj}</p>
+      <ul class="footer-links" data-testid="footer-links">
+        {socialLinks.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        {privacyHref && <li><a href={privacyHref}>Política de privacidade</a></li>}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: calc(var(--space) * 8) var(--action-clearance);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .footer-top {
+    display: grid;
+    gap: calc(var(--space) * 6);
+    padding-block-end: calc(var(--space) * 6);
+  }
+
+  .footer-name,
+  h2 {
+    font-size: var(--text-section);
+    font-weight: 750;
+  }
+
+  .footer-district,
+  a,
+  .footer-bottom {
+    color: var(--color-on-dark);
+  }
+
+  .store-list {
+    display: grid;
+    gap: calc(var(--space) * 3);
+    margin-block-start: calc(var(--space) * 4);
+  }
+
+  .store-list li {
+    padding-block-start: calc(var(--space) * 3);
+    border-block-start: 1px solid var(--color-rule-dark);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--space) * 1);
+    min-inline-size: var(--touch-target);
+    min-block-size: var(--touch-target);
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space) * 2) calc(var(--space) * 6);
+    padding-block-start: calc(var(--space) * 3);
+    border-block-start: 1px solid var(--color-rule-dark);
+    font-size: var(--text-small);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 calc(var(--space) * 5);
+  }
+
+  @media (width >= 48rem) {
+    footer {
+      padding-block-start: calc(var(--space) * 10);
+    }
+
+    .store-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: calc(var(--space) * 5);
+    }
+
+    .store-list li {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: start;
+    }
+
+    .footer-bottom {
+      justify-content: space-between;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .footer-top {
+      grid-template-columns: 1fr 3fr;
+    }
+  }
+</style>
