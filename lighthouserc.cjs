@@ -3,6 +3,11 @@
 // (o LHCI serve a pasta sozinho). Perfil mobile é o padrão do Lighthouse.
 const path = require("node:path");
 
+// PRE_LAUNCH=1: o layout tem noindex de propósito até o lançamento (decisão do
+// Orquestrador). Nesse modo, e só nele, SEO exige 0,9 em vez de 1 e `is-crawlable`
+// vira informativo. Remover PRE_LAUNCH do workflow no lançamento volta ao SEO = 100.
+const preLaunch = process.env.PRE_LAUNCH === "1";
+
 module.exports = {
   ci: {
     collect: {
@@ -19,7 +24,8 @@ module.exports = {
         "categories:performance": ["error", { minScore: 0.9 }],
         "categories:accessibility": ["error", { minScore: 0.95 }],
         "categories:best-practices": ["error", { minScore: 0.95 }],
-        "categories:seo": ["error", { minScore: 1 }],
+        "categories:seo": ["error", { minScore: preLaunch ? 0.9 : 1 }],
+        ...(preLaunch ? { "is-crawlable": "off" } : {}),
         "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
         // INP não existe em laboratório; o TBT é o substituto aceito pelo Lighthouse.
