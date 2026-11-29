@@ -55,8 +55,16 @@ Enquanto o layout tiver `noindex` de propósito (decisão do Orquestrador, até 
 
 ## Como o `site` é resolvido
 
-O teste importa o `astro.config.mjs` e lê o valor **efetivo** de `site`, igual ao build. Assim `site: process.env.SITE_URL` vale o que a variável tiver na hora.
+O teste carrega a configuração do Astro (`astro.config.*`) e decide pelo **objeto exportado**, não por texto: vale `site: process.env.SITE_URL`, `const site = ...; export default { site }`, spread, chave entre aspas, config como função (inclusive assíncrona) e qualquer outra forma.
 
-- Sem a chave `site` na configuração: domínio PENDENTE, testes pulados com aviso.
-- Com a chave `site`, mas valor vazio, inválido ou configuração que não carrega: a pipeline **reprova**, nunca pula.
+- Sem arquivo de configuração, ou objeto **sem** a chave `site`: domínio PENDENTE, testes pulados com aviso.
+- Chave `site` presente com valor `undefined`, `null`, vazio ou que não é URL http(s): a pipeline **reprova**, nunca pula.
+- Configuração que existe e não carrega, ou sem `export default`: **reprova**.
 - Se o `site` vier de variável de ambiente, ela precisa existir no ambiente dos testes: acrescente-a em `env:` do `qa.yml` (pasta do QA).
+
+## Como o sitemap é conferido
+
+- Cada linha `Sitemap:` do `robots.txt` precisa ter a **mesma origem** do `site` (esquema, host e porta); URL relativa, `www` diferente e `host.outro.example` reprovam.
+- O sitemap é lido pela **estrutura do XML**: num `<sitemapindex>`, todo `<sitemap>` é filho, seja `.xml`, `.xml.gz` ou sem extensão. A origem de cada filho, de filhos de filhos (até 3 níveis) e de cada `<loc>` de página é conferida **antes** de buscar o arquivo. Ciclo, XML que não é sitemap, `<loc>` fora de `<sitemap>`/`<url>` e entrada sem `<loc>` reprovam.
+- `.gz` é descompactado pela assinatura do arquivo. Redirecionamento do `robots.txt` ou do sitemap reprova.
+- As regras têm testes próprios em `seo/regras.unit.spec.ts`, com o caso bom e o caso ruim de cada variação.

@@ -2,7 +2,13 @@ import { expect, test } from "@playwright/test";
 import { metaContent } from "../support/dom";
 import { skipWithoutPages } from "../support/guard";
 import { baseURL, distDir, pages } from "../support/site";
-import { blocksEverything, declaredSitemaps, isSameOrigin, sitemapLocs } from "../support/seo-rules";
+import {
+  blocksEverything,
+  declaredSitemaps,
+  decodeSitemapBody,
+  isSameOrigin,
+  walkSitemaps,
+} from "../support/seo-rules";
 import { expectedCanonical, NO_SITE_REASON, resolveSiteUrl } from "../support/site-url";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -170,43 +176,39 @@ test("404 com title e description, sem noindex", async ({ page }) => {
 
 test("robots.txt: 200, sem Disallow: /, com Sitemap no mesmo host do site", async ({ request }) => {
   test.skip(!siteUrl, NO_SITE_REASON);
-  const response = await request.get("/robots.txt");
-  expect(response.status(), "robots.txt precisa existir (public/robots.txt)").toBe(200);
+  // Sem seguir redirecionamento: um robots.txt que redireciona para outro domínio reprova.
+  const response = await request.get("/robots.txt", { maxRedirects: 0 });
+  expect(response.status(), "robots.txt precisa existir (public/robots.txt), sem redirecionar").toBe(200);
   const body = await response.text();
   expect(blocksEverything(body), "robots.txt bloqueia o site inteiro (Disallow: /)").toBe(false);
 
   const sitemaps = declaredSitemaps(body);
   expect(sitemaps.length, "linha Sitemap: ausente no robots.txt").toBeGreaterThan(0);
   for (const sitemap of sitemaps) {
-    // Origem inteira (esquema, host e porta), não só o começo do texto.
+    // Origem inteira (esquema, host e porta), não só o começo do texto. URL relativa reprova.
     expect(isSameOrigin(sitemap, siteUrl!), `Sitemap fora do domínio do site: ${sitemap}`).toBe(true);
   }
 });
 
-test("sitemap: mesmo host do site, 200 e lista todas as páginas do build", async ({ request }) => {
+test("sitemap: toda origem no mesmo host do site, 200 e lista todas as páginas do build", async ({ request }) => {
   test.skip(!siteUrl, NO_SITE_REASON);
-  const robots = await request.get("/robots.txt");
+  const robots = await request.get("/robots.txt", { maxRedirects: 0 });
   const declared = declaredSitemaps(await robots.text());
   expect(declared.length, "robots.txt sem linha Sitemap:").toBeGreaterThan(0);
 
-  const fetchXml = async (absolute: string): Promise<string> => {
-    // Confere a origem ANTES de servir o caminho local: o arquivo vem de BASE_URL (preview
-    // ou local), então um sitemap declarado em outro domínio passaria despercebido.
-    expect(isSameOrigin(absolute, siteUrl!), `sitemap fora do domínio do site: ${absolute}`).toBe(true);
-    const response = await request.get(new URL(new URL(absolute).pathname, baseURL).href);
-    expect(response.status(), `sitemap ${absolute}`).toBe(200);
-    return response.text();
+  // O arquivo vem de BASE_URL (preview ou local), mas só é buscado depois de a origem da URL
+  // declarada ter sido conferida por walkSitemaps. Aceita .xml, .xml.gz e qualquer extensão.
+  const fetchDocument = async (absolute: string): Promise<string> => {
+    const response = await request.get(new URL(new URL(absolute).pathname, baseURL).href, {
+      maxRedirects: 0,
+    });
+    if (response.status() !== 200) throw new Error(`respondeu ${response.status()}`);
+    return decodeSitemapBody(await response.body());
   };
 
-  const entries: string[] = [];
-  for (const sitemap of declared) {
-    for (const loc of sitemapLocs(await fetchXml(sitemap))) {
-      // Índice de sitemaps: abre cada sitemap filho (também no mesmo host).
-      if (loc.endsWith(".xml")) entries.push(...sitemapLocs(await fetchXml(loc)));
-      else entries.push(loc);
-    }
-  }
+  const { pageUrls, problems } = await walkSitemaps(declared, siteUrl!, fetchDocument);
+  expect(problems, "problemas nos sitemaps").toEqual([]);
   for (const url of pages) {
-    expect(entries, `página fora do sitemap: ${url}`).toContain(expectedCanonical(siteUrl!, url));
+    expect(pageUrls, `página fora do sitemap: ${url}`).toContain(expectedCanonical(siteUrl!, url));
   }
 });
