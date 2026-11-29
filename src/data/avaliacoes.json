@@ -1,0 +1,106 @@
+{
+  "collectedAt": "2026-11-29",
+  "source": "Fichas públicas das unidades no Google Maps, vistas sem login no navegador do OpenBot (visualização limitada: o Google mostra só as 5 primeiras avaliações de cada ficha). Textos copiados exatamente como aparecem; \"…\" no fim indica texto cortado pelo próprio Google.",
+  "stores": [
+    {
+      "storeId": "manoel-borba-33",
+      "profileUrl": "https://www.google.com/maps/place/%C3%93ticas+Avam/@-8.0619425,-34.8862151,17z/data=!4m8!3m7!1s0x7ab192015cd47db:0x8903fe7a46e7c7ba!8m2!3d-8.0619425!4d-34.8862151!9m1!1b1!16s%2Fg%2F11rxjg95cp",
+      "listingName": "Óticas Avam",
+      "listingAddress": "Av. Manoel Borba, 33 - Boa Vista, Recife - PE, 50060-140",
+      "ratingAverage": 5.0,
+      "ratingCount": 26,
+      "consultedAt": "2026-11-29",
+      "status": "ficha com avaliações",
+      "screenshot": "avam-materiais/avaliacoes/ficha-manoel-borba-33_2026-11-29.png"
+    },
+    {
+      "storeId": "dom-bosco-859",
+      "profileUrl": "https://www.google.com/maps/place/%C3%93ticas+Avam/@-8.058485,-34.8945323,17z/data=!3m1!4b1!4m6!3m5!1s0x7ab196516e44f7b:0x2327401d0c46eca5!8m2!3d-8.058485!4d-34.8945323!16s%2Fg%2F11kqc1y1pc",
+      "listingName": "Óticas Avam",
+      "listingAddress": "R. Dom Bôsco, 859 - Boa Vista, Recife - PE, 50070-070",
+      "ratingAverage": null,
+      "ratingCount": 0,
+      "consultedAt": "2026-11-29",
+      "status": "ficha sem nenhuma avaliação (\"Nenhuma avaliação\" na busca)",
+      "screenshot": "avam-materiais/avaliacoes/ficha-dom-bosco-859_2026-11-29.png"
+    },
+    {
+      "storeId": "imperatriz-134-loja-2",
+      "profileUrl": "https://www.google.com/maps/place/%C3%93tica+Avam/@-8.0630577,-34.8836972,17z/data=!3m1!4b1!4m6!3m5!1s0x7ab19b359e63c83:0xf18bc6c3494837e3!8m2!3d-8.0630577!4d-34.8836972!16s%2Fg%2F11hz5st0fb",
+      "listingName": "Ótica Avam",
+      "listingAddress": "R. Imperatriz Teresa Cristina, 134 - Boa Vista, Recife - PE, 50060-120 (sem \"loja 2\")",
+      "ratingAverage": 3.7,
+      "ratingCount": 3,
+      "consultedAt": "2026-11-29",
+      "status": "ficha marcada pelo Google como \"Permanentemente fechado\"; avaliações de 6 a 7 anos atrás, uma delas de 1 estrela",
+      "screenshot": "avam-materiais/avaliacoes/ficha-imperatriz-134_2026-11-29.png"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "manoel-borba-33-1",
+      "storeId": "manoel-borba-33",
+      "author": "Chrislaine Lemos",
+      "rating": 5,
+      "text": "Fui muito bem atendida pela consultora Chris, na loja Avam Número 23, na avenida Manoel Borba.\nLoja muito aconchegante, ambiente agradável !\nQueria levar apenas 1 , acabei levando 2 óculos !\nMuito obrigada pelo excelente atendimento!",
+      "truncated": false,
+      "dateOriginal": "2 anos atrás",
+      "dateApproximate": "2024",
+      "hasReviewPhoto": false,
+      "url": "https://www.google.com/maps/place/%C3%93ticas+Avam/@-8.0619425,-34.8862151,17z/data=!4m8!3m7!1s0x7ab192015cd47db:0x8903fe7a46e7c7ba!8m2!3d-8.0619425!4d-34.8862151!9m1!1b1!16s%2Fg%2F11rxjg95cp",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "id": "manoel-borba-33-2",
+      "storeId": "manoel-borba-33",
+      "author": "Ximena Santos",
+      "rating": 5,
+      "text": "Super satisfeita com meus óculos! 🤩\nLoja maravilhosa na Manoel Borba, confesso que só estava pesquisando, mas o atendimento da consultora kessy fez total diferença, foi muito paciente e explicou direitinho, sanando todas as minhas dúvidas! …",
+      "truncated": true,
+      "dateOriginal": "2 anos atrás",
+      "dateApproximate": "2024",
+      "hasReviewPhoto": false,
+      "url": "https://www.google.com/maps/place/%C3%93ticas+Avam/@-8.0619425,-34.8862151,17z/data=!4m8!3m7!1s0x7ab192015cd47db:0x8903fe7a46e7c7ba!8m2!3d-8.0619425!4d-34.8862151!9m1!1b1!16s%2Fg%2F11rxjg95cp",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "id": "manoel-borba-33-3",
+      "storeId": "manoel-borba-33",
+      "author": "Emanuelly Vieira",
+      "rating": 5,
+      "text": "A gerente Juliana e a atendente Patricia são excelentes!!! Sempre com atendimento impecável!",
+      "truncated": false,
+      "dateOriginal": "2 anos atrás",
+      "dateApproximate": "2024",
+      "hasReviewPhoto": true,
+      "url": "https://www.google.com/maps/place/%C3%93ticas+Avam/@-8.0619425,-34.8862151,17z/data=!4m8!3m7!1s0x7ab192015cd47db:0x8903fe7a46e7c7ba!8m2!3d-8.0619425!4d-34.8862151!9m1!1b1!16s%2Fg%2F11rxjg95cp",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "id": "manoel-borba-33-4",
+      "storeId": "manoel-borba-33",
+      "author": "Bruno Gabriel nogueira",
+      "rating": 5,
+      "text": "Atendimento incrível e a supervisora é incrivelmente receptiva, profissional!! Indico sempre, toda minha família faz aqui",
+      "truncated": false,
+      "dateOriginal": "um ano atrás",
+      "dateApproximate": "2025",
+      "hasReviewPhoto": false,
+      "url": "https://www.google.com/maps/place/%C3%93ticas+Avam/@-8.0619425,-34.8862151,17z/data=!4m8!3m7!1s0x7ab192015cd47db:0x8903fe7a46e7c7ba!8m2!3d-8.0619425!4d-34.8862151!9m1!1b1!16s%2Fg%2F11rxjg95cp",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "id": "manoel-borba-33-5",
+      "storeId": "manoel-borba-33",
+      "author": "Breno Barreto",
+      "rating": 5,
+      "text": "Fui muito bem atendido, por Victor e Patrícia, são ótimos vendedores, recomendo demais está loja.",
+      "truncated": false,
+      "dateOriginal": "um ano atrás",
+      "dateApproximate": "2025",
+      "hasReviewPhoto": false,
+      "url": "https://www.google.com/maps/place/%C3%93ticas+Avam/@-8.0619425,-34.8862151,17z/data=!4m8!3m7!1s0x7ab192015cd47db:0x8903fe7a46e7c7ba!8m2!3d-8.0619425!4d-34.8862151!9m1!1b1!16s%2Fg%2F11rxjg95cp",
+      "collectedAt": "2026-11-29"
+    }
+  ]
+}
