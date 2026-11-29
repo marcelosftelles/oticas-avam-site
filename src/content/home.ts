@@ -27,7 +27,7 @@ export const home = {
   },
   brands: {
     heading: "Marcas que trabalhamos",
-    body: "A AVAM trabalha com Ray-Ban, Zeiss, Oakley, Varilux / Essilor e Hoya / Transitions.",
+    body: "A AVAM trabalha com Ray-Ban, Zeiss, Oakley, Varilux / Essilor, Hoya e Transitions.",
   },
   stores: {
     heading: "Nossas lojas no Boa Vista, Recife",
