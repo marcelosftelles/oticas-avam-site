@@ -18,7 +18,10 @@ import BrandLogo from "./BrandLogo.astro";
 
 <style>
   header {
-    border-block-start: 3px solid var(--color-brand);
+    position: sticky;
+    z-index: 15;
+    inset-block-start: 0;
+    border-block-start: 6px solid var(--color-logo-red);
     border-block-end: 1px solid var(--color-rule);
     background: var(--color-paper);
   }
@@ -72,8 +75,14 @@ import BrandLogo from "./BrandLogo.astro";
 
   .directions-link {
     gap: calc(var(--space) * 2);
-    background: var(--color-blush);
-    color: var(--color-brand);
+    background: var(--color-brand);
+    color: var(--color-paper);
+    font-weight: 800;
+  }
+
+  .directions-link:hover {
+    background: var(--color-brand-hover);
+    text-decoration: none;
   }
 
   @media (width < 42rem) {

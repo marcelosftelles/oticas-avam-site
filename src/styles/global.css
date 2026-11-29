@@ -3,7 +3,7 @@
 
 @layer base {
   html {
-    scroll-padding-block: calc(var(--space) * 4) var(--action-clearance);
+    scroll-padding-block: 6rem var(--action-clearance);
   }
 
   body {

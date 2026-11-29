@@ -7,57 +7,124 @@ import { home } from "../content/home";
 import { company } from "../data";
 import "../styles/home.css";
 
-const serviceImages = [
-  { src: "/img/armacoes.webp", width: 800, height: 600, alt: "Duas armações de grau sem marca sobre uma pedra clara" },
-  { src: "/img/campanha-sol.webp", width: 600, height: 750, alt: "Retrato ilustrativo de homem usando óculos de sol" },
-  { src: "/img/lentes.webp", width: 800, height: 600, alt: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa" },
+// Chamadas de campanha sem preço, prazo, percentual ou condição: só descrevem a categoria.
+// Textos de apoio de cada pôster vêm de src/content/home.ts.
+const posters = [
+  { tag: "Armações para cada estilo", src: "/img/armacoes.webp", width: 800, height: 600, alt: "Duas armações de grau sem marca sobre uma pedra clara" },
+  { tag: "Estilo ao sol", src: "/img/sol-vermelho.webp", width: 800, height: 600, alt: "Óculos escuros de acetato preto sobre fundo vermelho" },
+  { tag: "Lentes para o seu dia a dia", src: "/img/lentes.webp", width: 800, height: 600, alt: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa" },
 ];
 
 const [heroCategory, heroCity] = home.hero.heading.split(" em ");
 const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
+const brands = company.brands.confirmed;
+const marqueeItems = [...brands, "Óculos de grau", "Óculos de sol", "Lentes"];
+const stats = [
+  { value: locations.length, label: "lojas no Boa Vista" },
+  { value: brands.length, label: "marcas de armações e lentes" },
+];
 ---
 
 <BaseLayout title="Ótica em Recife: óculos de grau e de sol | Óticas AVAM" place>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
   <section class="campaign" aria-labelledby="hero-title" data-testid="hero">
+    <svg class="deco-glasses" viewBox="0 0 240 80" aria-hidden="true" focusable="false">
+      <circle cx="62" cy="40" r="32" />
+      <circle cx="178" cy="40" r="32" />
+      <path d="M94 36c14-10 38-10 52 0M30 32L4 20M210 32l26-12" />
+    </svg>
     <div class="site-container wrap campaign-inner">
       <div class="campaign-copy hero-text" data-enter>
         <p class="section-label"><span aria-hidden="true"></span> Óticas AVAM · Boa Vista</p>
         <h1 id="hero-title">{heroCategory}{heroCity && <> <em>em {heroCity}</em></>}</h1>
         <p class="home-lead">{home.hero.lead}</p>
-        <a class="home-button" href="#lojas" data-testid="hero-stores">
-          {home.hero.storesAction} <span aria-hidden="true">↗</span>
-        </a>
+        <div class="button-row">
+          <a class="home-button is-light" href="#lojas" data-testid="hero-stores">
+            {home.hero.storesAction} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="home-button is-ghost" href="#servicos">
+            Óculos e lentes <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
-      <picture class="campaign-media">
-        <source media="(max-width: 639px)" srcset="/img/campanha-grau-480.webp" />
-        <Image
-          src="/img/campanha-grau.webp"
-          width={896}
-          height={1120}
-          alt="Retrato ilustrativo de mulher com óculos de grau em acetato vinho"
-          fetchpriority="high"
-          loading="eager"
-        />
-      </picture>
+      <div class="campaign-stage">
+        <picture class="campaign-media">
+          <source media="(max-width: 639px)" srcset="/img/campanha-grau-480.webp" />
+          <Image
+            src="/img/campanha-grau.webp"
+            width={896}
+            height={1120}
+            alt="Retrato ilustrativo de mulher com óculos de grau em acetato vinho"
+            fetchpriority="high"
+            loading="eager"
+          />
+        </picture>
+        <p class="stage-badge">
+          <strong>{locations.length}</strong>
+          <span>lojas no<br />Boa Vista</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" role="group" aria-label="Marcas e linhas de produto">
+    <ul class="marquee-track">
+      {marqueeItems.map((item) => <li>{item}</li>)}
+    </ul>
+    <ul class="marquee-track" aria-hidden="true">
+      {marqueeItems.map((item) => <li>{item}</li>)}
+    </ul>
+    <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="Pausar a faixa de marcas" hidden>❚❚</button>
+  </div>
+
+  <section class="stats" aria-label="A AVAM em números">
+    <div class="site-container wrap stats-inner">
+      {stats.map((stat) => (
+        <p data-reveal>
+          <strong>
+            <span data-count={stat.value}>{stat.value}</span>
+          </strong>
+          <span>{stat.label}</span>
+        </p>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section services" id="servicos" aria-labelledby="services-title" data-testid="services">
+    <div class="site-container wrap">
+      <h2 id="services-title" data-reveal>{home.services.heading}</h2>
+      <div class="poster-grid">
+        {home.services.items.map(({ heading, body }, index) => (
+          <article class="poster" data-reveal>
+            <div class="poster-image parallax">
+              <Image {...posters[index]} class="poster-img" loading="lazy" />
+              <span class="image-disclosure">Imagem ilustrativa</span>
+            </div>
+            <div class="poster-band">
+              <p class="poster-tag">{posters[index].tag}</p>
+              <h3>{heading}</h3>
+              <p>{body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="visit home-section" id="lojas" aria-labelledby="stores-title" data-testid="stores">
-    <div class="site-container wrap">
-      <div class="visit-heading">
-        <div>
-          <h2 id="stores-title">{home.stores.heading}</h2>
-          <p class="home-lead">{home.stores.body}</p>
-        </div>
-        <div class="photo-frame visit-photo">
-          <Image src="/img/arcadas-ilustrativas.webp" width={800} height={450} alt="" loading="lazy" />
-          <span class="image-disclosure">Imagem ilustrativa</span>
-        </div>
+    <div class="visit-bg parallax" aria-hidden="true">
+      <Image src="/img/arcadas-ilustrativas.webp" width={800} height={450} alt="" loading="lazy" />
+    </div>
+    <div class="site-container wrap visit-content">
+      <div class="visit-heading" data-reveal>
+        <h2 id="stores-title">{home.stores.heading}</h2>
+        <p class="home-lead">{home.stores.body}</p>
       </div>
       <ul class="visit-list" id="como-chegar" tabindex="-1">
-        {locations.map(({ street, label, district, directions }) => (
-          <li>
-            <span class="store-pin" aria-hidden="true"></span>
+        {locations.map(({ street, label, district, directions }, index) => (
+          <li data-reveal>
+            <span class="store-number" aria-hidden="true">0{index + 1}</span>
             <h3>{street}</h3>
             <address>{label}<br />{district}</address>
             <a
@@ -75,55 +142,38 @@ const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
     </div>
   </section>
 
-  <section class="home-section" id="servicos" aria-labelledby="services-title" data-testid="services">
-    <div class="site-container wrap">
-      <h2 id="services-title">{home.services.heading}</h2>
-      <div class="service-grid">
-        {home.services.items.map(({ heading, body }, index) => (
-          <article class="service">
-            {serviceImages[index] && (
-              <div class="photo-frame">
-                <Image {...serviceImages[index]} loading="lazy" />
-              </div>
-            )}
-            <h3>{heading}</h3>
-            <p>{body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
     <div class="site-container wrap brand-inner">
-      <div>
+      <div data-reveal>
         <h2 id="brands-title">{home.brands.heading}</h2>
         <p class="home-lead">{home.brands.body}</p>
         <ul class="brand-list">
-          {company.brands.confirmed.map((brand) => <li>{brand}</li>)}
+          {brands.map((brand) => <li>{brand}</li>)}
         </ul>
       </div>
-      <div class="photo-frame brand-photo">
+      <div class="photo-frame brand-photo parallax" data-reveal>
         <Image src="/img/detalhe-armacao.webp" width={800} height={600} alt="" loading="lazy" />
       </div>
     </div>
   </section>
 
-  <section class="home-section" id="sobre" aria-labelledby="about-title" data-testid="about">
+  <section class="home-section about-section" id="sobre" aria-labelledby="about-title" data-testid="about">
     <div class="site-container wrap about">
-      <div>
+      <div class="about-copy" data-reveal>
         <h2 id="about-title">{home.about.heading}</h2>
         <p class="home-lead">{home.about.body}</p>
       </div>
-      <div class="photo-frame about-photo">
-        <Image
-          src="/img/otica-ilustrativa.webp"
-          width={1120}
-          height={630}
-          alt="Ambiente fictício de ótica, com armações expostas em prateleiras de madeira"
-          loading="lazy"
-        />
-        <span class="image-disclosure">Imagem ilustrativa</span>
+      <div class="about-stage" data-reveal>
+        <div class="photo-frame about-photo parallax">
+          <Image
+            src="/img/otica-ilustrativa.webp"
+            width={1120}
+            height={630}
+            alt="Ambiente fictício de ótica, com armações expostas em prateleiras de madeira"
+            loading="lazy"
+          />
+          <span class="image-disclosure">Imagem ilustrativa</span>
+        </div>
       </div>
     </div>
   </section>
@@ -131,8 +181,8 @@ const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
   <!-- #15: publicar avaliações somente com fonte e autorização. -->
   <section class="home-section faq-section" id="faq" aria-labelledby="faq-title" data-testid="faq">
     <div class="site-container wrap faq">
-      <h2 id="faq-title">{home.faq.heading}</h2>
-      <div>
+      <h2 id="faq-title" data-reveal>{home.faq.heading}</h2>
+      <div data-reveal>
         {faqItems.map(({ question, answer }) => (
           <details>
             <summary data-testid="faq-question">{question}<span aria-hidden="true"></span></summary>
@@ -145,21 +195,21 @@ const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
 
   <section class="contact-section home-section" id="contato" aria-labelledby="contact-title" data-testid="contact">
     <div class="site-container wrap contact-inner">
-      <div>
+      <div data-reveal>
         <h2 id="contact-title">{home.contact.heading}</h2>
         {whatsappHref === null ? (
           <>
             <p class="contact-statement">Para conversar sobre armações e lentes, visite uma das nossas lojas no Boa Vista.</p>
-            <a class="home-button" href="#lojas">{home.hero.storesAction} <span aria-hidden="true">↗</span></a>
+            <a class="home-button is-light" href="#lojas">{home.hero.storesAction} <span aria-hidden="true">↗</span></a>
           </>
         ) : (
           <>
             <p class="contact-statement">{home.contact.body}</p>
-            <a class="home-button" href={whatsappHref}>{home.contact.whatsappAction} <span aria-hidden="true">↗</span></a>
+            <a class="home-button is-light" href={whatsappHref}>{home.contact.whatsappAction} <span aria-hidden="true">↗</span></a>
           </>
         )}
       </div>
-      <div class="photo-frame contact-photo">
+      <div class="photo-frame contact-photo parallax" data-reveal>
         <Image
           src="/img/prova-de-armacao.webp"
           width={800}
@@ -171,3 +221,59 @@ const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Efeitos de rolagem próprios, sem biblioteca. Sem JS ou com movimento reduzido, tudo aparece parado.
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const marquee = document.querySelector<HTMLElement>(".marquee");
+  const toggle = marquee?.querySelector<HTMLButtonElement>(".marquee-toggle");
+  if (marquee && toggle) {
+    marquee.classList.add("can-animate");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const paused = marquee.classList.toggle("is-paused");
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.setAttribute("aria-label", paused ? "Retomar a faixa de marcas" : "Pausar a faixa de marcas");
+      toggle.textContent = paused ? "▶" : "❚❚";
+    });
+  }
+  const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
+
+  if (calm || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  } else {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          seen.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    );
+    reveals.forEach((el) => seen.observe(el));
+
+    // Contadores: o HTML já traz o valor final; o script só o anima ao aparecer.
+    const counter = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          counter.unobserve(el);
+          const end = Number(el.dataset.count);
+          const start = performance.now();
+          const tick = (now: number) => {
+            const t = Math.min((now - start) / 900, 1);
+            el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          el.textContent = "0";
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => counter.observe(el));
+  }
+</script>

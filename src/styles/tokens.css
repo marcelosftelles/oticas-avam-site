@@ -6,22 +6,32 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Archivo";
+  src: url("./fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme static {
   --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-editorial: Georgia, "Times New Roman", serif;
+  --font-editorial: "Archivo", "DM Sans", system-ui, sans-serif;
+  /* Vermelho vivo da logo (#ff0000) só em detalhes decorativos; blocos com texto usam --color-brand (branco 5,05:1). */
   --color-logo-red: #ff0000;
-  --color-ink: #1b1518;
+  --color-ink: #170506;
   --color-paper: #fff;
-  --color-canvas: #fbf7f0;
-  --color-brand: #a22735;
-  --color-brand-hover: #851426;
-  --color-blush: #f2e4df;
-  --color-muted: #5c4e49;
-  --color-wine: #541623;
-  --color-petal: #ffb9b6;
-  --color-on-dark: #e2d7da;
-  --color-rule: #e9dddf;
-  --color-rule-dark: #53454c;
+  --color-canvas: #fff;
+  --color-brand: #e00000;
+  --color-brand-hover: #b80000;
+  --color-brand-deep: #8f0000;
+  --color-blush: #ffe9e7;
+  --color-muted: #4a3b3c;
+  --color-wine: #170506;
+  --color-petal: #ffd0cc;
+  --color-on-dark: #f6dcdc;
+  --color-rule: #f1cfcc;
+  --color-rule-dark: #5a2a2c;
   --text-status: 0.75rem;
   --text-small: 0.875rem;
   --text-section: 1.375rem;
@@ -30,7 +40,7 @@
   --tracking-display: -0.065em;
   --radius-panel: 1.5rem;
   --radius-control: 0.75rem;
-  --shadow-control: 0 0.5rem 1.5rem #1b151830;
+  --shadow-control: 0 0.5rem 1.5rem #17050640;
 }
 
 :root {
