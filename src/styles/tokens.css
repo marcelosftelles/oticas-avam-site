@@ -17,13 +17,13 @@
 @theme static {
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-editorial: "Archivo", "DM Sans", system-ui, sans-serif;
-  /* Vermelho vivo da logo (#ff0000) só em detalhes decorativos; blocos com texto usam --color-brand (branco 5,05:1). */
+  /* Vermelho vivo da logo (#ff0000) só em detalhes decorativos; blocos com texto usam --color-brand (branco 5,05:1); texto sobre --color-brand-hover passa de 7:1. */
   --color-logo-red: #ff0000;
   --color-ink: #170506;
   --color-paper: #fff;
   --color-canvas: #fff;
   --color-brand: #e00000;
-  --color-brand-hover: #b80000;
+  --color-brand-hover: #b30000;
   --color-brand-deep: #8f0000;
   --color-blush: #ffe9e7;
   --color-muted: #4a3b3c;

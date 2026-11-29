@@ -363,6 +363,10 @@
 }
 
 .about-stage { position: relative; }
+@media (min-width: 42rem) {
+  /* Alinha o topo da foto com a primeira linha do título, que começa abaixo da barra vermelha. */
+  .about-stage { padding-block-start: 1.25rem; }
+}
 
 /* ---------- perguntas ---------- */
 
