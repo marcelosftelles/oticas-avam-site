@@ -1,0 +1,811 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\\node-v24.20.0-win-x64\\node.exe",
+      "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "review34.spec.ts",
+      "stable34.spec.ts",
+      "--project=chromium-desktop",
+      "--project=chromium-mobile",
+      "--project=firefox-desktop",
+      "--project=firefox-mobile",
+      "--project=webkit-desktop",
+      "--project=webkit-mobile",
+      "--output=supplemental-results"
+    ],
+    "configFile": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\playwright.config.ts",
+    "rootDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests/supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "unit",
+        "name": "unit",
+        "testDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.unit\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests/supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+        "testIgnore": [
+          "/.*\\.unit\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests/supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium-mobile",
+        "name": "chromium-mobile",
+        "testDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+        "testIgnore": [
+          "/.*\\.unit\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests/supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "firefox-desktop",
+        "name": "firefox-desktop",
+        "testDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+        "testIgnore": [
+          "/.*\\.unit\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests/supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "firefox-mobile",
+        "name": "firefox-mobile",
+        "testDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+        "testIgnore": [
+          "/.*\\.unit\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests/supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+        "testIgnore": [
+          "/.*\\.unit\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests/supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "webkit-mobile",
+        "name": "webkit-mobile",
+        "testDir": "C:/Users/Usuario/OpenBot/Agents/agent-38921944-a898-407d-90ae-c106ef73c024/wt-gate34-new/tests",
+        "testIgnore": [
+          "/.*\\.unit\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium-desktop",
+        "testDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "snapshotDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "testIgnore": {},
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://oticas-avam-site-git-frontend-layout-base-telles-tec.vercel.app",
+          "extraHTTPHeaders": {
+            "x-vercel-skip-toolbar": "1"
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "locale": "pt-BR",
+          "timezoneId": "America/Recife",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium-mobile",
+        "testDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "snapshotDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "testIgnore": {},
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://oticas-avam-site-git-frontend-layout-base-telles-tec.vercel.app",
+          "extraHTTPHeaders": {
+            "x-vercel-skip-toolbar": "1"
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "locale": "pt-BR",
+          "timezoneId": "America/Recife",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-mobile"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "firefox-desktop",
+        "testDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "snapshotDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "testIgnore": {},
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://oticas-avam-site-git-frontend-layout-base-telles-tec.vercel.app",
+          "extraHTTPHeaders": {
+            "x-vercel-skip-toolbar": "1"
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "locale": "pt-BR",
+          "timezoneId": "America/Recife",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "firefox-mobile",
+        "testDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "snapshotDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "testIgnore": {},
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://oticas-avam-site-git-frontend-layout-base-telles-tec.vercel.app",
+          "extraHTTPHeaders": {
+            "x-vercel-skip-toolbar": "1"
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "locale": "pt-BR",
+          "timezoneId": "America/Recife",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": true,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox-mobile"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "webkit-desktop",
+        "testDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "snapshotDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "testIgnore": {},
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://oticas-avam-site-git-frontend-layout-base-telles-tec.vercel.app",
+          "extraHTTPHeaders": {
+            "x-vercel-skip-toolbar": "1"
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "locale": "pt-BR",
+          "timezoneId": "America/Recife",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests\\supplemental-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "webkit-mobile",
+        "testDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "snapshotDir": "C:\\Users\\Usuario\\OpenBot\\Agents\\agent-38921944-a898-407d-90ae-c106ef73c024\\wt-gate34-new\\tests",
+        "testIgnore": {},
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://oticas-avam-site-git-frontend-layout-base-telles-tec.vercel.app",
+          "extraHTTPHeaders": {
+            "x-vercel-skip-toolbar": "1"
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "locale": "pt-BR",
+          "timezoneId": "America/Recife",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/resultado.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "a11y\\stable34.spec.ts",
+      "file": "a11y/stable34.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "contraste após fontes e animações",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:13.779Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-stable.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2166,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:16.010Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-stable.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4153,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:18.791Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-stable.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-mobile",
+              "projectName": "firefox-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:24.042Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-stable.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:30.189Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-stable.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:33.794Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-stable.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6665f3924d9eeb03b32-38f451d84aff68dab580",
+          "file": "a11y/stable34.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "e2e\\review34.spec.ts",
+      "file": "e2e/review34.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "exploração de navegação, teclado, lojas e responsividade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1665,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:13.730Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:16.621Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:18.726Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-mobile",
+              "projectName": "firefox-mobile",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:24.765Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:30.578Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2260,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:20:34.703Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4aeee5e42c3eebd127a2-8812a98a11919d665f8b",
+          "file": "e2e/review34.spec.ts",
+          "line": 2,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T05:20:13.141Z",
+    "duration": 23931.307,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
