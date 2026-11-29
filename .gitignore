@@ -12,6 +12,3 @@ npm-debug.log*
 *.pem
 *.key
 
-# Gerados por scripts/instagram-sync.mjs a cada build (feed do Instagram)
-src/data/instagram.generated.json
-public/img/instagram/

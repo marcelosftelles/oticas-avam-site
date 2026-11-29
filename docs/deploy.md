@@ -19,7 +19,7 @@ Fonte: [Vercel, Git configuration, `git.deploymentEnabled`](https://vercel.com/d
 ## Efeitos durante a pausa
 
 - Sem links de prévia por PR: testar com `npm run build` e `npm run preview` localmente.
-- O workflow `.github/workflows/rebuild-instagram.yml` só dispara um Deploy Hook. Enquanto o secret `VERCEL_DEPLOY_HOOK_URL` não existir, ele só avisa e não faz nada. **Não cadastre o secret durante a pausa.**
+- Não cadastre Deploy Hook nem acione redeploy durante a pausa.
 
 ## Como religar
 

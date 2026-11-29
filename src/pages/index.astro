@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
-import InstagramFeed from "../components/InstagramFeed.astro";
 import { locations } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
 import { brandLogos } from "../components/brandLogos";
@@ -185,8 +184,6 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
       </div>
     </div>
   </section>
-
-  <InstagramFeed />
 
   <section class="contact-section home-section" id="contato" aria-labelledby="contact-title" data-testid="contact">
     <div class="site-container wrap contact-inner">
