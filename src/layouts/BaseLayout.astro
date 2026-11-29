@@ -2,6 +2,7 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
+import SeoHead from "../components/seo/SeoHead.astro";
 import fontUrl from "../styles/fonts/dm-sans-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 
@@ -13,7 +14,7 @@ interface Props {
   privacyHref?: string | undefined;
 }
 
-const { title, privacyHref } = Astro.props;
+const { title, description, path, image, privacyHref } = Astro.props;
 
 // Temporário: desativar somente após o Celo aprovar o lançamento.
 const blockIndexing = true;
@@ -28,7 +29,7 @@ const whatsappNumber = "";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {blockIndexing && <meta name="robots" content="noindex, nofollow" />}
-    <title>{title}</title>
+    <SeoHead {title} {description} {path} {image} />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <slot name="head" />
   </head>
