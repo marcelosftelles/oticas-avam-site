@@ -20,18 +20,13 @@ const initials = (name: string) => {
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 };
 
-// PROVISÓRIO: rótulos aguardam revisão do SEO via Orquestrador.
-const copy = {
-  heading: "Avaliações do Google",
-  all: "Ver todas no Google",
-};
 ---
 
 {reviews.length > 0 && mainListing && (
   <section class="reviews home-section" id="avaliacoes" aria-labelledby="reviews-title" data-testid="reviews">
     <div class="site-container wrap">
       <div class="reviews-head">
-        <h2 id="reviews-title">{copy.heading}</h2>
+        <h2 id="reviews-title">O que os clientes dizem no Google</h2>
         {average !== null && (
           <p class="reviews-summary" data-testid="reviews-summary">
             <strong>{average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
@@ -67,10 +62,10 @@ const copy = {
       <div class="reviews-foot">
         <p class="source">
           <span class="g-badge" aria-hidden="true">★</span>
-          {copy.heading} · datas relativas à consulta de {formatDate(reviewData.collectedAt)}
+          Avaliações do Google · datas relativas à consulta de {formatDate(reviewData.collectedAt)}
         </p>
         <a class="profile-link reviews-all" href={mainListing.profileUrl} target="_blank" rel="noopener noreferrer" data-testid="reviews-all">
-          {copy.all} <span class="sr-only">(abre em nova aba)</span> <span aria-hidden="true">↗</span>
+          Ver todas as avaliações no Google <span class="sr-only">(abre em nova aba)</span> <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
