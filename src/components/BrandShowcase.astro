@@ -1,12 +1,12 @@
 ---
+import { home } from "../content/home";
 import { showcaseGroups } from "./brandShowcase";
 
-// PROVISÓRIO: rótulos dos grupos a revisar pelo SEO (src/content).
-const labels: Record<string, string> = { frames: "Armações", lenses: "Lentes" };
+const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses: home.brands.lensesLabel };
 ---
 
 <div class="showcase" data-testid="brand-showcase">
-  <button class="showcase-pause" type="button" aria-pressed="false" aria-label="Pausar a vitrine de marcas" data-testid="brand-showcase-pause">
+  <button class="showcase-pause" type="button" aria-pressed="false" aria-label={home.brands.showcasePause} data-testid="brand-showcase-pause">
     <span aria-hidden="true"></span>
   </button>
   {showcaseGroups.map(({ id, tiles }, index) => (

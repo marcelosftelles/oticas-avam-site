@@ -5,6 +5,10 @@ export const home = {
     heading: "Ótica em Recife: óculos de grau e de sol",
     lead: `Óculos de grau e de sol em ${storeCountText} lojas na Boa Vista.`,
     storesAction: "Ver endereços",
+    // Textos de interface do hero (antes fixos em index.astro); a revisar pelo SEO.
+    moreAction: "Óculos e lentes",
+    motionPause: "Pausar animação do fundo",
+    facadeAlt: "Fachada de uma loja da Óticas AVAM na Boa Vista",
   },
   about: {
     heading: "Sobre a Óticas AVAM",
@@ -29,7 +33,11 @@ export const home = {
   },
   brands: {
     heading: "Marcas que trabalhamos",
-    body: "A AVAM trabalha com Ray-Ban, Zeiss, Oakley, Varilux / Essilor, Hoya e Transitions.",
+    body: "A AVAM trabalha com marcas de armações e de lentes, como Ray-Ban, Oakley, Zeiss, Varilux e Transitions.",
+    // Rótulos e controle da vitrine (antes fixos em BrandShowcase.astro); a revisar pelo SEO.
+    framesLabel: "Armações",
+    lensesLabel: "Lentes",
+    showcasePause: "Pausar a vitrine de marcas",
   },
   stores: {
     heading: "Nossas lojas na Boa Vista, Recife",

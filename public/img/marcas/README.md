@@ -43,5 +43,7 @@ Logos das marcas CONFIRMADAS em `src/data/marcas.json`, baixados em 30/11/2026 d
 | `ana-hickmann.webp` | Ana Hickmann | https://goeyeweargroup.com/wp-content/uploads/2021/06/AH_200.png (GO Eyewear Group, https://goeyeweargroup.com/ana-hickmann/) |
 | `kipling.webp` | Kipling | logo do cabeçalho de https://www.kipling.com.br/ (https://kipling.vtexassets.com/assets/vtex.file-manager-graphql/images/199cc7ca-2a66-4b07-a154-20531de4eadc___a3a40971f1106718a8ff7aeca0894eeb.png, 115 × 40 px, o maior disponível) |
 | `speedo.webp` | Speedo | https://www.speedo.com.br/logo.svg (logo do cabeçalho do site oficial da Speedo no Brasil) |
+| `nautica.webp` | Nautica | https://www.marchon.com/dam/jcr:b28123bd-5613-4bd6-99e5-2c68ec3ec9ea/nautica.svg (Marchon, https://www.marchon.com/brands/nautica.html; baixado em 30/11/2026, depois da confirmação no #95) |
+| `bulget.webp` | Bulget | https://goeyeweargroup.com/wp-content/uploads/2021/08/BG_200.png (GO Eyewear Group, https://goeyeweargroup.com/bulget/; baixado em 30/11/2026, depois da confirmação no #95) |
 
 Sem logo, só com o nome: Armani (o nome cobre Giorgio Armani e Armani Exchange; falta saber qual), Hoyalux (linha de lentes da Hoya; o logo da Hoya não substitui o da linha), Haytek (o site oficial não traz logo em arquivo) e as marcas PENDENTE.
