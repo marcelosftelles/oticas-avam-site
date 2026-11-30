@@ -305,8 +305,9 @@
   --lead: var(--color-on-dark);
 }
 
-/* Grade das lojas: 1 coluna no celular, 2 a partir de 672 px e, a partir de 1280 px, uma coluna por loja (até 4),
-   para não sobrar espaço vazio na linha. Cada cartão usa subgrid: endereço, link e mapa alinham entre os cartões. */
+/* Grade das lojas pela quantidade de src/data (data-stores), sem espaço vazio na linha: 1 coluna no celular;
+   a partir de 672 px, 2 colunas (3 com três lojas); a partir de 1280 px, uma coluna por loja, até 4.
+   Cada cartão usa subgrid: endereço, link e mapa alinham entre os cartões. */
 .visit-list {
   --store-cols: 1;
   display: grid;
@@ -316,11 +317,13 @@
 }
 
 @media (min-width: 42rem) {
-  .visit-list { --store-cols: min(2, var(--store-count, 2)); }
+  .visit-list:not([data-stores="1"]) { --store-cols: 2; }
+  .visit-list[data-stores="3"] { --store-cols: 3; }
 }
 
 @media (min-width: 80rem) {
-  .visit-list { --store-cols: min(4, var(--store-count, 4)); column-gap: 1.5rem; }
+  .visit-list { column-gap: 1.5rem; }
+  .visit-list:not([data-stores="1"], [data-stores="2"], [data-stores="3"]) { --store-cols: 4; }
 }
 
 /* Painel no lugar do mapa: mesma proporção, trama da seção e o endereço em letra grande. */

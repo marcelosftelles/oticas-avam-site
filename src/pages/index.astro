@@ -94,7 +94,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
         <h2 id="stores-title">{home.stores.heading}</h2>
         <p class="home-lead">{home.stores.body}</p>
       </div>
-      <ul class="visit-list" id="como-chegar" tabindex="-1" style={`--store-count: ${storeCount}`} data-testid="store-list">
+      <ul class="visit-list" id="como-chegar" tabindex="-1" data-stores={storeCount} data-testid="store-list">
         {locations.map(({ label, district, directions, embed }) => (
           <li>
             <address><strong>{label}</strong><br />{district}</address>
