@@ -10,14 +10,14 @@ Tudo que não está confirmado pelo Celo está marcado `PENDENTE` e **não** ent
 | Item | Recomendado | Caracteres | Limite |
 |---|---|---|---|
 | `<title>` | Ótica em Recife: óculos de grau e de sol \| Óticas AVAM | 54 | até ~60 |
-| `<meta name="description">` | Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. 2 lojas no Boa Vista, Recife. Veja endereços e fale com a gente. | 151 | até ~155 |
+| `<meta name="description">` | Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. 4 lojas na Boa Vista, Recife. Veja endereços e fale com a gente. | 151 | até ~155 |
 | `<html lang>` | `pt-BR` | — | — |
 | canonical | `https://<domínio>/` | — | domínio **PENDENTE** (Celo ainda não confirmou se existe domínio) |
 | `og:type` | `website` | — | — |
 | `og:locale` | `pt_BR` | — | — |
 | `og:site_name` | Óticas AVAM | — | — |
 | `og:title` | Ótica em Recife: óculos de grau e de sol \| Óticas AVAM | 54 | igual ao title |
-| `og:description` | Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em 2 lojas no Boa Vista, Recife. | 111 | até ~155 |
+| `og:description` | Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em 4 lojas na Boa Vista, Recife. | 111 | até ~155 |
 | `og:url` | igual ao canonical | — | — |
 | `og:image` | **PENDENTE** | — | Não há fotos no repositório (`docs/INVENTARIO.md`). A logo atual tem margem vazia grande e não serve sozinha. Pedir ao Celo uma imagem 1200×630 |
 | `twitter:card` | `summary_large_image` | — | — |
@@ -28,7 +28,7 @@ Tudo que não está confirmado pelo Celo está marcado `PENDENTE` e **não** ent
 | Opção | Texto | Caracteres |
 |---|---|---|
 | A (recomendada) | Ótica em Recife: óculos de grau e de sol \| Óticas AVAM | 54 |
-| B | Óticas AVAM \| Ótica no Boa Vista, Recife - PE | 45 |
+| B | Óticas AVAM \| Ótica na Boa Vista, Recife - PE | 45 |
 | C | Ótica em Recife \| Óculos e Lentes \| Óticas AVAM | 47 |
 
 A opção A é a recomendada porque abre com o termo principal ("ótica em Recife") e fecha com o nome da empresa. A B enfatiza o bairro e serve melhor para a fase 2.
@@ -36,7 +36,7 @@ A opção A é a recomendada porque abre com o termo principal ("ótica em Recif
 ### Por que a description é assim
 
 - Cita só marcas confirmadas e **sem** dizer "revendedor autorizado".
-- Diz "2 lojas", número confirmado (a terceira unidade fechou, decisão 23). Sem "5 unidades" (inconsistência nas fontes públicas).
+- Diz "4 lojas", número confirmado pelo Celo em 30/11/2026 (decisão 26; a unidade da Imperatriz fechou, decisão 23). Sem "5 unidades" (inconsistência nas fontes públicas). O número vem de `storeCount` (`src/data/lojas.json`): quando mudar, trocar as descriptions em `index.astro` junto.
 - Não promete exame de vista grátis (PENDENTE), preço, prazo ou nota.
 - O convite final é neutro. Telefone/WhatsApp podem entrar quando o Celo confirmar.
 
@@ -54,7 +54,7 @@ Regras: um único H1 na página; H2 por seção; H3 só dentro do H2. O rodapé 
 
 ```
 H1  Óticas AVAM: ótica em Recife para óculos de grau e de sol
-    (Hero. Sub-título em <p>, não heading: "Duas lojas no Boa Vista, Recife.")
+    (Hero. Sub-título em <p>, não heading: "Quatro lojas na Boa Vista, Recife.")
 
 H2  Sobre a Óticas AVAM
       (conteúdo: PENDENTE, falta história e diferenciais do Celo)
@@ -72,7 +72,7 @@ H2  Óculos de grau, óculos de sol e lentes
       H3  Ajuste e conserto               (PENDENTE)
       H3  Lentes de contato               (PENDENTE)
 
-H2  Nossas lojas no Boa Vista, Recife
+H2  Nossas lojas na Boa Vista, Recife
       H3  Óticas AVAM: Av. Manoel Borba, 33
       H3  Óticas AVAM: R. Dom Bôsco, 859        (grafia a alinhar com o Perfil da Empresa)
 
@@ -86,7 +86,7 @@ H2  Perguntas frequentes
 H2  Fale com a Óticas AVAM
       (WhatsApp, e-mail e formulário: PENDENTE)
 
-Rodapé (sem heading): nome, endereço e telefone das 2 lojas, Instagram, TikTok,
+Rodapé (sem heading): nome, endereço e telefone das 4 lojas, Instagram, TikTok,
 CNPJ/razão social PENDENTE.
 ```
 

@@ -2,6 +2,7 @@ import { company, stores } from "../../data";
 
 // JSON-LD da home: uma Organization e um Optician por unidade (src/data/lojas.json).
 // Só entram dados confirmados: campos null (telefone, CEP, horário, coordenadas) são omitidos.
+// A Organization leva o SAC; cada Optician leva o WhatsApp da própria loja como ContactPoint (o campo telephone fica para o fixo da loja, que ainda é PENDENTE).
 // Sem `site` no astro.config, não existe URL absoluta confiável: `url`, `logo` e os `@id` absolutos ficam de fora.
 // Os `@id` viram fragmentos relativos ao documento, que o schema.org aceita.
 
@@ -25,16 +26,12 @@ export function buildStructuredData(site?: URL): Json[] {
     taxID: company.legal.cnpj,
     ...(origin ? { url: `${origin}/` } : {}),
     sameAs: [company.social.instagram, company.social.tiktok],
-    ...(company.contacts.whatsapp.number
-      ? {
-          contactPoint: {
-            "@type": "ContactPoint",
-            contactType: "customer service",
-            telephone: `+${company.contacts.whatsapp.number}`,
-            availableLanguage: "pt-BR",
-          },
-        }
-      : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: `+${company.contacts.sac.number}`,
+      availableLanguage: "pt-BR",
+    },
   };
 
   const opticians = stores.map((store): Json => {
@@ -62,6 +59,16 @@ export function buildStructuredData(site?: URL): Json[] {
       },
       ...(address.neighborhood ? { areaServed: `${address.neighborhood}, ${address.city}` } : {}),
       ...(store.phone ? { telephone: `+${store.phone}` } : {}),
+      ...(store.whatsapp
+        ? {
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              telephone: `+${store.whatsapp}`,
+              availableLanguage: "pt-BR",
+            },
+          }
+        : {}),
       ...(store.coordinates
         ? { geo: { "@type": "GeoCoordinates", latitude: store.coordinates.latitude, longitude: store.coordinates.longitude } }
         : {}),
