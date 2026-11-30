@@ -4,8 +4,10 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
+import InstagramCall from "../components/InstagramCall.astro";
 import { brandLogos } from "../components/brandLogos";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
@@ -162,6 +164,8 @@ const hasFacade = existsSync(`public${facadeSrc}`);
     </div>
   </section>
 
+  <GoogleReviews />
+
   <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
     <div class="site-container wrap brand-inner">
       <div>
@@ -216,6 +220,8 @@ const hasFacade = existsSync(`public${facadeSrc}`);
   </section>
 
   <!-- #15: publicar avaliações somente com fonte e autorização. -->
+  <InstagramCall />
+
   <section class="home-section faq-section" id="faq" aria-labelledby="faq-title" data-testid="faq">
     <div class="site-container wrap faq">
       <div>
