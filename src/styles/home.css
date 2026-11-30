@@ -305,12 +305,36 @@
   --lead: var(--color-on-dark);
 }
 
-/* A grade acompanha a quantidade de lojas de src/data: colunas iguais que ocupam toda a largura. */
+/* Grade das lojas: 1 coluna no celular, 2 a partir de 672 px e, a partir de 1280 px, uma coluna por loja (até 4),
+   para não sobrar espaço vazio na linha. Cada cartão usa subgrid: endereço, link e mapa alinham entre os cartões. */
 .visit-list {
+  --store-cols: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(var(--store-cols), minmax(0, 1fr));
   gap: 2rem var(--gutter);
   margin-block-start: 2rem;
+}
+
+@media (min-width: 42rem) {
+  .visit-list { --store-cols: min(2, var(--store-count, 2)); }
+}
+
+@media (min-width: 80rem) {
+  .visit-list { --store-cols: min(4, var(--store-count, 4)); column-gap: 1.5rem; }
+}
+
+/* Painel no lugar do mapa: mesma proporção, trama da seção e o endereço em letra grande. */
+.store-map-empty {
+  display: grid;
+  align-content: end;
+  aspect-ratio: 16 / 10;
+  padding: 1rem;
+  border: 1px solid #ffffff2e;
+  border-radius: var(--radius-control);
+  background: var(--padrao-armacao-claro) center / 240px 160px, #ffffff0d;
+  color: #ffffff8c;
+  font: 800 clamp(1.15rem, 1.6vw, 1.5rem) / 1.05 var(--font-editorial);
+  text-transform: uppercase;
 }
 
 /* Mapa proporcional à largura do card (o espaço fica reservado antes de carregar). */
@@ -320,8 +344,9 @@
 }
 .visit-list li {
   display: grid;
-  grid-template-rows: 1fr auto auto;
-  gap: .5rem;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: .5rem;
 }
 .visit-list address {
   margin-block-start: 0.6rem;
