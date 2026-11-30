@@ -14,6 +14,7 @@ const copy = home.whatsappChoice;
         {whatsappStores.map(({ name, href }) => (
           <li>
             <a href={href} aria-label={`${copy.optionAction} ${name}`} data-testid="whatsapp-choice-store">
+              <img class="choice-glyph" src="/img/marcas/whatsapp-glifo-verde-64.png" alt="" width="28" height="28" aria-hidden="true" />
               <span class="choice-name">{name}</span>
               <span class="choice-action" aria-hidden="true">{copy.optionAction}</span>
             </a>
@@ -101,30 +102,32 @@ const copy = home.whatsappChoice;
 
   .choice-list { display: grid; gap: 0.5rem; }
 
+  /* Cada loja usa o botão B do site: branco, glifo verde oficial e texto #111B21, sem borda; a sombra separa do painel. */
   .choice-list a {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
+    column-gap: 0.75rem;
     min-block-size: var(--touch-target);
     padding: 0.8rem 1rem;
-    border: 2px solid var(--color-whatsapp);
     border-radius: var(--radius-control);
-    color: var(--color-ink);
+    background: #fff;
+    color: #111b21;
     text-decoration: none;
+    box-shadow: 0 0.2rem 0.75rem #111b2129;
   }
+
+  .choice-glyph { grid-row: span 2; inline-size: 1.75rem; block-size: 1.75rem; }
 
   .choice-name { font-weight: 800; }
 
   .choice-action {
-    color: var(--color-whatsapp);
+    color: #111b21;
     font-size: var(--text-small);
-    font-weight: 750;
+    font-weight: 650;
   }
 
-  .choice-list a:hover { background: var(--color-whatsapp); color: var(--color-paper); }
-  .choice-list a:hover .choice-action { color: var(--color-paper); }
+  .choice-list a:hover { background: #eefbf3; }
   .choice-list a:focus-visible { outline-color: var(--color-ink); }
 
   .choice-close {
@@ -152,6 +155,7 @@ const copy = home.whatsappChoice;
     .choice-list a, .choice-close { transition: background-color var(--motion-fast), color var(--motion-fast); }
   }
 
-  @keyframes choice-in { from { opacity: 0; transform: translateY(1rem); } }
+  /* Só deslocamento: o texto da escolha fica opaco em todos os quadros (contraste). */
+  @keyframes choice-in { from { transform: translateY(1rem); } }
   @keyframes choice-fade { from { opacity: 0; } }
 </style>
