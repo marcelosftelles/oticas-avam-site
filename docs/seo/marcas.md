@@ -22,7 +22,7 @@ Fonte da lista: `materiais/informacoes-da-otica.txt` (Celo, 30/11/2026), decisõ
 | Grazi | Grazi | não achado | PENDENTE. Busca em 30/11/2026 não achou site oficial da marca; fontes secundárias indicam licença da Luxottica, sem link oficial. |
 | Bulget | Bulget | não achado | PENDENTE. Sem site oficial achado em 30/11/2026. bulget.com é um comparador de preços turco, outra empresa. |
 | Ana Hickmann | Ana Hickmann | goeyeweargroup.com/ana-hickmann | CONFIRMADO. anahickmann.com é uma página estacionada; não há site próprio da marca. A fonte é o site do parceiro, não da marca. |
-| Marchon | Marchon | marchon.com | CONFIRMADO. Marchon é fabricante e distribuidor de armações, não uma marca de consumo; confirmar com o Celo se entra como marca na página. |
+| Marchon | Marchon | marchon.com | CONFIRMADO. O Celo mandou mostrar (30/11/2026): aparece como as outras marcas. É fabricante e distribuidora de armações |
 | DKNY | DKNY | dkny.com | CONFIRMADO |
 | Calvin Klein | Calvin Klein | calvinklein.com.br | CONFIRMADO |
 | Lacoste | Lacoste | lacoste.com/br | CONFIRMADO |
@@ -53,5 +53,5 @@ Fonte da lista: `materiais/informacoes-da-otica.txt` (Celo, 30/11/2026), decisõ
 ## Observações
 
 - Seguem PENDENTE as marcas sem site oficial achado: Náutica, Grazi, Bulget, Tecnol, Platini, Tiffy, Bott, Espace Plus, Gold, Advance e Star (podem ser linhas de produto ou fornecedor). Mantêm o nome do Celo.
-- Marchon é fabricante, não marca de consumo: a pergunta ao Celo está com o Orquestrador.
+- Marchon: o Celo respondeu "Mostrar Marchon" (30/11/2026); fica na lista como as outras marcas.
 - A frase de "Marcas que trabalhamos" em `src/content/home.ts` segue com as 6 marcas anteriores, todas ainda válidas. Trocar pela lista completa depende da seção de marcas do Frontend.
