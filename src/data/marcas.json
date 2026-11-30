@@ -48,12 +48,12 @@
       "note": "A página é da marca Nike; a linha de óculos não foi lida."
     },
     {
-      "name": "Náutica",
+      "name": "Nautica",
       "celoName": "Náutica",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "nautica.com bloqueou a leitura em 30/11/2026. nautica.com.br é de conteúdo náutico, outra empresa. A grafia da marca pode ser \"Nautica\", sem acento; não confirmada."
+      "officialUrl": "https://www.marchon.com/brands/nautica.html",
+      "verification": "CONFIRMADO",
+      "source": "Página da marca no site da Marchon (fabricante licenciada de óculos), lida em 30/11/2026 (\"Nautica Eyewear\").",
+      "note": "O Celo escreveu \"Náutica\"; a grafia da marca não tem acento. nautica.com bloqueou a leitura e nautica.com.br é de conteúdo náutico, outra empresa. Fonte: site da fabricante, não da marca."
     },
     {
       "name": "Versace",
@@ -90,10 +90,10 @@
     {
       "name": "Bulget",
       "celoName": "Bulget",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Sem site oficial achado em 30/11/2026. bulget.com é um comparador de preços turco, outra empresa."
+      "officialUrl": "https://goeyeweargroup.com/bulget/",
+      "verification": "CONFIRMADO",
+      "source": "Página da marca no site da GO Eyewear Group, lida em 30/11/2026 (\"Bulget\").",
+      "note": "Fonte: site do parceiro GO Eyewear Group, não da marca. bulget.com é um comparador de preços turco, outra empresa."
     },
     {
       "name": "Ana Hickmann",
