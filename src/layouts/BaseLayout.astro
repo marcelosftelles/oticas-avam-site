@@ -97,5 +97,53 @@ const blockIndexing = true;
         });
       }
     </script>
+    <script>
+      // Foco por Tab dentro de um mapa (iframe): a página não recebe focusin nem o teclado do Google.
+      const mapFab = document.querySelector<HTMLElement>(".contact-fab");
+      if (mapFab) {
+        const root = document.documentElement;
+        // Tira o mapa (ou o controle que recebe o foco ao sair dele) de baixo do botão flutuante e de fora da tela;
+        // iframes não rolam com o foco em todos os motores.
+        const revealFrame = (frame: Element | null) => {
+          if (!(frame instanceof HTMLElement) || frame === document.body || mapFab.contains(frame)) return;
+          const box = frame.getBoundingClientRect();
+          const area = mapFab.getBoundingClientRect();
+          const covers = box.right > area.left && box.left < area.right && box.top < area.bottom;
+          const style = getComputedStyle(frame);
+          const ring = Math.max(0, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)) || 0;
+          const overlap = box.bottom + ring - (covers ? area.top : innerHeight);
+          if (overlap > 0) window.scrollBy({ top: Math.ceil(Math.min(overlap, Math.max(box.top, 0))), behavior: "instant" });
+        };
+        document.addEventListener("keydown", ({ key }) => {
+          if (key !== "Tab") return;
+          setTimeout(() => {
+            const active = document.activeElement;
+            if (!(active instanceof HTMLIFrameElement)) return;
+            revealFrame(active);
+            // O mapa pode rolar a página de novo ao receber o foco: confere outra vez em seguida.
+            requestAnimationFrame(() => revealFrame(active));
+            setTimeout(() => revealFrame(active), 250);
+          });
+        }, true);
+        // Com o foco dentro do mapa, o botão flutuante se esconde até o foco voltar para a página.
+        let fromFrame = false;
+        window.addEventListener("blur", () => {
+          setTimeout(() => {
+            if (!(document.activeElement instanceof HTMLIFrameElement)) return;
+            fromFrame = true;
+            root.classList.add("is-map-focus");
+          });
+        });
+        window.addEventListener("focus", () => root.classList.remove("is-map-focus"));
+        // Ao sair do mapa por Tab a página não viu a tecla: confere o novo foco aqui (e no quadro seguinte, pelo WebKit).
+        document.addEventListener("focusin", ({ target }) => {
+          if (!fromFrame) return;
+          fromFrame = false;
+          const focused = target as Element;
+          revealFrame(focused);
+          requestAnimationFrame(() => revealFrame(focused));
+        });
+      }
+    </script>
   </body>
 </html>
