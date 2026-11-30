@@ -36,3 +36,14 @@ Para chegar a 10, é preciso uma destas saídas, que dependem do Celo:
 - Não escreva depoimentos nem complete as avaliações cortadas.
 - **Não** marque as avaliações com JSON-LD (`Review`, `AggregateRating`) no site da própria empresa: as diretrizes do Google não aceitam avaliações da empresa sobre si mesma, e a nota exibida precisaria de fonte atualizada. Se o site exibir "5,0 · 26 avaliações no Google", cite a data da consulta (29/11/2026).
 - Os nomes são de pessoas reais. O Celo pediu o uso; o tratamento de dados pessoais (LGPD) está pausado pela decisão 20 e não foi analisado aqui.
+
+## Fichas do Google das lojas da Av. Manoel Borba, 23 e 71 (30/11/2026)
+
+- **Resposta do Celo (30/11/2026):** "Não sei". As duas ficam PENDENTE, sem ficha. O "Como chegar" é pelo endereço.
+- **Busca no Google Maps, 30/11/2026** (7 consultas: "Óticas AVAM" com o endereço e o número, "Avam Manoel Borba 2", "Óticas Avam Loja 2 Manoel Borba", só o endereço, e "ótica Av. Manoel Borba Boa Vista Recife"):
+  - Com "Óticas AVAM" e o número 23 ou 71, o Maps abre a ficha da Av. Manoel Borba, 33 (5,0, 26 avaliações), não uma ficha nova.
+  - Só com o endereço, o Maps mostra o ponto de endereço ("Av. Manoel Borba, 23 - Boa Vista" e "Av. Manoel Borba, 71 - Boa Vista, Recife - PE, 50060-140"), sem ficha de empresa.
+  - A busca genérica por ótica na avenida lista outras óticas, nenhuma com o nome AVAM.
+- **Conclusão:** não achei ficha da AVAM nesses dois endereços. Isso não prova que não exista: a busca do Maps não mostra tudo. Se o Celo ou a equipe encontrar o link, registrar em `googleMapsUrl` (`src/data/lojas.json`).
+- **Efeito no SEO:** sem ficha, essas lojas não aparecem em "ótica perto de mim" nem no mapa local. Criar ou reivindicar as fichas no Perfil da Empresa é a ação de maior retorno para elas (decisão do Celo).
+- O CEP 50060-140 da Borba 71 aparece no ponto de endereço do próprio Google, o que confirma o valor vindo do ViaCEP.

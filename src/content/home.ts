@@ -1,12 +1,14 @@
+import { storeCountText } from "../data";
+
 export const home = {
   hero: {
     heading: "Ótica em Recife: óculos de grau e de sol",
-    lead: "Óculos de grau e de sol em duas lojas no Boa Vista.",
+    lead: `Óculos de grau e de sol em ${storeCountText} lojas na Boa Vista.`,
     storesAction: "Ver endereços",
   },
   about: {
     heading: "Sobre a Óticas AVAM",
-    body: "São duas lojas da AVAM no Boa Vista, Recife. Os endereços e as marcas confirmadas estão nesta página.",
+    body: `São ${storeCountText} lojas da AVAM na Boa Vista, Recife. Os endereços e as marcas confirmadas estão nesta página.`,
   },
   services: {
     heading: "Óculos de grau, óculos de sol e lentes",
@@ -30,7 +32,7 @@ export const home = {
     body: "A AVAM trabalha com Ray-Ban, Zeiss, Oakley, Varilux / Essilor, Hoya e Transitions.",
   },
   stores: {
-    heading: "Nossas lojas no Boa Vista, Recife",
+    heading: "Nossas lojas na Boa Vista, Recife",
     body: "Escolha uma unidade para abrir o trajeto no Google Maps.",
     directionsAction: "Ver rota",
   },
@@ -43,7 +45,7 @@ export const home = {
       },
       {
         question: "Onde ficam as lojas da Óticas AVAM?",
-        answer: "Todas ficam no Boa Vista, no Recife. Veja os endereços na seção Nossas lojas.",
+        answer: "Todas ficam na Boa Vista, em Recife. Veja os endereços na seção Nossas lojas.",
       },
       {
         question: "Com quais marcas a AVAM trabalha?",
@@ -90,6 +92,13 @@ export const home = {
         answer: null,
       },
     ],
+  },
+  whatsappChoice: {
+    // Escolha de loja do botão flutuante e das chamadas gerais de WhatsApp (decisão 30). Cada opção usa stores[].shortName e stores[].whatsapp.
+    title: "Com qual loja você quer falar?",
+    hint: "Escolha a loja para abrir o WhatsApp.",
+    optionAction: "Abrir o WhatsApp da loja",
+    closeAction: "Fechar",
   },
   contact: {
     heading: "Fale com a Óticas AVAM",

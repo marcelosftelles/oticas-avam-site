@@ -16,13 +16,13 @@ Tarefa: issue #7. Autor: SEO. Data: 28/11/2026.
 
 Fonte: `docs/INVENTARIO.md` (PR #18), seção "Dados confirmados pelo Celo" (28/11/2026).
 
-- Duas unidades em funcionamento, ambas no bairro **Boa Vista**, Recife (PE): Av. Manoel Borba, 33; R. Dom Bôsco, 859. A terceira, na R. Imperatriz Tereza Cristina, fechou (decisão 23, 29/11/2026).
+- Quatro lojas em funcionamento (decisão 26, 30/11/2026), todas no bairro **Boa Vista**, Recife (PE): Av. Manoel Borba, 23, 33 e 71; R. Dom Bosco, 859 (ficha do Google: "R. Dom Bôsco"). A unidade, na R. Imperatriz Tereza Cristina, fechou (decisão 23, 29/11/2026).
 - A unidade da R. Joaquim Nabuco **não** está ativa. Nenhum termo de bairro ou rua dela (Derby, Joaquim Nabuco) deve ser usado.
 - Marcas confirmadas: Ray-Ban, Zeiss, Oakley, Varilux/Essilor, Hoya, Transitions. Há outras pendentes.
 - Não vende online.
 - "Exame de vista grátis na compra dos óculos completo" (bio do Instagram) está **PENDENTE**.
 
-**Consequência para a estratégia:** as duas lojas ficam no mesmo bairro. Uma landing única consegue atender "Boa Vista" e "Recife", mas não termos de outros bairros. A busca "ótica perto de mim" é decidida sobretudo pelas fichas do Google (Perfil da Empresa), não pelo texto do site (ver seção 5).
+**Consequência para a estratégia:** as quatro lojas ficam no mesmo bairro. Uma landing única consegue atender "Boa Vista" e "Recife", mas não termos de outros bairros. A busca "ótica perto de mim" é decidida sobretudo pelas fichas do Google (Perfil da Empresa), não pelo texto do site (ver seção 5).
 
 ## 2. Palavras por intenção
 
@@ -39,10 +39,10 @@ Fonte: `docs/INVENTARIO.md` (PR #18), seção "Dados confirmados pelo Celo" (28/
 
 | Termo | Seção | Status | Observação |
 |---|---|---|---|
-| ótica Boa Vista Recife | Hero (H2/sub), Nossas lojas, Rodapé | USAR | Bairro das 2 unidades |
-| ótica no Boa Vista | Nossas lojas, meta | USAR | Variação sem a cidade |
+| ótica Boa Vista Recife | Hero (H2/sub), Nossas lojas, Rodapé | USAR | Bairro das 4 lojas |
+| ótica na Boa Vista | Nossas lojas, meta | USAR | Variação sem a cidade |
 | ótica Avenida Manoel Borba | Nossas lojas (loja 1) | USAR | Aparece no endereço da loja e no texto da unidade |
-| ótica Rua Dom Bosco Recife | Nossas lojas (loja 2) | USAR | Atenção à grafia: o cadastro confirmado usa "Dom Bôsco"; no Google e nas buscas as pessoas escrevem "Dom Bosco". Escrever o endereço **idêntico ao Perfil da Empresa** e usar a outra grafia só em texto corrido. Qual grafia o Google usa: PENDENTE (Celo/Orquestrador) |
+| ótica Rua Dom Bosco Recife | Nossas lojas (loja 2) | USAR | Atenção à grafia: o Celo escreve "Dom Bosco" (decisão 26, usada no site) e a ficha do Google usa "Dom Bôsco"; no Google e nas buscas as pessoas escrevem "Dom Bosco". Escrever o endereço **idêntico ao Perfil da Empresa** e usar a outra grafia só em texto corrido. Qual grafia o Google usa: PENDENTE (Celo/Orquestrador) |
 | ótica Derby, ótica Joaquim Nabuco | — | NÃO USAR | Unidade inativa |
 
 ### 2.3 "Perto de mim" (intenção: urgência, geolocalização)
@@ -123,7 +123,7 @@ Para evitar desvios de conteúdo:
 - Nomes de concorrentes.
 - Derby / R. Joaquim Nabuco (unidade inativa).
 - Cidades ou bairros onde a AVAM não tem loja confirmada.
-- "5 unidades" ou "2 unidades": as fontes públicas se contradizem (ver `docs/INVENTARIO.md`). O site diz **2 lojas** enquanto essa for a confirmação do Celo.
+- "5 unidades" ou "2 unidades": as fontes públicas se contradizem (ver `docs/INVENTARIO.md`). O site diz **4 lojas** enquanto essa for a confirmação do Celo.
 
 ## 5. Busca local: o que o site não resolve sozinho
 
@@ -149,10 +149,10 @@ Depois de 4 a 8 semanas no ar, rever a priorização com dados reais do Search C
 
 ## 7. Fase 2 (proposta): uma página por loja
 
-Como as duas lojas ficam no mesmo bairro, a landing única cobre "Recife" e "Boa Vista". O ganho de páginas por loja está em:
+Como as quatro lojas ficam no mesmo bairro, a landing única cobre "Recife" e "Boa Vista". O ganho de páginas por loja está em:
 
 - buscas por rua e por referência ("ótica Av. Manoel Borba", "ótica Rua Dom Bosco");
 - uma `Optician` JSON-LD e um mapa por página;
 - ligar cada ficha do Google a uma URL própria.
 
-Proposta de URL: `/lojas/manoel-borba` e `/lojas/dom-bosco`. Cada página precisa de conteúdo próprio e útil (fachada, ponto de referência, horário, como chegar). Sem isso, as duas páginas ficam muito parecidas e não ajudam. **Condição:** o Celo fornecer fotos, telefone, horário e referência de cada loja. Fica para o Orquestrador decidir se vira issue e se registra em `docs/decisoes/`.
+Proposta de URL: `/lojas/manoel-borba-23`, `/lojas/manoel-borba-33`, `/lojas/manoel-borba-71` e `/lojas/dom-bosco`. Cada página precisa de conteúdo próprio e útil (fachada, ponto de referência, horário, como chegar). Sem isso, as quatro páginas ficam muito parecidas e não ajudam. **Condição:** o Celo fornecer fotos, telefone, horário e referência de cada loja. Fica para o Orquestrador decidir se vira issue e se registra em `docs/decisoes/`.

@@ -1,5 +1,6 @@
 import companyData from "./empresa.json";
 import storeData from "./lojas.json";
+import brandData from "./marcas.json";
 
 interface StoreAddress {
   street: string;
@@ -25,14 +26,41 @@ interface Store {
 
 interface Company {
   name: string;
-  contacts: { whatsapp: { number: string | null; placeholder: string } };
+  contacts: {
+    whatsapp: { number: string | null; placeholder: string };
+    sac: { number: string; display: string; source: string };
+  };
   social: { instagram: string; tiktok: string };
   brands: { confirmed: string[]; additional: string[] | null };
   legal: { cnpj: string; legalName: string | null };
 }
 
+interface Brand {
+  /** Grafia a exibir: a oficial quando CONFIRMADO; senão, o que o Celo escreveu (só capitalização ajustada). */
+  name: string;
+  celoName: string;
+  officialUrl: string | null;
+  verification: "CONFIRMADO" | "PENDENTE";
+  source: string | null;
+  note: string | null;
+}
+
+interface BrandList {
+  updatedAt: string;
+  source: string;
+  logoAuthorization: string;
+  frames: Brand[];
+  lenses: Brand[];
+}
+
 export const stores: Store[] = storeData;
+export const brandList: BrandList = brandData as BrandList;
 export const company: Company = companyData;
+
+const quantity = ["nenhuma", "uma", "duas", "três", "quatro", "cinco", "seis"];
+// Quantidade de lojas lida de lojas.json, para os textos que a citam.
+export const storeCount = stores.length;
+export const storeCountText = quantity[storeCount] ?? String(storeCount);
 
 export function getDirectionsUrl(address: StoreAddress): string {
   const destination = [

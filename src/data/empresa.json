@@ -4,6 +4,11 @@
     "whatsapp": {
       "number": "558186857441",
       "placeholder": "(DDD) XXXXX-XXXX (PENDENTE)"
+    },
+    "sac": {
+      "number": "558131261802",
+      "display": "(81) 3126-1802",
+      "source": "materiais/informacoes-da-otica.txt (decisão 26); o mesmo número aparece na ficha do Google da Av. Manoel Borba, 33, lida em 30/11/2026"
     }
   },
   "social": {
