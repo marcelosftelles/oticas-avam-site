@@ -100,14 +100,17 @@ import BrandLogo from "./BrandLogo.astro";
     }
   }
 
-  /* Ao rolar, o cabeçalho ganha fundo translúcido com desfoque e sombra; só cor e sombra mudam, sem alterar a altura. */
+  /* Ao rolar, o cabeçalho ganha fundo translúcido com desfoque e sombra; só cor e sombra mudam, sem alterar a altura.
+     Com movimento reduzido ele fica sempre no estado sólido, sem animação. */
   @supports (animation-timeline: scroll()) {
-    /* Timeline por variável: o minificador juntaria animation e animation-timeline num shorthand inválido. */
-    header {
-      --timeline-page: scroll(root block);
-      animation: header-glass linear both;
-      animation-timeline: var(--timeline-page);
-      animation-range: 0 6rem;
+    @media (prefers-reduced-motion: no-preference) {
+      /* Timeline por variável: o minificador juntaria animation e animation-timeline num shorthand inválido. */
+      header {
+        --timeline-page: scroll(root block);
+        animation: header-glass linear both;
+        animation-timeline: var(--timeline-page);
+        animation-range: 0 6rem;
+      }
     }
   }
 
