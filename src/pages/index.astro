@@ -8,6 +8,7 @@ import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
 import InstagramCall from "../components/InstagramCall.astro";
 import { brandLogos } from "../components/brandLogos";
+import BrandShowcase from "../components/BrandShowcase.astro";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
 import { company } from "../data";
@@ -127,33 +128,10 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
   <GoogleReviews />
 
   <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
-    <div class="site-container wrap brand-inner">
-      <div>
-        <h2 id="brands-title">{home.brands.heading}</h2>
-        <p class="home-lead">{home.brands.body}</p>
-        <ul class="brand-logos" data-testid="brand-logos">
-          {brands.map((brand) => (
-            <li class:list={["brand-logo", { "brand-logo-dark": "onDark" in brand && brand.onDark }]} data-testid="brand-logo">
-              {brand.src ? (
-                <img
-                  src={brand.src}
-                  alt={brand.name}
-                  width={brand.width}
-                  height={brand.height}
-                  class={`logo-${brand.id}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <span>{brand.name}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="photo-frame brand-photo parallax">
-        <Image src="/img/detalhe-armacao.webp" width={800} height={600} alt="" loading="lazy" />
-      </div>
+    <div class="site-container wrap">
+      <h2 id="brands-title">{home.brands.heading}</h2>
+      <p class="home-lead">{home.brands.body}</p>
+      <BrandShowcase />
     </div>
   </section>
 
