@@ -1,6 +1,7 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
+import WhatsAppChoice from "../components/WhatsAppChoice.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { company } from "../data";
 import fontUrl from "../styles/fonts/dm-sans-latin-wght-normal.woff2?url";
@@ -76,6 +77,7 @@ const blockIndexing = true;
     </main>
     <SiteFooter privacyHref={privacyHref} />
     <WhatsAppAction floating />
+    <WhatsAppChoice />
     <script>
       // O foco por Tab não pode deixar um controle sob o botão flutuante nem fora da tela: rola o documento o necessário.
       const fab = document.querySelector<HTMLElement>(".contact-fab");

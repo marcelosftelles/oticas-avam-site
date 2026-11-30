@@ -1,0 +1,157 @@
+---
+import { home } from "../content/home";
+import { whatsappStores } from "./whatsapp";
+
+const copy = home.whatsappChoice;
+---
+
+{whatsappStores.length > 0 && (
+  <dialog id="whatsapp-choice" class="choice" aria-labelledby="whatsapp-choice-title" aria-describedby="whatsapp-choice-hint" data-testid="whatsapp-choice">
+    <div class="choice-panel">
+      <h2 id="whatsapp-choice-title">{copy.title}</h2>
+      <p id="whatsapp-choice-hint">{copy.hint}</p>
+      <ul class="choice-list">
+        {whatsappStores.map(({ name, href }) => (
+          <li>
+            <a href={href} aria-label={`${copy.optionAction} ${name}`} data-testid="whatsapp-choice-store">
+              <span class="choice-name">{name}</span>
+              <span class="choice-action" aria-hidden="true">{copy.optionAction}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button class="choice-close" type="button" data-choice-close data-testid="whatsapp-choice-close">{copy.closeAction}</button>
+    </div>
+  </dialog>
+)}
+
+<script>
+  // Escolha de loja das chamadas gerais de WhatsApp. O <dialog> modal prende o foco e fecha com Esc;
+  // ao fechar, o foco volta para a chamada que abriu. Sem suporte a showModal, o link segue para #lojas.
+  const dialog = document.querySelector<HTMLDialogElement>("#whatsapp-choice");
+  if (dialog && typeof dialog.showModal === "function") {
+    let opener: HTMLElement | null = null;
+    let scrollY = 0;
+    document.addEventListener("click", (event) => {
+      const trigger = (event.target as Element).closest?.<HTMLElement>("[data-whatsapp-choice]");
+      if (!trigger) return;
+      event.preventDefault();
+      opener = trigger;
+      // O fundo não rola com a escolha aberta (roda, PageDown, End); a posição fica guardada para o fechamento.
+      scrollY = window.scrollY;
+      document.documentElement.classList.add("is-choice-open");
+      dialog.showModal();
+    });
+    dialog.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      // Fecha no botão, no fundo escurecido e ao escolher uma loja (o WhatsApp abre por cima).
+      if (target === dialog || target.closest("[data-choice-close]") || target.closest("a[href]")) dialog.close();
+    });
+    // Tab e Shift+Tab circulam só pelas lojas e pelo Fechar, inclusive no WebKit (que por padrão pula links no Tab).
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const items = [...dialog.querySelectorAll<HTMLElement>("a[href], button")];
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      event.preventDefault();
+      const next = index === -1 ? 0 : (index + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
+    });
+    dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("is-choice-open");
+      if (window.scrollY !== scrollY) window.scrollTo({ top: scrollY, behavior: "instant" });
+      opener?.focus();
+      opener = null;
+    });
+  }
+</script>
+
+<style>
+  /* Trava a rolagem do documento com a escolha aberta. A calha da barra fica sempre reservada, então esconder a barra
+     não desloca o layout. */
+  :global(html) { scrollbar-gutter: stable; }
+  :global(html.is-choice-open) { overflow: hidden; }
+  .choice { overscroll-behavior: contain; }
+
+  .choice {
+    inline-size: min(100% - 2rem, 30rem);
+    max-block-size: min(100% - 2rem, 40rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-panel, 1rem);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 1.5rem 3rem #17050659;
+  }
+
+  .choice::backdrop { background: #170506b3; }
+
+  .choice-panel {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+  }
+
+  h2 {
+    font: 850 clamp(1.4rem, 3vw, 1.75rem) / 1.1 var(--font-editorial);
+    letter-spacing: -0.02em;
+  }
+
+  p { color: var(--color-muted); }
+
+  .choice-list { display: grid; gap: 0.5rem; }
+
+  .choice-list a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    min-block-size: var(--touch-target);
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--color-whatsapp);
+    border-radius: var(--radius-control);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .choice-name { font-weight: 800; }
+
+  .choice-action {
+    color: var(--color-whatsapp);
+    font-size: var(--text-small);
+    font-weight: 750;
+  }
+
+  .choice-list a:hover { background: var(--color-whatsapp); color: var(--color-paper); }
+  .choice-list a:hover .choice-action { color: var(--color-paper); }
+  .choice-list a:focus-visible { outline-color: var(--color-ink); }
+
+  .choice-close {
+    justify-self: end;
+    min-block-size: var(--touch-target);
+    padding-inline: 1.25rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-ink);
+    font-weight: 750;
+    cursor: pointer;
+  }
+
+  .choice-close:hover { background: var(--color-ink); color: var(--color-paper); }
+
+  /* No celular, a escolha sobe da borda de baixo, perto do polegar. */
+  @media (max-width: 41.99rem) {
+    .choice { inline-size: 100%; max-inline-size: none; margin-block-end: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .choice[open] { animation: choice-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .choice[open]::backdrop { animation: choice-fade 220ms ease-out; }
+    .choice-list a, .choice-close { transition: background-color var(--motion-fast), color var(--motion-fast); }
+  }
+
+  @keyframes choice-in { from { opacity: 0; transform: translateY(1rem); } }
+  @keyframes choice-fade { from { opacity: 0; } }
+</style>
