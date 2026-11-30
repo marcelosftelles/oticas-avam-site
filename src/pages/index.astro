@@ -78,11 +78,11 @@ const hasFacade = existsSync(`public${facadeSrc}`);
           <a class="home-button is-outline" href="#lojas" data-testid="hero-stores">
             {home.hero.storesAction} <span aria-hidden="true">↗</span>
           </a>
-          <a class="hero-more" href="#servicos" data-testid="hero-more">Óculos e lentes <span aria-hidden="true">↓</span></a>
+          <a class="hero-more" href="#servicos" data-testid="hero-more">{home.hero.moreAction} <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="campaign-stage">
-        <button class="hero-motion" type="button" aria-pressed="false" aria-label="Pausar animação do fundo" data-testid="hero-motion-toggle">
+        <button class="hero-motion" type="button" aria-pressed="false" aria-label={home.hero.motionPause} data-testid="hero-motion-toggle">
           <span aria-hidden="true"></span>
         </button>
         <span class="hero-frame" aria-hidden="true"></span>
@@ -112,7 +112,7 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         </div>
         {hasFacade && (
           <figure class="hero-facade">
-            <img src={facadeSrc} alt="Fachada de uma loja da Óticas AVAM no Boa Vista" width="480" height="360" loading="lazy" />
+            <img src={facadeSrc} alt={home.hero.facadeAlt} width="480" height="360" loading="lazy" />
           </figure>
         )}
       </div>

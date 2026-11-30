@@ -1142,10 +1142,11 @@
 
 /* Coluna de texto estreita (1024 px): chamadas mais compactas para caber na mesma linha. */
 @container (max-width: 40rem) {
-  .campaign .hero-actions .whatsapp-link { inline-size: 14.2rem; padding-inline: 1rem 1.25rem; font-size: 1rem; }
+  /* 13.75rem e espaço de 0.5rem: cabe em 1024 px mesmo com a calha da barra de rolagem reservada (scrollbar-gutter). */
+  .campaign .hero-actions .whatsapp-link { inline-size: 13.75rem; padding-inline: 1rem 1.25rem; font-size: 1rem; }
   .hero-actions .home-button { gap: 0.9rem; padding-inline-start: 1.1rem; }
   .hero-actions .home-button.is-outline { inline-size: 12.05rem; }
-  .hero-actions { column-gap: 0.6rem; }
+  .hero-actions { column-gap: 0.5rem; }
 }
 
 /* ---------- distribuição por largura ---------- */

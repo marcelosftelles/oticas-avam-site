@@ -20,6 +20,8 @@ const logos: Record<string, ShowcaseLogo> = {
   "Michael Kors": { src: "/img/marcas/michael-kors.webp", width: 480, height: 45, tone: "light" },
   "Ana Hickmann": { src: "/img/marcas/ana-hickmann.webp", width: 358, height: 94, tone: "dark" },
   Marchon: { src: "/img/marcas/marchon.webp", width: 480, height: 110, tone: "light" },
+  Nautica: { src: "/img/marcas/nautica.webp", width: 480, height: 68, tone: "dark" },
+  Bulget: { src: "/img/marcas/bulget.webp", width: 343, height: 78, tone: "dark" },
   DKNY: { src: "/img/marcas/dkny.webp", width: 480, height: 108, tone: "black" },
   "Calvin Klein": { src: "/img/marcas/calvin-klein.webp", width: 480, height: 75, tone: "black" },
   Lacoste: { src: "/img/marcas/lacoste.webp", width: 480, height: 85, tone: "black" },
