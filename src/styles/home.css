@@ -343,6 +343,32 @@
   grid-template-rows: subgrid;
   row-gap: .5rem;
 }
+/* Ações de cada loja: WhatsApp da loja e "Como chegar" na mesma faixa, alinhadas entre os cartões pelo subgrid. */
+.store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+/* Botão de WhatsApp de cada loja: o mesmo estilo B do site (branco, glifo verde oficial, texto #111B21), em tamanho menor. */
+.visit-list .store-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch-target);
+  padding: 0.5rem 1.1rem 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #111b21;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.visit-list .store-whatsapp img { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
+.visit-list .store-whatsapp:hover { background: #eefbf3; }
+.visit-list .store-whatsapp:focus-visible { outline-color: var(--color-paper); box-shadow: 0 0 0 0.35rem var(--color-ink); }
+
 .visit-list address {
   margin-block-start: 0.6rem;
   font-style: normal;

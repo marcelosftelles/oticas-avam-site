@@ -17,21 +17,21 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
 
 {whatsappHref !== null && (floating ? (
   <nav class="contact-fab" aria-label="Atendimento">
-    <a class="whatsapp-link floating" href={whatsappHref} data-testid="whatsapp-action">
+    <a class="whatsapp-link floating" href={whatsappHref} data-whatsapp-choice aria-haspopup="dialog" aria-controls="whatsapp-choice" data-testid="whatsapp-action">
       {/* Glifo oficial do WhatsApp em verde (public/img/marcas/README.md). */}
       <img class="wa-glyph" src="/img/marcas/whatsapp-glifo-verde-64.png" alt="" width="32" height="32" aria-hidden="true" />
       <span class="fab-label">{label}</span>
     </a>
   </nav>
 ) : subtle ? (
-  <a class="whatsapp-subtle" href={whatsappHref} data-testid={`whatsapp-${placement}`}>
+  <a class="whatsapp-subtle" href={whatsappHref} data-whatsapp-choice aria-haspopup="dialog" aria-controls="whatsapp-choice" data-testid={`whatsapp-${placement}`}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <path d={icon} /><path d={handset} />
     </svg>
     <span>{label}</span>
   </a>
 ) : (
-  <a class="whatsapp-link" href={whatsappHref} data-testid={`whatsapp-${placement}`}>
+  <a class="whatsapp-link" href={whatsappHref} data-whatsapp-choice aria-haspopup="dialog" aria-controls="whatsapp-choice" data-testid={`whatsapp-${placement}`}>
     <img class="wa-glyph" src="/img/marcas/whatsapp-glifo-verde-64.png" alt="" width="24" height="24" aria-hidden="true" />
     {label}
   </a>

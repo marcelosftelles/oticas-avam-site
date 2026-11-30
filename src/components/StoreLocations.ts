@@ -1,4 +1,5 @@
 import { getDirectionsUrl, stores } from "../data";
+import { whatsappHrefFor } from "./whatsapp";
 
 // URLs fornecidas por Compartilhar → Incorporar um mapa, na ficha de cada endereço.
 const mapEmbeds: Record<string, string | undefined> = {
@@ -7,7 +8,9 @@ const mapEmbeds: Record<string, string | undefined> = {
 };
 
 export const locations = stores.map(({ id, address }) => ({
+  id,
   embed: mapEmbeds[id],
+  whatsapp: whatsappHrefFor(id),
   street: address.street,
   label: [`${address.street}, ${address.number}`, address.complement].filter(Boolean).join(", "),
   district: `${address.neighborhood}, ${address.city} – ${address.state}`,

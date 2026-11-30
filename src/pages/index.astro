@@ -53,8 +53,8 @@ const hasFacade = existsSync(`public${facadeSrc}`);
 
 <BaseLayout
   title="Ótica em Recife: óculos de grau e de sol | Óticas AVAM"
-  description={`Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. ${storeCount} lojas no Boa Vista, Recife. Veja endereços e fale com a gente.`}
-  socialDescription={`Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em ${storeCount} lojas no Boa Vista, Recife.`}
+  description={`Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. ${storeCount} lojas na Boa Vista, Recife. Veja endereços e fale com a gente.`}
+  socialDescription={`Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em ${storeCount} lojas na Boa Vista, Recife.`}
   place
 >
   <StructuredData slot="head" />
@@ -165,18 +165,26 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         <p class="home-lead">{home.stores.body}</p>
       </div>
       <ul class="visit-list" id="como-chegar" tabindex="-1" data-stores={storeCount} data-testid="store-list">
-        {locations.map(({ label, district, directions, embed }) => (
+        {locations.map(({ label, district, directions, embed, whatsapp }) => (
           <li>
             <address><strong>{label}</strong><br />{district}</address>
-            <a
-              href={directions}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Como chegar a ${label} no Google Maps (nova aba)`}
-              data-testid="store-directions"
-            >
-              Como chegar <span aria-hidden="true">↗</span>
-            </a>
+            <div class="store-actions">
+              {whatsapp && (
+                <a class="store-whatsapp" href={whatsapp} aria-label={`${home.whatsappChoice.optionAction} ${label}`} data-testid="store-whatsapp">
+                  <img src="/img/marcas/whatsapp-glifo-verde-64.png" alt="" width="20" height="20" aria-hidden="true" />
+                  {home.whatsappChoice.optionAction}
+                </a>
+              )}
+              <a
+                href={directions}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Como chegar a ${label} no Google Maps (nova aba)`}
+                data-testid="store-directions"
+              >
+                Como chegar <span aria-hidden="true">↗</span>
+              </a>
+            </div>
             {embed ? <StoreMap label={label} src={embed} /> : (
               /* Loja ainda sem ficha confirmada no Google: painel do mesmo tamanho do mapa, só decorativo, para a grade não abrir buraco. */
               <div class="store-map store-map-empty" aria-hidden="true" data-testid="store-map-empty"><span>{label}</span></div>
@@ -184,7 +192,6 @@ const hasFacade = existsSync(`public${facadeSrc}`);
           </li>
         ))}
       </ul>
-      <div class="link-row"><WhatsAppAction subtle placement="stores" label="Tirar dúvidas pelo WhatsApp" /></div>
     </div>
   </section>
 
@@ -269,7 +276,7 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         <h2 id="contact-title">{whatsappHref === null ? "Visite a AVAM" : home.contact.heading}</h2>
         {whatsappHref === null ? (
           <>
-            <p class="contact-statement">Para conversar sobre armações e lentes, visite uma das nossas lojas no Boa Vista.</p>
+            <p class="contact-statement">Para conversar sobre armações e lentes, visite uma das nossas lojas na Boa Vista.</p>
             <a class="home-button is-light" href="#lojas">{home.hero.storesAction} <span aria-hidden="true">↗</span></a>
           </>
         ) : (
