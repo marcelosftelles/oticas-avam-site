@@ -14,9 +14,52 @@
   font-display: swap;
 }
 
+/* Fontes reserva com as métricas das fontes da marca: enquanto Archivo e DM Sans carregam, a Arial ocupa a mesma
+   largura e altura, e a troca não desloca o layout (CLS). Larguras medidas no texto do hero com fontTools:
+   Archivo 900 = Arial Bold × 1,0534; Archivo 400 = Arial × 0,9812; DM Sans 400 = Arial × 1,0248; DM Sans 800 = Arial Bold × 1,0125. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 105.34%;
+  ascent-override: 83.35%;
+  descent-override: 19.94%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 599;
+  size-adjust: 98.12%;
+  ascent-override: 89.49%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 599;
+  size-adjust: 102.48%;
+  ascent-override: 96.8%;
+  descent-override: 30.25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 1000;
+  size-adjust: 101.25%;
+  ascent-override: 97.98%;
+  descent-override: 30.62%;
+  line-gap-override: 0%;
+}
+
 @theme static {
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-editorial: "Archivo", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
+  --font-editorial: "Archivo", "Archivo Fallback", "DM Sans", system-ui, sans-serif;
   /* Vermelho vivo da logo (#ff0000) só em detalhes decorativos; blocos com texto usam --color-brand (branco 5,05:1); texto sobre --color-brand-hover passa de 7:1. */
   --color-whatsapp: #096741;
   --color-whatsapp-hover: #075135;
