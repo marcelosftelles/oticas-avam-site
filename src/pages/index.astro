@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
-import { locations } from "../components/StoreLocations";
+import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
 import { brandLogos } from "../components/brandLogos";
 import { whatsappHref } from "../components/whatsapp";
@@ -26,8 +26,8 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
 
 <BaseLayout
   title="Ótica em Recife: óculos de grau e de sol | Óticas AVAM"
-  description="Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. 3 lojas no Boa Vista, Recife. Veja endereços e fale com a gente."
-  socialDescription="Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em 3 lojas no Boa Vista, Recife."
+  description={`Óticas AVAM: óculos de grau e de sol com marcas como Ray-Ban, Oakley, Zeiss e Varilux. ${storeCount} lojas no Boa Vista, Recife. Veja endereços e fale com a gente.`}
+  socialDescription={`Óculos de grau e de sol, lentes e marcas como Ray-Ban, Oakley, Zeiss e Varilux em ${storeCount} lojas no Boa Vista, Recife.`}
   place
 >
   <StructuredData slot="head" />
