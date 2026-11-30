@@ -94,7 +94,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
         <h2 id="stores-title">{home.stores.heading}</h2>
         <p class="home-lead">{home.stores.body}</p>
       </div>
-      <ul class="visit-list" id="como-chegar" tabindex="-1">
+      <ul class="visit-list" id="como-chegar" tabindex="-1" data-stores={storeCount} data-testid="store-list">
         {locations.map(({ label, district, directions, embed }) => (
           <li>
             <address><strong>{label}</strong><br />{district}</address>
@@ -107,7 +107,10 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
             >
               Como chegar <span aria-hidden="true">↗</span>
             </a>
-            {embed && <StoreMap label={label} src={embed} />}
+            {embed ? <StoreMap label={label} src={embed} /> : (
+              /* Loja ainda sem ficha confirmada no Google: painel do mesmo tamanho do mapa, só decorativo, para a grade não abrir buraco. */
+              <div class="store-map store-map-empty" aria-hidden="true" data-testid="store-map-empty"><span>{label}</span></div>
+            )}
           </li>
         ))}
       </ul>

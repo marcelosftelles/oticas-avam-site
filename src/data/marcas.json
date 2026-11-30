@@ -1,0 +1,285 @@
+{
+  "updatedAt": "2026-11-30",
+  "source": "materiais/informacoes-da-otica.txt (Celo, 30/11/2026), decisões 28 e 29",
+  "logoAuthorization": "O Celo declara que a AVAM tem autorização para usar logos e criativos destas marcas (decisão 28). Declaração dele, sem documento anexado. Logos e criativos só de fontes oficiais, com a origem registrada.",
+  "verificationLegend": {
+    "CONFIRMADO": "nome e site oficial lidos na data indicada em \"source\"",
+    "PENDENTE": "sem fonte oficial lida; \"name\" segue o que o Celo escreveu (só capitalização ajustada)"
+  },
+  "frames": [
+    {
+      "name": "Ray-Ban",
+      "celoName": "Rayban",
+      "officialUrl": "https://www.ray-ban.com/brazil",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Ray-Ban®\").",
+      "note": "Grafia com hífen."
+    },
+    {
+      "name": "Vogue Eyewear",
+      "celoName": "Vogue",
+      "officialUrl": "https://vogue-eyewear.com",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Vogue Eyewear®\").",
+      "note": null
+    },
+    {
+      "name": "Armani",
+      "celoName": "Armani",
+      "officialUrl": "https://www.armani.com/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Armani.com - Official Website\").",
+      "note": null
+    },
+    {
+      "name": "Polo Ralph Lauren",
+      "celoName": "Polo",
+      "officialUrl": "https://www.ralphlauren.global/br/en",
+      "verification": "CONFIRMADO",
+      "source": "Site Ralph Lauren Brasil lido em 30/11/2026, com o link \"Polo Ralph Lauren\".",
+      "note": "O Celo escreveu \"Polo\"."
+    },
+    {
+      "name": "Nike",
+      "celoName": "Nike",
+      "officialUrl": "https://www.nike.com/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026.",
+      "note": "A página é da marca Nike; a linha de óculos não foi lida."
+    },
+    {
+      "name": "Náutica",
+      "celoName": "Náutica",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "nautica.com bloqueou a leitura em 30/11/2026. nautica.com.br é de conteúdo náutico, outra empresa. A grafia da marca pode ser \"Nautica\", sem acento; não confirmada."
+    },
+    {
+      "name": "Versace",
+      "celoName": "Versace",
+      "officialUrl": "https://www.versace.com/br/pt/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026.",
+      "note": null
+    },
+    {
+      "name": "Converse",
+      "celoName": "Converse",
+      "officialUrl": "https://www.converse.com/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Converse Official Site\").",
+      "note": null
+    },
+    {
+      "name": "Michael Kors",
+      "celoName": "Michael Kors",
+      "officialUrl": "https://www.michaelkors.com.br/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial no Brasil lido em 30/11/2026 (\"Michael Kors Brasil\").",
+      "note": "O Celo escreveu \"Michael kors\"; só a capitalização muda."
+    },
+    {
+      "name": "Grazi",
+      "celoName": "Grazi",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Busca em 30/11/2026 não achou site oficial da marca; fontes secundárias indicam licença da Luxottica, sem link oficial."
+    },
+    {
+      "name": "Bulget",
+      "celoName": "Bulget",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Sem site oficial achado em 30/11/2026. bulget.com é um comparador de preços turco, outra empresa."
+    },
+    {
+      "name": "Ana Hickmann",
+      "celoName": "Ana Hickmann",
+      "officialUrl": "https://goeyeweargroup.com/ana-hickmann/",
+      "verification": "CONFIRMADO",
+      "source": "Página da linha no site do parceiro Go Eyewear Group, lida em 30/11/2026.",
+      "note": "anahickmann.com é uma página estacionada; não há site próprio da marca. A fonte é o site do parceiro, não da marca."
+    },
+    {
+      "name": "Marchon",
+      "celoName": "Marchon",
+      "officialUrl": "https://www.marchon.com/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026.",
+      "note": "Marchon é fabricante e distribuidor de armações, não uma marca de consumo; confirmar com o Celo se entra como marca na página."
+    },
+    {
+      "name": "DKNY",
+      "celoName": "DKNY",
+      "officialUrl": "https://www.dkny.com/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026.",
+      "note": null
+    },
+    {
+      "name": "Calvin Klein",
+      "celoName": "Calvin Klein",
+      "officialUrl": "https://www.calvinklein.com.br/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial no Brasil lido em 30/11/2026 (\"Calvin Klein\").",
+      "note": null
+    },
+    {
+      "name": "Lacoste",
+      "celoName": "Lacoste",
+      "officialUrl": "https://www.lacoste.com/br/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial no Brasil lido em 30/11/2026.",
+      "note": null
+    },
+    {
+      "name": "Emporio Armani",
+      "celoName": "Emporio Armani",
+      "officialUrl": "https://www.armani.com/en-us/emporio-armani/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Emporio Armani US\"; rodapé \"Emporio Armani\").",
+      "note": "O Celo escreveu \"Empório Armani\"; a grafia oficial não tem acento."
+    },
+    {
+      "name": "Oakley",
+      "celoName": "Oakley",
+      "officialUrl": "https://www.oakley.com/pt-br",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Oakley® BR\").",
+      "note": null
+    },
+    {
+      "name": "Speedo",
+      "celoName": "Speedo",
+      "officialUrl": "https://speedo.com/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026.",
+      "note": "A página é da marca Speedo; a linha de óculos não foi lida."
+    },
+    {
+      "name": "Kipling",
+      "celoName": "Kipling",
+      "officialUrl": "https://www.kipling.com.br/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial no Brasil lido em 30/11/2026 (\"Kipling\").",
+      "note": "A página é de bolsas e mochilas; a linha de óculos não foi lida."
+    },
+    {
+      "name": "Tecnol",
+      "celoName": "Tecnol",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "tecnol.com.br é a Tecnol Sistemas Lineares (Criciúma/SC), outra empresa; não usar como site da marca de armações."
+    },
+    {
+      "name": "Platini",
+      "celoName": "Platini",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+    },
+    {
+      "name": "Tiffy",
+      "celoName": "Tiffy",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+    },
+    {
+      "name": "Bott",
+      "celoName": "Bott",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+    }
+  ],
+  "lenses": [
+    {
+      "name": "Varilux",
+      "celoName": "Varilux",
+      "officialUrl": "https://www.essilor.com/br-pt/produtos/varilux/",
+      "verification": "CONFIRMADO",
+      "source": "Site Essilor Brasil lido em 30/11/2026 (página \"Varilux\").",
+      "note": "Marca da Essilor."
+    },
+    {
+      "name": "Kodak",
+      "celoName": "Kodak",
+      "officialUrl": "https://kodaklenses.com/en",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"KODAK Lenses\").",
+      "note": "Nome da marca no site: \"KODAK Lenses\"."
+    },
+    {
+      "name": "Espace Plus",
+      "celoName": "Espace Plus",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+    },
+    {
+      "name": "Zeiss",
+      "celoName": "Zeiss",
+      "officialUrl": "https://www.zeiss.com.br/vision-care/home.html",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial no Brasil lido em 30/11/2026 (\"ZEISS Vision Care\").",
+      "note": null
+    },
+    {
+      "name": "Hoyalux",
+      "celoName": "Hoyalux",
+      "officialUrl": "https://www.hoyavision.com/br/produtos/lentes-progressivas/hoyalux-balansis/",
+      "verification": "CONFIRMADO",
+      "source": "Site Hoya Vision Care Brasil lido em 30/11/2026 (linha \"Hoyalux\").",
+      "note": "Linha de lentes da Hoya; o \"Hoya\" da lista antiga é a marca-mãe."
+    },
+    {
+      "name": "Gold",
+      "celoName": "Gold",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+    },
+    {
+      "name": "Advance",
+      "celoName": "Advance",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+    },
+    {
+      "name": "Star",
+      "celoName": "Star",
+      "officialUrl": null,
+      "verification": "PENDENTE",
+      "source": null,
+      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+    },
+    {
+      "name": "Haytek",
+      "celoName": "Haytek",
+      "officialUrl": "https://www.haytek.com.br/",
+      "verification": "CONFIRMADO",
+      "source": "Site lido em 30/11/2026 (título \"Haytek\"); o ramo de lentes não foi lido na página.",
+      "note": null
+    },
+    {
+      "name": "Transitions",
+      "celoName": "Transitions",
+      "officialUrl": "https://www.transitions.com/pt-br/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Lentes Transitions\").",
+      "note": "Não está na lista nova do Celo; mantida pela decisão 29."
+    }
+  ]
+}
