@@ -42,7 +42,7 @@ Fonte: `docs/INVENTARIO.md` (PR #18), seção "Dados confirmados pelo Celo" (28/
 | ótica Boa Vista Recife | Hero (H2/sub), Nossas lojas, Rodapé | USAR | Bairro das 4 lojas |
 | ótica na Boa Vista | Nossas lojas, meta | USAR | Variação sem a cidade |
 | ótica Avenida Manoel Borba | Nossas lojas (loja 1) | USAR | Aparece no endereço da loja e no texto da unidade |
-| ótica Rua Dom Bosco Recife | Nossas lojas (loja 2) | USAR | Atenção à grafia: o cadastro confirmado usa "Dom Bôsco"; no Google e nas buscas as pessoas escrevem "Dom Bosco". Escrever o endereço **idêntico ao Perfil da Empresa** e usar a outra grafia só em texto corrido. Qual grafia o Google usa: PENDENTE (Celo/Orquestrador) |
+| ótica Rua Dom Bosco Recife | Nossas lojas (loja 2) | USAR | Atenção à grafia: o Celo escreve "Dom Bosco" (decisão 26, usada no site) e a ficha do Google usa "Dom Bôsco"; no Google e nas buscas as pessoas escrevem "Dom Bosco". Escrever o endereço **idêntico ao Perfil da Empresa** e usar a outra grafia só em texto corrido. Qual grafia o Google usa: PENDENTE (Celo/Orquestrador) |
 | ótica Derby, ótica Joaquim Nabuco | — | NÃO USAR | Unidade inativa |
 
 ### 2.3 "Perto de mim" (intenção: urgência, geolocalização)

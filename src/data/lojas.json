@@ -10,7 +10,7 @@
       "neighborhood": "Boa Vista",
       "city": "Recife",
       "state": "PE",
-      "postalCode": null
+      "postalCode": "50060-140"
     },
     "phone": null,
     "whatsapp": "5581982498281",
@@ -25,7 +25,8 @@
       "saturday": null,
       "sunday": null
     },
-    "coordinates": null
+    "coordinates": null,
+    "postalCodeSource": "ViaCEP (consulta à base dos Correios), 30/11/2026: Av. Manoel Borba até o nº 166/167 = 50060-140; Rua Dom Bosco = 50070-070 (CEP único da rua). Confere com a ficha do Google da Borba 33 (50060-140) e com o endereço do mapa da Dom Bosco (50070-070). A Busca CEP dos Correios exige captcha e não foi usada."
   },
   {
     "id": "manoel-borba-33",
@@ -38,7 +39,7 @@
       "neighborhood": "Boa Vista",
       "city": "Recife",
       "state": "PE",
-      "postalCode": null
+      "postalCode": "50060-140"
     },
     "phone": null,
     "whatsapp": "5581986857441",
@@ -53,7 +54,8 @@
       "saturday": null,
       "sunday": null
     },
-    "coordinates": null
+    "coordinates": null,
+    "postalCodeSource": "ViaCEP (consulta à base dos Correios), 30/11/2026: Av. Manoel Borba até o nº 166/167 = 50060-140; Rua Dom Bosco = 50070-070 (CEP único da rua). Confere com a ficha do Google da Borba 33 (50060-140) e com o endereço do mapa da Dom Bosco (50070-070). A Busca CEP dos Correios exige captcha e não foi usada."
   },
   {
     "id": "manoel-borba-71",
@@ -66,7 +68,7 @@
       "neighborhood": "Boa Vista",
       "city": "Recife",
       "state": "PE",
-      "postalCode": null
+      "postalCode": "50060-140"
     },
     "phone": null,
     "whatsapp": "5581983430262",
@@ -81,25 +83,26 @@
       "saturday": null,
       "sunday": null
     },
-    "coordinates": null
+    "coordinates": null,
+    "postalCodeSource": "ViaCEP (consulta à base dos Correios), 30/11/2026: Av. Manoel Borba até o nº 166/167 = 50060-140; Rua Dom Bosco = 50070-070 (CEP único da rua). Confere com a ficha do Google da Borba 33 (50060-140) e com o endereço do mapa da Dom Bosco (50070-070). A Busca CEP dos Correios exige captcha e não foi usada."
   },
   {
     "id": "dom-bosco-859",
     "name": "Óticas AVAM",
     "shortName": "R. Dom Bosco, 859",
     "address": {
-      "street": "R. Dom Bôsco",
+      "street": "R. Dom Bosco",
       "number": "859",
       "complement": "",
       "neighborhood": "Boa Vista",
       "city": "Recife",
       "state": "PE",
-      "postalCode": null
+      "postalCode": "50070-070"
     },
     "phone": null,
     "whatsapp": "5581982312342",
     "googleMapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJe0_kFmUZqwcRpexGDB1AJyM",
-    "googleMapsNote": "Ficha lida em 30/11/2026 (mesmas coordenadas do embed do mapa). O texto 'Dom Bosco' ou 'Dom Bôsco' segue o Perfil da Empresa (PENDENTE).",
+    "googleMapsNote": "Ficha lida em 30/11/2026 (mesmas coordenadas do embed do mapa); o Google escreve \"R. Dom Bôsco\". A grafia do site segue o Celo (\"Dom Bosco\", decisão 26); a do Perfil da Empresa segue PENDENTE.",
     "hours": {
       "monday": null,
       "tuesday": null,
@@ -109,6 +112,7 @@
       "saturday": null,
       "sunday": null
     },
-    "coordinates": null
+    "coordinates": null,
+    "postalCodeSource": "ViaCEP (consulta à base dos Correios), 30/11/2026: Av. Manoel Borba até o nº 166/167 = 50060-140; Rua Dom Bosco = 50070-070 (CEP único da rua). Confere com a ficha do Google da Borba 33 (50060-140) e com o endereço do mapa da Dom Bosco (50070-070). A Busca CEP dos Correios exige captcha e não foi usada."
   }
 ]

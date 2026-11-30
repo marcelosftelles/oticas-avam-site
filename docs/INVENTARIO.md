@@ -25,7 +25,7 @@ Não há fotos (lojas, fachada, equipe, produtos), textos institucionais, lista 
 | Unidade fora | R. Joaquim Nabuco: não está em funcionamento, não entra no site | Celo, no chat, em 28/11/2026 |
 | Venda online | Não vende online | Regra do produto |
 
-Telefone, CEP e horário de cada unidade continuam `PENDENTE` até o Celo confirmar. O WhatsApp do site foi confirmado em 29/11/2026 (+55 81 8685-7441, decisão 14); o número por loja segue `PENDENTE`.
+Telefone fixo e horário de cada unidade continuam `PENDENTE` até o Celo confirmar. O CEP (50060-140 nas três da Av. Manoel Borba, 50070-070 na Dom Bosco) veio do ViaCEP, que usa a base dos Correios, em 30/11/2026. O WhatsApp do site foi confirmado em 29/11/2026 (+55 81 8685-7441, decisão 14); o número por loja segue `PENDENTE`.
 
 ## 3. Dados públicos, não confirmados (consultados em 28/11/2026)
 
@@ -86,7 +86,7 @@ Fontes: Google Maps (busca "Óticas Avam Recife"), [Instagram](https://www.insta
 
 ## 6. O que o Celo precisa confirmar
 
-1. **Unidades:** as 4 lojas ativas estão confirmadas (seção 2), com o WhatsApp de cada uma e o SAC (81) 3126-1802 (`src/data`). Falta CEP, telefone fixo e horário de cada uma, as fichas do Google das Av. Manoel Borba, 23 e 71 (a busca de 30/11/2026 não achou), e qual delas é a "Manoel Borba 2" da página de links.
+1. **Unidades:** as 4 lojas ativas estão confirmadas (seção 2), com o WhatsApp de cada uma e o SAC (81) 3126-1802 (`src/data`). Falta telefone fixo e horário de cada uma, as fichas do Google das Av. Manoel Borba, 23 e 71 (a busca de 30/11/2026 não achou), e qual delas é a "Manoel Borba 2" da página de links.
 2. ~~WhatsApp principal~~: confirmado (decisão 14). Falta saber se cada unidade tem o seu.
 3. **Marcas:** as "outras" marcas além das confirmadas, e se há permissão para usar as logos.
 4. **Serviços** e a regra do exame de vista grátis.

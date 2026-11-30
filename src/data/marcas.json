@@ -32,12 +32,12 @@
       "note": null
     },
     {
-      "name": "Polo",
+      "name": "Polo Ralph Lauren",
       "celoName": "Polo",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Site oficial (ralphlauren.com) bloqueou a leitura em 30/11/2026; grafia não confirmada."
+      "officialUrl": "https://www.ralphlauren.global/br/en",
+      "verification": "CONFIRMADO",
+      "source": "Site Ralph Lauren Brasil lido em 30/11/2026, com o link \"Polo Ralph Lauren\".",
+      "note": "O Celo escreveu \"Polo\"."
     },
     {
       "name": "Nike",
@@ -53,7 +53,7 @@
       "officialUrl": null,
       "verification": "PENDENTE",
       "source": null,
-      "note": "Site oficial bloqueou a leitura em 30/11/2026; grafia não confirmada (o nome da marca pode ser \"Nautica\", sem acento)."
+      "note": "nautica.com bloqueou a leitura em 30/11/2026. nautica.com.br é de conteúdo náutico, outra empresa. A grafia da marca pode ser \"Nautica\", sem acento; não confirmada."
     },
     {
       "name": "Versace",
@@ -74,10 +74,10 @@
     {
       "name": "Michael Kors",
       "celoName": "Michael Kors",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Site oficial não abriu em 30/11/2026. Só a capitalização foi ajustada (Celo escreveu \"Michael kors\")."
+      "officialUrl": "https://www.michaelkors.com.br/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial no Brasil lido em 30/11/2026 (\"Michael Kors Brasil\").",
+      "note": "O Celo escreveu \"Michael kors\"; só a capitalização muda."
     },
     {
       "name": "Grazi",
@@ -93,15 +93,15 @@
       "officialUrl": null,
       "verification": "PENDENTE",
       "source": null,
-      "note": "Site oficial da marca não confirmado em 30/11/2026; nome como o Celo escreveu."
+      "note": "Sem site oficial achado em 30/11/2026. bulget.com é um comparador de preços turco, outra empresa."
     },
     {
       "name": "Ana Hickmann",
       "celoName": "Ana Hickmann",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Site oficial da linha não confirmado em 30/11/2026. Reportagem de revista do setor cita o grupo Go Eyewear como parceiro (goeyeweargroup.com); não é o site da marca."
+      "officialUrl": "https://goeyeweargroup.com/ana-hickmann/",
+      "verification": "CONFIRMADO",
+      "source": "Página da linha no site do parceiro Go Eyewear Group, lida em 30/11/2026.",
+      "note": "anahickmann.com é uma página estacionada; não há site próprio da marca. A fonte é o site do parceiro, não da marca."
     },
     {
       "name": "Marchon",
@@ -138,10 +138,10 @@
     {
       "name": "Emporio Armani",
       "celoName": "Emporio Armani",
-      "officialUrl": "https://www.armani.com/",
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Marca no site armani.com; grafia \"Emporio Armani\", sem acento, não lida na página em 30/11/2026. O Celo escreveu \"Empório Armani\"."
+      "officialUrl": "https://www.armani.com/en-us/emporio-armani/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Emporio Armani US\"; rodapé \"Emporio Armani\").",
+      "note": "O Celo escreveu \"Empório Armani\"; a grafia oficial não tem acento."
     },
     {
       "name": "Oakley",
@@ -204,10 +204,10 @@
     {
       "name": "Varilux",
       "celoName": "Varilux",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Marca da Essilor; site oficial no Brasil não confirmado em 30/11/2026 (essilor.com.br e varilux.com.br não abriram)."
+      "officialUrl": "https://www.essilor.com/br-pt/produtos/varilux/",
+      "verification": "CONFIRMADO",
+      "source": "Site Essilor Brasil lido em 30/11/2026 (página \"Varilux\").",
+      "note": "Marca da Essilor."
     },
     {
       "name": "Kodak",
@@ -236,10 +236,10 @@
     {
       "name": "Hoyalux",
       "celoName": "Hoyalux",
-      "officialUrl": "https://www.hoyavision.com/",
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Marca-mãe Hoya confirmada em hoyavision.com (lido em 30/11/2026); a linha \"Hoyalux\" não foi lida na página."
+      "officialUrl": "https://www.hoyavision.com/br/produtos/lentes-progressivas/hoyalux-balansis/",
+      "verification": "CONFIRMADO",
+      "source": "Site Hoya Vision Care Brasil lido em 30/11/2026 (linha \"Hoyalux\").",
+      "note": "Linha de lentes da Hoya; o \"Hoya\" da lista antiga é a marca-mãe."
     },
     {
       "name": "Gold",
@@ -276,10 +276,10 @@
     {
       "name": "Transitions",
       "celoName": "Transitions",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Mantida pela decisão 29 (30/11/2026), apesar de não estar na lista nova do Celo. Site oficial não lido."
+      "officialUrl": "https://www.transitions.com/pt-br/",
+      "verification": "CONFIRMADO",
+      "source": "Site oficial lido em 30/11/2026 (\"Lentes Transitions\").",
+      "note": "Não está na lista nova do Celo; mantida pela decisão 29."
     }
   ]
 }

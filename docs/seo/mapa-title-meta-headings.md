@@ -74,7 +74,7 @@ H2  Óculos de grau, óculos de sol e lentes
 
 H2  Nossas lojas na Boa Vista, Recife
       H3  Óticas AVAM: Av. Manoel Borba, 33
-      H3  Óticas AVAM: R. Dom Bôsco, 859        (grafia a alinhar com o Perfil da Empresa)
+      H3  Óticas AVAM: R. Dom Bosco, 859        (grafia do Celo; o Google escreve "Dom Bôsco", a alinhar com o Perfil da Empresa)
 
 H2  O que os clientes dizem
       (somente avaliações reais, com nome autorizado e link da fonte.
@@ -114,7 +114,7 @@ CNPJ/razão social PENDENTE.
 | Sobre | óticas AVAM Recife | ótica Boa Vista | Parcial (história PENDENTE) |
 | Marcas | Ray-Ban/Oakley/Zeiss/Varilux/Hoya Recife | lentes Zeiss Recife, lentes Varilux Recife | Sim (lista parcial) |
 | Serviços | óculos de grau Recife | óculos de sol Recife, lentes | Parcial (exame, ajuste, lentes de contato PENDENTE) |
-| Nossas lojas | ótica Boa Vista Recife | ótica Av. Manoel Borba, ótica Rua Dom Bosco | Endereços sim; telefone, horário, CEP PENDENTE |
+| Nossas lojas | ótica Boa Vista Recife | ótica Av. Manoel Borba, ótica Rua Dom Bosco | Endereços e CEP sim (CEP: ViaCEP, base dos Correios, 30/11/2026); telefone fixo e horário PENDENTE |
 | Avaliações | — | — | PENDENTE |
 | FAQ | — | marcas, lojas, venda online | Parcial |
 | Contato | óticas avam contato | Instagram, TikTok | Redes sim; WhatsApp, e-mail PENDENTE |
@@ -142,7 +142,7 @@ CNPJ/razão social PENDENTE.
 | Regra do exame de vista grátis e se a AVAM faz o exame | Celo | title, description, H3 de serviços, FAQ |
 | Serviços reais (ajuste, conserto, lentes de contato) | Celo | H3 de serviços, FAQ |
 | Outras marcas | Celo | H3 de marcas, description |
-| Grafia oficial de "Dom Bôsco/Bosco" no Perfil da Empresa | Celo | H3 da loja, NAP |
-| Telefone, horário, CEP de cada loja | Celo | seção lojas, JSON-LD |
+| Grafia de "Dom Bosco" no Perfil da Empresa. O site usa a do Celo ("Dom Bosco", decisão 26); a ficha do Google escreve "Dom Bôsco". Alinhar a ficha ao site ou o contrário, para o NAP ficar idêntico | Celo | H3 da loja, NAP |
+| Telefone fixo e horário de cada loja (CEP já está em `src/data`) | Celo | seção lojas, JSON-LD |
 | História e diferenciais | Celo | Sobre |
 | Avaliações reais com autorização | Celo | seção Avaliações |
