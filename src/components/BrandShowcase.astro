@@ -1,0 +1,161 @@
+---
+import { showcaseGroups } from "./brandShowcase";
+
+// PROVISÓRIO: rótulos dos grupos a revisar pelo SEO (src/content).
+const labels: Record<string, string> = { frames: "Armações", lenses: "Lentes" };
+---
+
+<div class="showcase" data-testid="brand-showcase">
+  <button class="showcase-pause" type="button" aria-pressed="false" aria-label="Pausar a vitrine de marcas" data-testid="brand-showcase-pause">
+    <span aria-hidden="true"></span>
+  </button>
+  {showcaseGroups.map(({ id, tiles }, index) => (
+    <div class="showcase-group">
+      <h3 id={`brands-${id}`}>{labels[id]}</h3>
+      {/* A faixa corre com duas cópias da lista; a segunda é só visual e fica fora da árvore de acessibilidade. */}
+      <div class:list={["showcase-band", { "is-reverse": index % 2 === 1 }]}>
+        <div class="showcase-track">
+          {[false, true].map((copy) => (
+            <ul class="showcase-list" aria-labelledby={copy ? undefined : `brands-${id}`} aria-hidden={copy ? "true" : undefined} data-testid={copy ? undefined : `brand-list-${id}`}>
+              {tiles.map(({ name, logo }) => (
+                <li class:list={["showcase-tile", logo ? `is-${logo.tone}` : "is-name"]} data-testid={copy ? undefined : "brand-tile"}>
+                  {logo ? (
+                    <img src={logo.src} alt={copy ? "" : name} width={logo.width} height={logo.height} loading="lazy" decoding="async" />
+                  ) : (
+                    <span>{name}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  // A vitrine para fora da tela e pelo botão; com movimento reduzido ela já fica parada (e em grade) pelo CSS.
+  const showcase = document.querySelector<HTMLElement>(".showcase");
+  const toggle = showcase?.querySelector<HTMLButtonElement>(".showcase-pause");
+  if (showcase && toggle) {
+    new IntersectionObserver(([entry]) => showcase.toggleAttribute("data-offscreen", !entry.isIntersecting)).observe(showcase);
+    toggle.addEventListener("click", () => {
+      const paused = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(paused));
+      showcase.toggleAttribute("data-paused", paused);
+    });
+  }
+</script>
+
+<style>
+  .showcase {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    margin-block-start: 2.5rem;
+  }
+
+  .showcase-group { display: grid; gap: 0.75rem; }
+
+  h3 {
+    font: 800 var(--text-status) / 1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .showcase-band {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .showcase-track {
+    display: flex;
+    inline-size: max-content;
+  }
+
+  .showcase-list {
+    display: flex;
+    gap: 0.75rem;
+    padding-inline-end: 0.75rem;
+  }
+
+  .showcase-tile {
+    display: grid;
+    place-items: center;
+    inline-size: 10rem;
+    block-size: 5rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius-control);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .showcase-tile.is-dark { background: var(--color-ink); }
+  .showcase-tile.is-black { background: #000; }
+  .showcase-tile.is-name { background: #ffffff1f; color: var(--color-paper); }
+
+  .showcase-tile img {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 2.75rem;
+    object-fit: contain;
+  }
+
+  .showcase-tile span {
+    font: 800 1.05rem / 1.1 var(--font-editorial);
+    text-align: center;
+  }
+
+  .showcase-pause {
+    position: absolute;
+    inset-block-start: -0.6rem;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    inline-size: var(--touch-target);
+    block-size: var(--touch-target);
+    border: 2px solid #ffffffcc;
+    border-radius: 50%;
+    background: #170506b3;
+    color: var(--color-paper);
+    cursor: pointer;
+  }
+
+  .showcase-pause span {
+    inline-size: 0.8rem;
+    block-size: 0.85rem;
+    border-inline: 0.26rem solid currentColor;
+  }
+
+  .showcase-pause[aria-pressed="true"] span {
+    inline-size: 0;
+    block-size: 0;
+    border-block: 0.45rem solid transparent;
+    border-inline-start: 0.72rem solid currentColor;
+    border-inline-end: 0;
+    translate: 0.12rem 0;
+  }
+
+  .showcase-pause:focus-visible { outline-color: var(--color-paper); box-shadow: 0 0 0 0.35rem var(--color-ink); }
+
+  @keyframes showcase-run { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Deriva lenta (cerca de 3 s por marca); pausa com o ponteiro em cima, com foco dentro, fora da tela e pelo botão. */
+    .showcase-track { animation: showcase-run 75s linear infinite; }
+    .is-reverse .showcase-track { animation-direction: reverse; animation-duration: 40s; }
+    .showcase:is(:hover, :focus-within, [data-paused], [data-offscreen]) .showcase-track { animation-play-state: paused; }
+  }
+
+  /* Movimento reduzido: sem faixa, as marcas viram uma grade parada e a cópia visual some. */
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-pause { display: none; }
+    .showcase-band { -webkit-mask-image: none; mask-image: none; }
+    .showcase-track { inline-size: auto; }
+    .showcase-list { flex-wrap: wrap; padding: 0; }
+    .showcase-list[aria-hidden="true"] { display: none; }
+  }
+</style>
