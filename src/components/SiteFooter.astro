@@ -23,9 +23,7 @@ const { privacyHref } = Astro.props;
           <img src="/img/logo-avam.webp" alt="" width="576" height="90" loading="lazy" />
         </a>
         <p class="footer-copy">Varejo óptico com {storeCountText} lojas no bairro da Boa Vista, Recife.</p>
-        <p class="footer-brands-label">Marcas confirmadas</p>
-        <p class="footer-brands">{company.brands.confirmed.join(" · ")}</p>
-        <WhatsAppAction subtle placement="footer" />
+        <div class="footer-whatsapp"><WhatsAppAction subtle placement="footer" /></div>
         <nav aria-label="Redes sociais">
           <ul class="social-list">
             {socialLinks.map(({ label, href, icon }) => (
@@ -45,7 +43,7 @@ const { privacyHref } = Astro.props;
       </div>
       <div>
         <p class="footer-name">Nossas lojas</p>
-        <ul class="store-list" data-testid="footer-stores">
+        <ul class="store-list" data-stores={locations.length} data-testid="footer-stores">
           {locations.map(({ label, district, directions }) => (
               <li>
                 <address>{label}<br /><span>{district}</span></address>
@@ -94,9 +92,8 @@ const { privacyHref } = Astro.props;
 
   .footer-brand { inline-size: fit-content; min-block-size: auto; }
   .footer-brand img { display: block; inline-size: min(14rem, 70vw); block-size: auto; }
+  .footer-whatsapp { margin-block-start: 1.25rem; }
   .footer-copy { max-inline-size: 34ch; margin-block-start: 1.25rem; color: var(--color-on-dark); }
-  .footer-brands-label { margin-block-start: 1.5rem; color: white; font-weight: 800; }
-  .footer-brands { max-inline-size: 38ch; margin-block-start: .35rem; color: var(--color-on-dark); }
   .social-list { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1rem; }
   .social-list a { gap: .55rem; color: white; }
   .social-list svg { inline-size: 1.4rem; block-size: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
@@ -155,10 +152,14 @@ const { privacyHref } = Astro.props;
       padding-block-start: calc(var(--space) * 10);
     }
 
+    /* Colunas pela quantidade de lojas, sem cartão sozinho na linha: 2 colunas (3 com três lojas). */
     .store-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: calc(var(--space) * 5);
     }
+
+    .store-list[data-stores="1"] { grid-template-columns: minmax(0, 1fr); }
+    .store-list[data-stores="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .store-list li {
       display: grid;
@@ -175,5 +176,10 @@ const { privacyHref } = Astro.props;
     .footer-top {
       grid-template-columns: 1fr 3fr;
     }
+  }
+
+  /* A partir de 1280 px, quatro lojas cabem numa linha só. */
+  @media (width >= 80rem) {
+    .store-list[data-stores="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>
