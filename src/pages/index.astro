@@ -3,8 +3,10 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
+import InstagramCall from "../components/InstagramCall.astro";
 import { brandLogos } from "../components/brandLogos";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
@@ -43,10 +45,8 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
             {home.hero.storesAction} <span aria-hidden="true">↗</span>
           </a>
           <WhatsAppAction placement="hero" />
-          <a class="home-button is-ghost" href="#servicos">
-            Óculos e lentes <span aria-hidden="true">↓</span>
-          </a>
         </div>
+        <a class="hero-more" href="#servicos">Óculos e lentes <span aria-hidden="true">↓</span></a>
       </div>
       <div class="campaign-stage">
         <picture class="campaign-media">
@@ -81,8 +81,9 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
           </article>
         ))}
       </div>
-      <div class="button-row"><WhatsAppAction placement="services" />
-      <a class="profile-link" href="#lojas" data-testid="services-stores">Escolher uma loja <span aria-hidden="true">↓</span></a>
+      <div class="link-row">
+        <a class="profile-link" href="#lojas" data-testid="services-stores">Escolher uma loja <span aria-hidden="true">↓</span></a>
+        <WhatsAppAction subtle placement="services" label="Tirar dúvidas pelo WhatsApp" />
       </div>
     </div>
   </section>
@@ -110,9 +111,11 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
           </li>
         ))}
       </ul>
-      <div class="button-row"><WhatsAppAction placement="stores" /></div>
+      <div class="link-row"><WhatsAppAction subtle placement="stores" label="Tirar dúvidas pelo WhatsApp" /></div>
     </div>
   </section>
+
+  <GoogleReviews />
 
   <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
     <div class="site-container wrap brand-inner">
@@ -168,6 +171,8 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
   </section>
 
   <!-- #15: publicar avaliações somente com fonte e autorização. -->
+  <InstagramCall />
+
   <section class="home-section faq-section" id="faq" aria-labelledby="faq-title" data-testid="faq">
     <div class="site-container wrap faq">
       <div>
@@ -197,7 +202,7 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
         ) : (
           <>
             <p class="contact-statement">{home.contact.body}</p>
-            <WhatsAppAction placement="contact" />
+            <div class="button-row"><WhatsAppAction placement="contact" /></div>
           </>
         )}
       </div>
