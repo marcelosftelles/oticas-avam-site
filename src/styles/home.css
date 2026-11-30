@@ -602,6 +602,28 @@
   .poster:nth-child(2):hover {
     transform: translateY(-6px);
   }
+
+  /* Cards: elevação e zoom leve da foto em hover; mesma resposta no foco dos links internos. */
+  .poster,
+  .faq details {
+    transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+  }
+
+  .poster:is(:hover, :focus-within) {
+    box-shadow: 0 1.25rem 2.5rem #17050633;
+  }
+
+  .poster-image img {
+    transition: scale 400ms ease-out;
+  }
+
+  .poster:is(:hover, :focus-within) .poster-image img {
+    scale: 1.04;
+  }
+
+  .faq details:hover {
+    transform: translateX(4px);
+  }
 }
 
 
@@ -611,12 +633,35 @@
 }
 
 
+@keyframes reveal {
+  from { opacity: 0; translate: 0 1.5rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
 @supports (animation-timeline: view()) {
+  :root { --timeline-view: view(); }
+
   @media (prefers-reduced-motion: no-preference) {
     /* Parallax leve nas imagens e barra de progresso, só com transform. */
+    /* A timeline vai por variável: o minificador do build juntaria animation e animation-timeline num shorthand inválido. */
     .parallax img {
       animation: drift linear both;
-      animation-timeline: view();
+      animation-timeline: var(--timeline-view);
+    }
+
+    /* Entrada das seções ao rolar: opacidade e translate curto, sem tocar no layout.
+       Sem suporte a view(), o conteúdo aparece direto. */
+    .home-section :is(h2, .home-lead, .poster, .visit-list > li, .brand-logos > li, .photo-frame, .faq details, .contact-statement, .link-row, .button-row) {
+      animation: reveal linear both;
+      animation-timeline: var(--timeline-view);
+      /* Elemento em movimento não serve de âncora de rolagem (no Firefox, End parava 24 px antes do fim). */
+      overflow-anchor: none;
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Um controle focado nunca fica translúcido, mesmo na borda da tela. */
+    .home-section :is(.poster, .visit-list > li, .brand-logos > li, .faq details, .link-row, .button-row):focus-within {
+      animation: none;
     }
 
 
