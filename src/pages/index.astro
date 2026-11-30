@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StructuredData from "../components/seo/StructuredData.astro";
 import StoreMap from "../components/StoreMap.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
 import InstagramCall from "../components/InstagramCall.astro";
@@ -113,6 +114,8 @@ const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{
       <div class="link-row"><WhatsAppAction subtle placement="stores" label="Tirar dúvidas pelo WhatsApp" /></div>
     </div>
   </section>
+
+  <GoogleReviews />
 
   <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
     <div class="site-container wrap brand-inner">
