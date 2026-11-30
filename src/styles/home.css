@@ -84,7 +84,6 @@
   margin-block-start: 1.75rem;
 }
 .link-row .profile-link { margin-block-start: 0; }
-.services .whatsapp-subtle { color: var(--color-whatsapp); }
 
 .hero-more {
   display: inline-flex;

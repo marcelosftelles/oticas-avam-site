@@ -4,15 +4,13 @@ import { whatsappHref } from "./whatsapp";
 interface Props {
   /** Botão circular que acompanha a rolagem (um só, no BaseLayout). */
   floating?: boolean;
-  /** Link de texto discreto, para chamadas secundárias dentro das seções. */
+  /** Chamada secundária dentro das seções: o mesmo botão B, em tamanho menor. */
   subtle?: boolean;
   label?: string;
   placement?: string;
 }
 
 const { floating = false, subtle = false, label = "Fale no WhatsApp", placement } = Astro.props;
-const icon = "M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z";
-const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2.7-1.4l-2.6-1.5-1.1 1c-1.6-.8-3.1-2.1-3.9-3.8l.9-1.2-1.3-2.5Z";
 ---
 
 {whatsappHref !== null && (floating ? (
@@ -24,11 +22,9 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
     </a>
   </nav>
 ) : subtle ? (
-  <a class="whatsapp-subtle" href={whatsappHref} data-whatsapp-choice aria-haspopup="dialog" aria-controls="whatsapp-choice" data-testid={`whatsapp-${placement}`}>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-      <path d={icon} /><path d={handset} />
-    </svg>
-    <span>{label}</span>
+  <a class="whatsapp-link is-compact" href={whatsappHref} data-whatsapp-choice aria-haspopup="dialog" aria-controls="whatsapp-choice" data-testid={`whatsapp-${placement}`}>
+    <img class="wa-glyph" src="/img/marcas/whatsapp-glifo-verde-64.png" alt="" width="20" height="20" aria-hidden="true" />
+    {label}
   </a>
 ) : (
   <a class="whatsapp-link" href={whatsappHref} data-whatsapp-choice aria-haspopup="dialog" aria-controls="whatsapp-choice" data-testid={`whatsapp-${placement}`}>
@@ -40,13 +36,13 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
 <style>
   /* Botão do WhatsApp escolhido pelo Celo (variação B): branco, glifo verde oficial e texto #111B21 (preto do pacote
      de marca), sem borda nem anel. */
-  .whatsapp-link:not(.whatsapp-subtle) {
+  .whatsapp-link {
     gap: 0.65rem;
     border: 0;
     background: #fff;
     color: #111b21;
   }
-  .whatsapp-link:not(.whatsapp-subtle):hover { background: #eefbf3; }
+  .whatsapp-link:hover { background: #eefbf3; }
   .wa-glyph { flex: none; display: block; inline-size: 1.5rem; block-size: 1.5rem; }
   .floating .wa-glyph { inline-size: 2rem; block-size: 2rem; }
 
@@ -63,19 +59,14 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
   }
   .whatsapp-link:focus-visible { outline-color: white; box-shadow: 0 0 0 .35rem var(--color-ink); }
 
-  /* Chamada secundária: texto sublinhado com ícone, na cor do texto da seção. */
-  .whatsapp-subtle {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
+  /* Chamada secundária (Serviços e rodapé): o mesmo botão B, menor, com sombra leve para separar de fundos claros. */
+  .is-compact {
     min-block-size: var(--touch-target);
-    color: inherit;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: .22em;
-    text-decoration-thickness: 1px;
+    padding: 0.45rem 1.1rem 0.45rem 0.85rem;
+    gap: 0.5rem;
+    box-shadow: 0 0.2rem 0.75rem #111b2124;
   }
-  .whatsapp-subtle:hover { text-decoration-thickness: 2px; }
+  .is-compact .wa-glyph { inline-size: 1.25rem; block-size: 1.25rem; }
 
   /* Botão circular que acompanha a rolagem; o rótulo só aparece em hover ou foco, sem ocupar espaço. */
   .contact-fab {
