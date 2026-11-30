@@ -16,7 +16,7 @@
 
 /* Fontes reserva com as métricas das fontes da marca: enquanto Archivo e DM Sans carregam, a Arial ocupa a mesma
    largura e altura, e a troca não desloca o layout (CLS). Larguras medidas no texto do hero com fontTools:
-   Archivo 900 = Arial Bold × 1,0534; Archivo 400 = Arial × 0,9812; DM Sans 400 = Arial × 1,0248; DM Sans 800 = Arial Bold × 1,0125. */
+   Archivo 900 = Arial Bold × 1,0534 (a Archivo só é usada de 750 a 900); DM Sans 400 = Arial × 1,0248; DM Sans 800 = Arial Bold × 1,0125. */
 @font-face {
   font-family: "Archivo Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
@@ -24,16 +24,6 @@
   size-adjust: 105.34%;
   ascent-override: 83.35%;
   descent-override: 19.94%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Archivo Fallback";
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
-  font-weight: 100 599;
-  size-adjust: 98.12%;
-  ascent-override: 89.49%;
-  descent-override: 21.4%;
   line-gap-override: 0%;
 }
 

@@ -22,7 +22,28 @@ const posters = [
   { src: "/img/lentes.webp", width: 800, height: 600, alt: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa" },
 ];
 
-const [heroCategory, heroCity] = home.hero.heading.split(" em ");
+// O título do SEO vira 3 linhas equilibradas no build (a mais longa a menor possível). Com as linhas fixas, a troca da
+// fonte reserva pela Archivo não muda a quantidade de linhas nem empurra o resto do hero (CLS).
+const heroLines = (() => {
+  const words = home.hero.heading.split(" ");
+  // Nota de cada divisão: a linha mais longa, depois a irregularidade entre as linhas e, no empate, a primeira mais longa.
+  const score = (lines: string[]) => {
+    const lengths = lines.map((line) => line.length);
+    const max = Math.max(...lengths);
+    return [max, lengths.reduce((sum, length) => sum + (max - length) ** 2, 0), -lengths[0]];
+  };
+  let best: string[] = [home.hero.heading];
+  let bestScore = [Infinity];
+  for (let a = 1; a < words.length - 1; a++) {
+    for (let b = a + 1; b < words.length; b++) {
+      const lines = [words.slice(0, a), words.slice(a, b), words.slice(b)].map((line) => line.join(" "));
+      const current = score(lines);
+      const index = current.findIndex((value, i) => value !== bestScore[i]);
+      if (index !== -1 && (bestScore[index] === undefined || current[index] < bestScore[index])) [best, bestScore] = [lines, current];
+    }
+  }
+  return best;
+})();
 const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
 const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{ name, src: null }]);
 // Espaço preparado para a foto real da fachada, que o Celo vai enviar: o cartão só aparece quando o arquivo existir.
@@ -49,7 +70,7 @@ const hasFacade = existsSync(`public${facadeSrc}`);
     <div class="site-container wrap campaign-inner">
       <div class="campaign-copy hero-text" data-enter>
         <p class="section-label"><span aria-hidden="true"></span> Óticas AVAM · Boa Vista</p>
-        <h1 id="hero-title">{heroCategory}{heroCity && <> <em>em {heroCity}</em></>}</h1>
+        <h1 id="hero-title">{heroLines.map((line, index) => <>{index > 0 && " "}<span class="hero-line">{line}</span></>)}</h1>
         <p class="home-lead">{home.hero.lead}</p>
         <div class="button-row hero-actions">
           <WhatsAppAction placement="hero" />

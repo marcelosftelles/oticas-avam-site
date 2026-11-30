@@ -25,12 +25,12 @@
   font-weight: 900;
   letter-spacing: -0.035em;
   line-height: 0.95;
-  text-wrap: balance;
 }
 
-.campaign h1 em {
-  color: var(--color-paper);
-  font-style: normal;
+/* Linhas fixas do título (montadas no build): cada uma em bloco, sem quebra interna. */
+.campaign h1 .hero-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .home-section h2 {
@@ -986,10 +986,15 @@
   box-shadow: 0 0 0 0.35rem var(--color-ink);
 }
 
-/* Selo de lojas desce para a borda direita, abaixo do botão de pausa. */
+/* Selo de lojas desce para a borda direita, abaixo do botão de pausa. Largura fixa: preso pela direita, ele não pode
+   mudar de largura com a troca da fonte. */
 .hero-chip {
   inset-block-start: 4.25rem;
   inset-inline-end: -0.75rem;
+  inline-size: 13.5rem;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
   box-shadow: 0.3rem 0.3rem 0 #ffffff59;
 }
 
@@ -1069,6 +1074,26 @@
 
 .hero-actions .hero-more { margin-block-start: 0; }
 
+/* Largura fixa nas duas chamadas (a da DM Sans final, com folga): a troca da fonte reserva não empurra o que vem depois. */
+.campaign .hero-actions .whatsapp-link { inline-size: 16rem; }
+.hero-actions .home-button.is-outline { inline-size: 12.75rem; }
+.hero-actions a { white-space: nowrap; }
+.hero-actions a > span { flex: none; }
+
+/* O círculo do ícone fica preso na ponta do botão, sem depender da largura do texto. */
+.hero-actions :is(.whatsapp-link, .home-button) {
+  position: relative;
+  --badge: 2rem;
+  padding-inline-end: calc(var(--badge) + 1.6rem);
+}
+.campaign .hero-actions .whatsapp-link { --badge: 2.5rem; }
+.hero-actions :is(.whatsapp-badge, .home-button > span) {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.6rem;
+  margin-block: auto;
+}
+
 /* Palco estreito (celular e 1024 px): marcas em uma linha só, sem o rótulo. */
 .campaign-stage { container-type: inline-size; }
 
@@ -1082,10 +1107,12 @@
 
 /* Coluna de texto estreita (1024 px): chamadas mais compactas para caber na mesma linha. */
 @container (max-width: 40rem) {
-  .campaign .hero-actions .whatsapp-link { gap: 0.9rem; padding-inline-start: 1.25rem; font-size: 1rem; }
+  .campaign .hero-actions .whatsapp-link { inline-size: 14.2rem; gap: 0.9rem; padding-inline-start: 1.25rem; font-size: 1rem; }
   .campaign .hero-actions .whatsapp-badge { inline-size: 2.25rem; block-size: 2.25rem; }
+  .campaign .hero-actions .whatsapp-link { --badge: 2.25rem; }
   .hero-actions .home-button { gap: 0.9rem; padding-inline-start: 1.1rem; }
-  .hero-actions { column-gap: 0.75rem; }
+  .hero-actions .home-button.is-outline { inline-size: 12.05rem; }
+  .hero-actions { column-gap: 0.6rem; }
 }
 
 /* ---------- distribuição por largura ---------- */
