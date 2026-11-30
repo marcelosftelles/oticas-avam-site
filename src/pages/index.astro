@@ -37,20 +37,30 @@ const hasFacade = existsSync(`public${facadeSrc}`);
   <StructuredData slot="head" />
 
   <section class="campaign" aria-labelledby="hero-title" data-testid="hero">
+    {/* Textura de ótica: armações em deriva, lentes girando e um reflexo passando. Só decoração, fora da árvore de acessibilidade. */}
+    <div class="hero-texture" aria-hidden="true">
+      <span class="tx-frames"></span>
+      <span class="tx-lens"></span>
+      <span class="tx-lens tx-lens-small"></span>
+      <span class="tx-sheen"></span>
+    </div>
     <div class="site-container wrap campaign-inner">
       <div class="campaign-copy hero-text" data-enter>
         <p class="section-label"><span aria-hidden="true"></span> Óticas AVAM · Boa Vista</p>
         <h1 id="hero-title">{heroCategory}{heroCity && <> <em>em {heroCity}</em></>}</h1>
         <p class="home-lead">{home.hero.lead}</p>
-        <div class="button-row">
-          <a class="home-button is-light" href="#lojas" data-testid="hero-stores">
+        <div class="button-row hero-actions">
+          <WhatsAppAction placement="hero" />
+          <a class="home-button is-outline" href="#lojas" data-testid="hero-stores">
             {home.hero.storesAction} <span aria-hidden="true">↗</span>
           </a>
-          <WhatsAppAction placement="hero" />
+          <a class="hero-more" href="#servicos" data-testid="hero-more">Óculos e lentes <span aria-hidden="true">↓</span></a>
         </div>
-        <a class="hero-more" href="#servicos">Óculos e lentes <span aria-hidden="true">↓</span></a>
       </div>
       <div class="campaign-stage">
+        <button class="hero-motion" type="button" aria-pressed="false" aria-label="Pausar animação do fundo" data-testid="hero-motion-toggle">
+          <span aria-hidden="true"></span>
+        </button>
         <span class="hero-frame" aria-hidden="true"></span>
         <picture class="campaign-media">
           <source media="(max-width: 639px)" srcset="/img/campanha-grau-480.webp" />
@@ -84,6 +94,22 @@ const hasFacade = existsSync(`public${facadeSrc}`);
       </div>
     </div>
   </section>
+
+  <script>
+    // A textura do hero para fora da tela e quando a pessoa pede; com movimento reduzido ela já fica parada pelo CSS.
+    const hero = document.querySelector<HTMLElement>(".campaign");
+    const toggle = hero?.querySelector<HTMLButtonElement>(".hero-motion");
+    if (hero && toggle) {
+      new IntersectionObserver(([entry]) => {
+        hero.toggleAttribute("data-offscreen", !entry.isIntersecting);
+      }).observe(hero);
+      toggle.addEventListener("click", () => {
+        const paused = toggle.getAttribute("aria-pressed") !== "true";
+        toggle.setAttribute("aria-pressed", String(paused));
+        hero.toggleAttribute("data-paused", paused);
+      });
+    }
+  </script>
 
   <section class="home-section services" id="servicos" aria-labelledby="services-title" data-testid="services">
     <div class="site-container wrap">
