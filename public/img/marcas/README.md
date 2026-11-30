@@ -12,3 +12,12 @@ Logos oficiais das marcas confirmadas em `src/data/empresa.json` (`brands.confir
 | `hoya.svg` | Hoya | SVG do logotipo no cabeçalho de https://www.hoyavision.com/br/ (versão branca, usada sobre fundo escuro) |
 
 Baixados em 29/11/2026. Não há kit de imprensa público com termos de uso para todas as marcas; a autorização formal fica com o Celo.
+
+## WhatsApp (glifo oficial)
+
+- Arquivo: `whatsapp-glifo-verde-64.png`, 64 × 64 px (2x do maior tamanho exibido, 32 px no botão flutuante; 24 a 28 px nos botões)
+- Fonte: WhatsApp Brand Resources no Meta Brand Resource Center, https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/ (whatsappbrand.com redireciona para lá), "Logo pack" `WhatsApp-Brand-Resource-Center.zip`
+- Original: `01_Glyph/01_Digital RGB/02_PNG/Digital_Glyph_Green_RGB_2026.png` (#25D366), 2880 × 2880 px; só redimensionado, sem mudar cor ou forma
+- Baixado em 30/11/2026
+- Termos: a caixa "Li e aceito as diretrizes aplicáveis e outros termos de uso" foi marcada em nome da AVAM com o aval do Celo (30/11/2026), que vale só para os termos de marca do WhatsApp e do Instagram nesse site. Nenhuma conta foi criada.
+- Uso: glifo com área de respiro em volta, sem contorno nem anel, sem substituir a palavra "WhatsApp" no texto.

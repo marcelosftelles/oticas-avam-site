@@ -18,9 +18,8 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
 {whatsappHref !== null && (floating ? (
   <nav class="contact-fab" aria-label="Atendimento">
     <a class="whatsapp-link floating" href={whatsappHref} data-testid="whatsapp-action">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d={icon} /><path d={handset} />
-      </svg>
+      {/* Glifo oficial do WhatsApp em verde (public/img/marcas/README.md). */}
+      <img class="wa-glyph" src="/img/marcas/whatsapp-glifo-verde-64.png" alt="" width="32" height="32" aria-hidden="true" />
       <span class="fab-label">{label}</span>
     </a>
   </nav>
@@ -33,41 +32,35 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
   </a>
 ) : (
   <a class="whatsapp-link" href={whatsappHref} data-testid={`whatsapp-${placement}`}>
+    <img class="wa-glyph" src="/img/marcas/whatsapp-glifo-verde-64.png" alt="" width="24" height="24" aria-hidden="true" />
     {label}
-    <span class="whatsapp-badge" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-        <path d={icon} /><path d={handset} />
-      </svg>
-    </span>
   </a>
 ))}
 
 <style>
-  /* CTA principal: mesma forma, altura e ritmo dos .home-button, com o selo do ícone à direita. */
+  /* Botão do WhatsApp escolhido pelo Celo (variação B): branco, glifo verde oficial e texto #111B21 (preto do pacote
+     de marca), sem borda nem anel. */
+  .whatsapp-link:not(.whatsapp-subtle) {
+    gap: 0.65rem;
+    border: 0;
+    background: #fff;
+    color: #111b21;
+  }
+  .whatsapp-link:not(.whatsapp-subtle):hover { background: #eefbf3; }
+  .wa-glyph { flex: none; display: block; inline-size: 1.5rem; block-size: 1.5rem; }
+  .floating .wa-glyph { inline-size: 2rem; block-size: 2rem; }
+
+  /* CTA principal: mesma altura e ritmo dos .home-button, com o glifo oficial antes do texto. */
   .whatsapp-link {
     display: inline-flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 1.25rem;
     min-block-size: 3.25rem;
-    padding: .5rem .6rem .5rem 1.4rem;
-    border: 2px solid transparent;
+    padding: .5rem 1.4rem .5rem 1.1rem;
     border-radius: 999px;
-    background: var(--color-whatsapp);
-    color: white;
     font-weight: 800;
     text-decoration: none;
   }
-  .whatsapp-badge {
-    display: grid;
-    place-items: center;
-    inline-size: 2rem;
-    block-size: 2rem;
-    border-radius: 50%;
-    background: white;
-    color: var(--color-whatsapp);
-  }
-  .whatsapp-link:hover { background: var(--color-whatsapp-hover); }
   .whatsapp-link:focus-visible { outline-color: white; box-shadow: 0 0 0 .35rem var(--color-ink); }
 
   /* Chamada secundária: texto sublinhado com ícone, na cor do texto da seção. */
@@ -99,7 +92,6 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
     block-size: var(--fab-size);
     min-block-size: 0;
     padding: 0;
-    border-color: white;
     box-shadow: var(--shadow-control);
   }
   .floating:focus-visible { box-shadow: 0 0 0 .45rem var(--color-ink), var(--shadow-control); }
@@ -121,8 +113,6 @@ const handset = "M8 7.2c-.9.3-1.2 1.2-.8 2.4 1.1 3.4 3.6 5.9 6.9 7 .9.3 2.3-.3 2
   .floating:focus-visible .fab-label { opacity: 1; transform: translate(0, -50%); }
   @media (prefers-reduced-motion: no-preference) {
     .whatsapp-link { transition: background-color var(--motion-fast); }
-    .whatsapp-badge { transition: transform 220ms ease-out; }
-    .whatsapp-link:not(.floating):is(:hover, :focus-visible) .whatsapp-badge { transform: scale(1.08); }
     .fab-label { transition: opacity var(--motion-fast), transform var(--motion-fast); }
   }
   /* Com o teclado dentro de um mapa, o botão sai de cena para não cobrir os controles do Google. */
