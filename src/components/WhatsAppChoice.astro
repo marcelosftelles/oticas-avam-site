@@ -31,11 +31,15 @@ const copy = home.whatsappChoice;
   const dialog = document.querySelector<HTMLDialogElement>("#whatsapp-choice");
   if (dialog && typeof dialog.showModal === "function") {
     let opener: HTMLElement | null = null;
+    let scrollY = 0;
     document.addEventListener("click", (event) => {
       const trigger = (event.target as Element).closest?.<HTMLElement>("[data-whatsapp-choice]");
       if (!trigger) return;
       event.preventDefault();
       opener = trigger;
+      // O fundo não rola com a escolha aberta (roda, PageDown, End); a posição fica guardada para o fechamento.
+      scrollY = window.scrollY;
+      document.documentElement.classList.add("is-choice-open");
       dialog.showModal();
     });
     dialog.addEventListener("click", (event) => {
@@ -53,6 +57,8 @@ const copy = home.whatsappChoice;
       items[next].focus();
     });
     dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("is-choice-open");
+      if (window.scrollY !== scrollY) window.scrollTo({ top: scrollY, behavior: "instant" });
       opener?.focus();
       opener = null;
     });
@@ -60,6 +66,12 @@ const copy = home.whatsappChoice;
 </script>
 
 <style>
+  /* Trava a rolagem do documento com a escolha aberta. A calha da barra fica sempre reservada, então esconder a barra
+     não desloca o layout. */
+  :global(html) { scrollbar-gutter: stable; }
+  :global(html.is-choice-open) { overflow: hidden; }
+  .choice { overscroll-behavior: contain; }
+
   .choice {
     inline-size: min(100% - 2rem, 30rem);
     max-block-size: min(100% - 2rem, 40rem);
