@@ -42,7 +42,7 @@
 }
 
 .home-lead {
-  max-inline-size: 38ch;
+  max-inline-size: 26em; /* 38ch da DM Sans em em: não muda com a fonte reserva */
   margin-block-start: 1.25rem;
   color: var(--lead, var(--color-muted));
   font-size: clamp(1.05rem, 1.3vw, 1.25rem);

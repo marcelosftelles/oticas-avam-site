@@ -3,7 +3,7 @@
   src: url("./fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 1000;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   src: url("./fonts/archivo-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* Fontes reserva com as métricas das fontes da marca: enquanto Archivo e DM Sans carregam, a Arial ocupa a mesma
