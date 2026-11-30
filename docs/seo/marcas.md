@@ -6,7 +6,7 @@ Fonte da lista: `materiais/informacoes-da-otica.txt` (Celo, 30/11/2026), decisõ
 
 **Método:** abri o site oficial de cada marca e li o título e o texto da página (navegador e requisição HTTP, 30/11/2026). Atualizado no mesmo dia, depois do pedido do Orquestrador de confirmar as marcas PENDENTE. `CONFIRMADO` = site oficial lido com o nome da marca. `PENDENTE` = nada oficial lido; o nome fica como o Celo escreveu (só a capitalização foi ajustada). Nenhum fabricante foi inventado. Os sites que bloquearam a leitura ficaram `PENDENTE`.
 
-## Armações (17 de 24 confirmadas)
+## Armações (19 de 24 confirmadas)
 
 | Nome no site | Escrito pelo Celo | Site oficial | Situação |
 |---|---|---|---|
@@ -15,14 +15,14 @@ Fonte da lista: `materiais/informacoes-da-otica.txt` (Celo, 30/11/2026), decisõ
 | Armani | Armani | armani.com | CONFIRMADO |
 | Polo Ralph Lauren | Polo | ralphlauren.global/br/en | CONFIRMADO. O Celo escreveu "Polo". |
 | Nike | Nike | nike.com | CONFIRMADO. A página é da marca Nike; a linha de óculos não foi lida. |
-| Náutica | Náutica | não achado | PENDENTE. nautica.com bloqueou a leitura em 30/11/2026. nautica.com.br é de conteúdo náutico, outra empresa. A grafia da marca pode ser "Nautica", sem acento; não confirmada. |
+| Nautica | Náutica | marchon.com/brands/nautica.html | CONFIRMADO. O Celo escreveu "Náutica"; a grafia da marca não tem acento. nautica.com bloqueou a leitura e nautica.com.br é de conteúdo náutico, outra empresa. Fonte: site da fabricante, não da marca. |
 | Versace | Versace | versace.com/br/pt | CONFIRMADO |
 | Converse | Converse | converse.com | CONFIRMADO |
 | Michael Kors | Michael Kors | michaelkors.com.br | CONFIRMADO. O Celo escreveu "Michael kors"; só a capitalização muda. |
 | Grazi | Grazi | não achado | PENDENTE. Busca em 30/11/2026 não achou site oficial da marca; fontes secundárias indicam licença da Luxottica, sem link oficial. |
-| Bulget | Bulget | não achado | PENDENTE. Sem site oficial achado em 30/11/2026. bulget.com é um comparador de preços turco, outra empresa. |
+| Bulget | Bulget | goeyeweargroup.com/bulget | CONFIRMADO. Fonte: site do parceiro GO Eyewear Group, não da marca. bulget.com é um comparador de preços turco, outra empresa. |
 | Ana Hickmann | Ana Hickmann | goeyeweargroup.com/ana-hickmann | CONFIRMADO. anahickmann.com é uma página estacionada; não há site próprio da marca. A fonte é o site do parceiro, não da marca. |
-| Marchon | Marchon | marchon.com | CONFIRMADO. O Celo mandou mostrar (30/11/2026): aparece como as outras marcas. É fabricante e distribuidora de armações |
+| Marchon | Marchon | marchon.com | CONFIRMADO. Mostrar na lista de armações como as outras marcas (resposta do Celo em 30/11/2026). Marchon é fabricante e distribuidora de armações. |
 | DKNY | DKNY | dkny.com | CONFIRMADO |
 | Calvin Klein | Calvin Klein | calvinklein.com.br | CONFIRMADO |
 | Lacoste | Lacoste | lacoste.com/br | CONFIRMADO |
@@ -52,6 +52,6 @@ Fonte da lista: `materiais/informacoes-da-otica.txt` (Celo, 30/11/2026), decisõ
 
 ## Observações
 
-- Seguem PENDENTE as marcas sem site oficial achado: Náutica, Grazi, Bulget, Tecnol, Platini, Tiffy, Bott, Espace Plus, Gold, Advance e Star (podem ser linhas de produto ou fornecedor). Mantêm o nome do Celo.
+- Seguem PENDENTE as marcas sem site oficial achado: Grazi, Tecnol, Platini, Tiffy, Bott, Espace Plus, Gold, Advance e Star (podem ser linhas de produto ou fornecedor). Mantêm o nome do Celo.
 - Marchon: o Celo respondeu "Mostrar Marchon" (30/11/2026); fica na lista como as outras marcas.
 - A frase de "Marcas que trabalhamos" em `src/content/home.ts` segue com as 6 marcas anteriores, todas ainda válidas. Trocar pela lista completa depende da seção de marcas do Frontend.
