@@ -13,6 +13,15 @@ Logos oficiais das marcas confirmadas em `src/data/empresa.json` (`brands.confir
 
 Baixados em 29/11/2026. Não há kit de imprensa público com termos de uso para todas as marcas; a autorização formal fica com o Celo.
 
+## WhatsApp (glifo oficial)
+
+- Arquivo: `whatsapp-glifo-verde-64.png`, 64 × 64 px (2x do maior tamanho exibido, 32 px no botão flutuante; 24 a 28 px nos botões)
+- Fonte: WhatsApp Brand Resources no Meta Brand Resource Center, https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/ (whatsappbrand.com redireciona para lá), "Logo pack" `WhatsApp-Brand-Resource-Center.zip`
+- Original: `01_Glyph/01_Digital RGB/02_PNG/Digital_Glyph_Green_RGB_2026.png` (#25D366), 2880 × 2880 px; só redimensionado, sem mudar cor ou forma
+- Baixado em 30/11/2026
+- Termos: a caixa "Li e aceito as diretrizes aplicáveis e outros termos de uso" foi marcada em nome da AVAM com o aval do Celo (30/11/2026), que vale só para os termos de marca do WhatsApp e do Instagram nesse site. Nenhuma conta foi criada.
+- Uso: glifo com área de respiro em volta, sem contorno nem anel, sem substituir a palavra "WhatsApp" no texto.
+
 ## Vitrine de marcas (30/11/2026)
 
 Logos das marcas CONFIRMADAS em `src/data/marcas.json`, baixados em 30/11/2026 de sites oficiais das marcas ou dos fabricantes licenciados de óculos. Só foram aparadas as margens (nos arquivos sobre preto, a margem preta) e reduzida a largura para até 480 px (WebP); cor e forma originais. Marca PENDENTE ou sem logo oficial encontrado aparece só com o nome.
