@@ -16,11 +16,12 @@ import { company } from "../data";
 import "../styles/home.css";
 
 // Chamadas de campanha sem preço, prazo, percentual ou condição: só descrevem a categoria.
-// Textos de apoio de cada pôster vêm de src/content/home.ts.
+// Textos de apoio de cada pôster vêm de src/content/home.ts. "illustrative" marca as fotos que ainda não são da AVAM
+// (sem foto real de óculos de sol nem de lentes nas fontes autorizadas): só elas levam o selo "Imagem ilustrativa".
 const posters = [
-  { src: "/img/armacoes.webp", width: 800, height: 600, alt: "Duas armações de grau sem marca sobre uma pedra clara" },
-  { src: "/img/sol-vermelho.webp", width: 800, height: 600, alt: "Óculos escuros de acetato preto sobre fundo vermelho" },
-  { src: "/img/lentes.webp", width: 800, height: 600, alt: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa" },
+  { src: "/img/armacao-vogue.webp", width: 800, height: 600, alt: home.photos.servicesFrames, illustrative: false },
+  { src: "/img/sol-vermelho.webp", width: 800, height: 600, alt: home.photos.servicesSun, illustrative: true },
+  { src: "/img/lentes.webp", width: 800, height: 600, alt: home.photos.servicesLenses, illustrative: true },
 ];
 
 // O título do SEO vira 3 linhas equilibradas no build (a mais longa a menor possível). Com as linhas fixas, a troca da
@@ -87,12 +88,12 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         </button>
         <span class="hero-frame" aria-hidden="true"></span>
         <picture class="campaign-media">
-          <source media="(max-width: 639px)" srcset="/img/campanha-grau-480.webp" />
+          <source media="(max-width: 639px)" srcset="/img/loja-interior-mural-480.webp" />
           <Image
-            src="/img/campanha-grau.webp"
+            src="/img/loja-interior-mural.webp"
             width={896}
             height={1120}
-            alt="Retrato ilustrativo de mulher com óculos de grau em acetato vinho"
+            alt={home.photos.hero}
             fetchpriority="high"
             loading="eager"
           />
@@ -142,8 +143,8 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         {home.services.items.map(({ heading, body }, index) => (
           <article class="poster">
             <div class="poster-image parallax">
-              <Image {...posters[index]} class="poster-img" loading="lazy" />
-              <span class="image-disclosure">Imagem ilustrativa</span>
+              <Image src={posters[index].src} width={posters[index].width} height={posters[index].height} alt={posters[index].alt} class="poster-img" loading="lazy" />
+              {posters[index].illustrative && <span class="image-disclosure">Imagem ilustrativa</span>}
             </div>
             <div class="poster-band">
               <h3>{heading}</h3>
@@ -216,13 +217,12 @@ const hasFacade = existsSync(`public${facadeSrc}`);
       <div class="about-stage">
         <div class="photo-frame about-photo parallax">
           <Image
-            src="/img/otica-ilustrativa.webp"
+            src="/img/loja-interior-balcao.webp"
             width={1120}
-            height={630}
-            alt="Ambiente fictício de ótica, com armações expostas em prateleiras de madeira"
+            height={840}
+            alt={home.photos.about}
             loading="lazy"
           />
-          <span class="image-disclosure">Imagem ilustrativa</span>
         </div>
       </div>
     </div>
@@ -235,7 +235,7 @@ const hasFacade = existsSync(`public${facadeSrc}`);
     <div class="site-container wrap faq">
       <div>
         <h2 id="faq-title">{home.faq.heading}</h2>
-        <img class="faq-photo" src="/img/campanha-sol.webp" width="600" height="750" alt="Retrato ilustrativo de homem com óculos escuros" loading="lazy" />
+        <img class="faq-photo" src="/img/vitrine-armacoes.webp" width="600" height="750" alt={home.photos.faq} loading="lazy" />
       </div>
       <div>
         {faqItems.map(({ question, answer }) => (
@@ -266,10 +266,10 @@ const hasFacade = existsSync(`public${facadeSrc}`);
       </div>
       <div class="photo-frame contact-photo parallax">
         <Image
-          src="/img/prova-de-armacao.webp"
+          src="/img/loja-interior-vitrines.webp"
           width={800}
           height={640}
-          alt="Retrato ilustrativo de mulher experimentando uma armação diante de um espelho"
+          alt={home.photos.contact}
           loading="lazy"
         />
       </div>
