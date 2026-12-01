@@ -55,7 +55,7 @@ export const home = {
     heading: "O que os clientes dizem no Google",
     allAction: "Ver todas as avaliações no Google",
     newTab: "(abre em nova aba)",
-    sourcePrefix: "Avaliações do Google · datas relativas à consulta de",
+    sourcePrefix: "Avaliações do Google · consulta em",
     scoreLabel: "Nota no Google",
     countLabel: "avaliações",
     listingPrefix: "na ficha da",

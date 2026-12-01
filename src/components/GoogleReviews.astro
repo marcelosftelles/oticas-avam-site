@@ -14,8 +14,6 @@ const mainListing = [...listings].sort((a, b) => b.ratingCount - a.ratingCount)[
 const reviews = reviewData.reviews.filter(({ storeId }) => activeIds.has(storeId));
 
 const formatDate = (iso: string) => iso.split("-").reverse().join("/");
-// "2 anos atrás" → "há 2 anos": mesma informação do Google, na ordem do português do site.
-const relative = (original: string) => `há ${original.replace(/\s*atrás$/, "")}`;
 const initials = (name: string) => {
   const parts = name.trim().split(/\s+/);
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
@@ -47,7 +45,8 @@ const initials = (name: string) => {
           </aside>
         )}
         <ul class="review-list" role="list" data-testid="review-list">
-        {reviews.map(({ author, rating, text, dateOriginal }, index) => (
+        {/* A data relativa de cada avaliação ("há 2 anos") segue em avaliacoes.json, mas não aparece (pedido do Celo). */}
+        {reviews.map(({ author, rating, text }, index) => (
           <li class="review-card">
             <article aria-label={`Avaliação de ${author}`}>
               <header>
@@ -57,7 +56,6 @@ const initials = (name: string) => {
                   <p class="meta">
                     <span class="stars" aria-hidden="true">{"★".repeat(rating)}{"☆".repeat(5 - rating)}</span>
                     <span class="sr-only">Nota {rating} de 5.</span>
-                    <span>{relative(dateOriginal)}</span>
                   </p>
                 </div>
               </header>
