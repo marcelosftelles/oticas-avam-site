@@ -26,6 +26,8 @@ const logos: Record<string, ShowcaseLogo> = {
   "Calvin Klein": { src: "/img/marcas/calvin-klein.webp", width: 480, height: 75, tone: "black" },
   Lacoste: { src: "/img/marcas/lacoste.webp", width: 480, height: 85, tone: "black" },
   "Emporio Armani": { src: "/img/marcas/emporio-armani.webp", width: 480, height: 45, tone: "light" },
+  "Armani Exchange": { src: "/img/marcas/armani-exchange.webp", width: 480, height: 95, tone: "light" },
+  Haytek: { src: "/img/marcas/haytek.webp", width: 480, height: 132, tone: "dark" },
   Oakley: { src: "/img/marcas/oakley.webp", width: 480, height: 175, tone: "light" },
   Speedo: { src: "/img/marcas/speedo.webp", width: 480, height: 92, tone: "light" },
   Kipling: { src: "/img/marcas/kipling.webp", width: 115, height: 40, tone: "light" },

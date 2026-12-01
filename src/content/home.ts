@@ -41,6 +41,10 @@ export const home = {
   },
   // Rótulos da seção de avaliações do Google (cartão da nota); a revisar pelo SEO.
   reviews: {
+    heading: "O que os clientes dizem no Google",
+    allAction: "Ver todas as avaliações no Google",
+    newTab: "(abre em nova aba)",
+    sourcePrefix: "Avaliações do Google · datas relativas à consulta de",
     scoreLabel: "Nota no Google",
     countLabel: "avaliações",
     listingPrefix: "na ficha da",
