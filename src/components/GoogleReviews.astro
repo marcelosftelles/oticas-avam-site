@@ -1,5 +1,6 @@
 ---
 import reviewData from "../data/avaliacoes.json";
+import { home } from "../content/home";
 import { stores } from "../data";
 
 // Avaliações reais coletadas pelo SEO (src/data/avaliacoes.json): texto exato, sem edição, com o "…" do Google.
@@ -25,20 +26,27 @@ const initials = (name: string) => {
 {reviews.length > 0 && mainListing && (
   <section class="reviews home-section" id="avaliacoes" aria-labelledby="reviews-title" data-testid="reviews">
     <div class="site-container wrap">
-      <div class="reviews-head">
-        <h2 id="reviews-title">O que os clientes dizem no Google</h2>
-        {average !== null && (
-          <p class="reviews-summary" data-testid="reviews-summary">
-            <strong>{average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
-            <span class="stars" aria-hidden="true">★★★★★</span>
-            <span>
-              de 5 · {total} avaliações na ficha da {mainListing.listingAddress.split(" - ")[0]} · consulta em {formatDate(mainListing.consultedAt)}
-            </span>
-          </p>
-        )}
-      </div>
+      <h2 id="reviews-title">O que os clientes dizem no Google</h2>
 
-      <ul class="review-list" data-testid="review-list">
+      {/* Nota + grade: o cartão da nota abre a grade, e com os 5 depoimentos fecha 3×2, 2×3 ou 1 coluna sem buraco. */}
+      <div class="reviews-grid">
+        {average !== null && (
+          <aside class="score-card" aria-label={home.reviews.scoreLabel} data-testid="reviews-summary">
+            <p class="score-number">
+              {average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+              <span class="sr-only"> de 5</span>
+            </p>
+            <p class="score-stars" aria-hidden="true">★★★★★</p>
+            <p class="score-count">
+              <strong>{total} {home.reviews.countLabel}</strong> {home.reviews.listingPrefix} {mainListing.listingAddress.split(" - ")[0]}
+            </p>
+            <p class="score-date">{home.reviews.consultedPrefix} {formatDate(mainListing.consultedAt)}</p>
+            <a class="score-link" href={mainListing.profileUrl} target="_blank" rel="noopener noreferrer" data-testid="reviews-all">
+              Ver todas as avaliações no Google <span class="sr-only">(abre em nova aba)</span> <span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        )}
+        <ul class="review-list" role="list" data-testid="review-list">
         {reviews.map(({ author, rating, text, dateOriginal }, index) => (
           <li class="review-card">
             <article aria-label={`Avaliação de ${author}`}>
@@ -57,17 +65,13 @@ const initials = (name: string) => {
             </article>
           </li>
         ))}
-      </ul>
-
-      <div class="reviews-foot">
-        <p class="source">
-          <span class="g-badge" aria-hidden="true">★</span>
-          Avaliações do Google · datas relativas à consulta de {formatDate(reviewData.collectedAt)}
-        </p>
-        <a class="profile-link reviews-all" href={mainListing.profileUrl} target="_blank" rel="noopener noreferrer" data-testid="reviews-all">
-          Ver todas as avaliações no Google <span class="sr-only">(abre em nova aba)</span> <span aria-hidden="true">↗</span>
-        </a>
+        </ul>
       </div>
+
+      <p class="source">
+        <span class="g-badge" aria-hidden="true">★</span>
+        Avaliações do Google · datas relativas à consulta de {formatDate(reviewData.collectedAt)}
+      </p>
     </div>
   </section>
 )}
@@ -75,37 +79,52 @@ const initials = (name: string) => {
 <style>
   .reviews { background: var(--color-cream, #fff8f6); color: var(--color-ink); }
 
-  .reviews-head {
+  .reviews-grid {
     display: grid;
-    gap: 1rem 2rem;
-    align-items: end;
-  }
-
-  .reviews-summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.6rem;
-    color: var(--color-muted);
-  }
-
-  .reviews-summary strong {
-    font: 900 clamp(2.5rem, 5vw, 3.5rem) / 1 var(--font-editorial);
-    color: var(--color-ink);
-  }
-
-  .stars { color: var(--color-brand-hover); letter-spacing: 0.08em; }
-
-  /* Colunas com quebra natural: cartões de alturas diferentes sem espaço vazio e sem rolagem interna. */
-  .review-list {
-    columns: 1;
-    column-gap: 1.5rem;
+    gap: 1.25rem;
     margin-block-start: 2rem;
   }
 
+  /* A lista some do layout (role="list" mantém a semântica): os cartões entram direto na grade, ao lado da nota. */
+  .review-list { display: contents; }
+
+  .score-card {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.75rem;
+    border-radius: var(--radius-panel);
+    background: var(--color-brand-hover);
+    color: var(--color-paper);
+  }
+
+  .score-number { font: 900 clamp(4rem, 8vw, 6rem) / 0.9 var(--font-editorial); }
+  .score-stars { font-size: 1.5rem; letter-spacing: 0.12em; }
+  .score-count { margin-block-start: 0.5rem; font-size: 1.05rem; }
+  .score-count strong { font-weight: 800; }
+  .score-date { font-size: var(--text-small); }
+
+  .score-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-self: start;
+    min-block-size: var(--touch-target);
+    margin-block-start: 1rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .score-link:hover { background: var(--color-cream, #fff8f6); }
+  .score-link:focus-visible { outline-color: var(--color-paper); box-shadow: 0 0 0 0.35rem var(--color-ink); }
+
+  .stars { color: var(--color-brand-hover); letter-spacing: 0.08em; }
+
   .review-card {
-    break-inside: avoid;
-    margin-block-end: 1.5rem;
     padding: 1.25rem 1.35rem;
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-panel);
@@ -147,16 +166,9 @@ const initials = (name: string) => {
 
   .text { white-space: pre-line; }
 
-  .reviews-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-  }
-
   .source {
-    display: inline-flex;
+    display: flex;
+    margin-block-start: 1.5rem;
     align-items: center;
     gap: 0.5rem;
     color: var(--color-muted);
@@ -174,15 +186,15 @@ const initials = (name: string) => {
     font-size: 0.8rem;
   }
 
-  .reviews-all { margin-block-start: 0; }
-
+  /* Mesma altura dentro de cada linha. A partir de 672 px o texto dos cartões guarda distância da borda direita,
+     onde passa o botão flutuante do WhatsApp (que fica fixo no canto da tela). */
   @media (min-width: 42rem) {
-    .reviews-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .review-list { columns: 2; }
+    .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .review-card { padding-inline-end: 2.75rem; }
   }
 
   @media (min-width: 64rem) {
-    .review-list { columns: 3; }
+    .reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   @media (prefers-reduced-motion: no-preference) {

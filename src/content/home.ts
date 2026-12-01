@@ -50,6 +50,13 @@ export const home = {
     lensesLabel: "Lentes",
     showcasePause: "Pausar a vitrine de marcas",
   },
+  // Rótulos da seção de avaliações do Google (cartão da nota); a revisar pelo SEO.
+  reviews: {
+    scoreLabel: "Nota no Google",
+    countLabel: "avaliações",
+    listingPrefix: "na ficha da",
+    consultedPrefix: "consulta em",
+  },
   stores: {
     heading: "Nossas lojas na Boa Vista, Recife",
     body: "Escolha uma unidade para abrir o trajeto no Google Maps.",
