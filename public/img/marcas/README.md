@@ -45,5 +45,7 @@ Logos das marcas CONFIRMADAS em `src/data/marcas.json`, baixados em 30/11/2026 d
 | `speedo.webp` | Speedo | https://www.speedo.com.br/logo.svg (logo do cabeçalho do site oficial da Speedo no Brasil) |
 | `nautica.webp` | Nautica | https://www.marchon.com/dam/jcr:b28123bd-5613-4bd6-99e5-2c68ec3ec9ea/nautica.svg (Marchon, https://www.marchon.com/brands/nautica.html; baixado em 30/11/2026, depois da confirmação no #95) |
 | `bulget.webp` | Bulget | https://goeyeweargroup.com/wp-content/uploads/2021/08/BG_200.png (GO Eyewear Group, https://goeyeweargroup.com/bulget/; baixado em 30/11/2026, depois da confirmação no #95) |
+| `armani-exchange.webp` | Armani Exchange | https://media.essilorluxottica.com/cms/caas/v1/media/104904/data/7c4b635826cc8636ab2526fde59b40c7/ax-logo-digital-b.png (EssilorLuxottica, https://www.essilorluxottica.com/en/brands/eyewear/; baixado em 01/12/2026, depois da confirmação no #99) |
+| `haytek.webp` | Haytek | https://www.haytek.com.br/images/logo_footer.png (logo do rodapé do site oficial; branco, usado sobre fundo escuro; baixado em 01/12/2026) |
 
-Sem logo, só com o nome: Armani (o nome cobre Giorgio Armani e Armani Exchange; falta saber qual), Hoyalux (linha de lentes da Hoya; o logo da Hoya não substitui o da linha), Haytek (o site oficial não traz logo em arquivo) e as marcas PENDENTE.
+Sem logo, só com o nome: Hoyalux (linha de lentes da Hoya; não há arquivo do logo da linha nas páginas da Hoya, e o logo da Hoya não substitui o da linha) e as marcas PENDENTE.

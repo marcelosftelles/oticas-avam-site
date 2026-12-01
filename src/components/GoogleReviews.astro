@@ -26,7 +26,7 @@ const initials = (name: string) => {
 {reviews.length > 0 && mainListing && (
   <section class="reviews home-section" id="avaliacoes" aria-labelledby="reviews-title" data-testid="reviews">
     <div class="site-container wrap">
-      <h2 id="reviews-title">O que os clientes dizem no Google</h2>
+      <h2 id="reviews-title">{home.reviews.heading}</h2>
 
       {/* Nota + grade: o cartão da nota abre a grade, e com os 5 depoimentos fecha 3×2, 2×3 ou 1 coluna sem buraco. */}
       <div class="reviews-grid">
@@ -42,7 +42,7 @@ const initials = (name: string) => {
             </p>
             <p class="score-date">{home.reviews.consultedPrefix} {formatDate(mainListing.consultedAt)}</p>
             <a class="score-link" href={mainListing.profileUrl} target="_blank" rel="noopener noreferrer" data-testid="reviews-all">
-              Ver todas as avaliações no Google <span class="sr-only">(abre em nova aba)</span> <span aria-hidden="true">↗</span>
+              {home.reviews.allAction} <span class="sr-only">{home.reviews.newTab}</span> <span aria-hidden="true">↗</span>
             </a>
           </aside>
         )}
@@ -70,7 +70,7 @@ const initials = (name: string) => {
 
       <p class="source">
         <span class="g-badge" aria-hidden="true">★</span>
-        Avaliações do Google · datas relativas à consulta de {formatDate(reviewData.collectedAt)}
+        {home.reviews.sourcePrefix} {formatDate(reviewData.collectedAt)}
       </p>
     </div>
   </section>
