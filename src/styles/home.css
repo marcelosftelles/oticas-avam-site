@@ -779,12 +779,39 @@
 
 /* Contato usa o vermelho mais claro (#e00000, 5,04:1 com branco): os padrões aqui são escuros, para nenhum ponto do fundo
    ficar mais claro que a cor base (padrões claros somados chegavam a 4,26:1 no WebKit com DPR 2). */
+/* Textura "lente em close" (escolhida pelo Celo): degradê diagonal do vermelho, uma lente grande atrás da foto e um
+   riscado diagonal fino, tudo parado. As camadas são de tinta translúcida (#170506), então só escurecem o vermelho e
+   o pior ponto atrás do texto continua sendo a própria cor base. */
 .contact-section {
-  background:
-    radial-gradient(120% 95% at 50% 40%, transparent 58%, #1705063d 100%),
-    var(--padrao-aneis-escuro) no-repeat right -14% bottom -40% / min(85vw, 760px) auto,
-    var(--padrao-armacao-escuro) center / 240px 160px,
-    var(--color-brand);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand) 40%, var(--color-brand-hover) 100%);
+}
+
+.contact-section > .site-container { position: relative; z-index: 1; }
+
+.contact-section::before,
+.contact-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-section::before {
+  inset-block: -35% auto;
+  inset-inline-end: -18%;
+  inline-size: min(120vw, 1300px);
+  aspect-ratio: 1;
+  background-color: var(--color-ink);
+  -webkit-mask: var(--tx-lente) center / contain no-repeat;
+  mask: var(--tx-lente) center / contain no-repeat;
+  opacity: 0.28;
+}
+
+.contact-section::after {
+  inset: 0;
+  background: repeating-linear-gradient(115deg, transparent 0 22px, #17050614 22px 23px);
 }
 
 /* Vinheta nas fotos do hero: escurece as bordas e funde a foto com o vermelho. */
@@ -797,6 +824,7 @@
 
 @media print {
   .campaign, .services, .visit, .brand-section, .about-section, .faq-section, .contact-section { background-image: none; }
+  .contact-section::before, .contact-section::after { display: none; }
 }
 
 /* ---------- hero que se monta: placa da marca, cartões e marcas chegando em camadas ---------- */
