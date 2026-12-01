@@ -757,12 +757,34 @@
     var(--color-ink);
 }
 
+/* Textura "armações em linha fina" (escolhida pelo Celo): a trama de armações do hero, parada, em tinta translúcida,
+   com vinheta nas bordas. Só escurece o vermelho, então título, texto e cartões com nome ficam mais legíveis. */
 .brand-section {
-  background:
-    radial-gradient(120% 95% at 50% 45%, transparent 58%, #1705063d 100%),
-    var(--padrao-aneis-claro) no-repeat left -18% top -40% / min(80vw, 700px) auto,
-    var(--padrao-armacao-claro) center / 240px 160px,
-    var(--color-brand-hover);
+  position: relative;
+  isolation: isolate;
+  background: var(--color-brand-hover);
+}
+
+.brand-section > .site-container { position: relative; z-index: 1; }
+
+.brand-section::before,
+.brand-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.brand-section::before {
+  background-color: var(--color-ink);
+  -webkit-mask: var(--tx-armacao) 0 0 / 260px 180px;
+  mask: var(--tx-armacao) 0 0 / 260px 180px;
+  opacity: 0.22;
+}
+
+.brand-section::after {
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, #17050652 100%);
 }
 
 .about-section {
@@ -824,7 +846,8 @@
 
 @media print {
   .campaign, .services, .visit, .brand-section, .about-section, .faq-section, .contact-section { background-image: none; }
-  .contact-section::before, .contact-section::after { display: none; }
+  .contact-section::before, .contact-section::after,
+  .brand-section::before, .brand-section::after { display: none; }
 }
 
 /* ---------- hero que se monta: placa da marca, cartões e marcas chegando em camadas ---------- */
