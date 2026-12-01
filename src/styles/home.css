@@ -893,6 +893,17 @@
 
 .hero-facade img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
+/* Até 1023 px o palco da foto é uma faixa larga e baixa, abaixo do texto: o cartão da fachada não cabe nela sem
+   subir sobre as chamadas do hero. Ele só aparece no layout de duas colunas. */
+@media (max-width: 63.99rem) {
+  .hero-facade { display: none; }
+}
+
+/* No desktop o cartão fica logo abaixo do selo de lojas, longe do cartão de marcas (sem sobreposição). */
+@media (min-width: 64rem) {
+  .hero-facade { inset-block: 7.25rem auto; inline-size: 32%; }
+}
+
 @media (max-width: 41.99rem) {
   /* No celular a foto preenche o palco inteiro, para os cartões ficarem dentro dela. */
   .campaign-media { inline-size: 100%; block-size: 100%; aspect-ratio: auto; }

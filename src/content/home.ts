@@ -14,11 +14,11 @@ export const home = {
   // na ficha do Google Maps da Av. Manoel Borba, 33 (origem em public/img/README.md).
   photos: {
     hero: "Interior de uma loja da Óticas AVAM, com mesa de atendimento e painel de campanha de óculos de sol",
-    servicesFrames: "Armação de grau Vogue sobre o estojo, no balcão de uma loja da Óticas AVAM",
+    servicesFrames: "Armação de grau transparente Vogue Eyewear em frente ao estojo, no balcão de uma loja da Óticas AVAM",
     servicesSun: "Óculos escuros de acetato preto sobre fundo vermelho",
     servicesLenses: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa",
     about: "Interior de uma loja da Óticas AVAM, com mesa de atendimento e vitrines de armações",
-    faq: "Vitrine de vidro com armações de grau em uma loja da Óticas AVAM",
+    faq: "Vitrine de vidro com armações de grau e de sol em uma loja da Óticas AVAM",
     contact: "Vitrines de armações e painéis de campanha em uma loja da Óticas AVAM",
   },
   about: {
