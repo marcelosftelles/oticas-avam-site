@@ -48,4 +48,15 @@ Logos das marcas CONFIRMADAS em `src/data/marcas.json`, baixados em 30/11/2026 d
 | `armani-exchange.webp` | Armani Exchange | https://media.essilorluxottica.com/cms/caas/v1/media/104904/data/7c4b635826cc8636ab2526fde59b40c7/ax-logo-digital-b.png (EssilorLuxottica, https://www.essilorluxottica.com/en/brands/eyewear/; baixado em 01/12/2026, depois da confirmação no #99) |
 | `haytek.webp` | Haytek | https://www.haytek.com.br/images/logo_footer.png (logo do rodapé do site oficial; branco, usado sobre fundo escuro; baixado em 01/12/2026) |
 
-Sem logo, só com o nome: Hoyalux (linha de lentes da Hoya; não há arquivo do logo da linha nas páginas da Hoya, e o logo da Hoya não substitui o da linha) e as marcas PENDENTE.
+Sem logo, só com o nome: Gold e as marcas PENDENTE.
+
+## Logos de lentes enviados pelo Celo (04/12/2026)
+
+Arquivos enviados pelo Celo (`avam-previas/fotos-celo/logo-*.png`). Só margens cortadas e fundo tratado; cor e forma do logo não mudaram. Nomes conforme `src/data/marcas.json` (#108).
+
+| Arquivo | Marca | Tratamento |
+| --- | --- | --- |
+| `espace-plus-digital.webp` | Espace Plus Digital | margem branca cortada; cartão claro |
+| `advance-vision.webp` | Advance Vision | fundo claro em degradê levado a branco puro (só pixels quase brancos e sem cor), margem cortada; cartão claro |
+| `star-lens.webp` | Star Lens | marca isolada da foto escura de fundo (transparência pelo brilho de cada pixel), recortada; cartão escuro |
+| `hoya.svg` | Hoya | o SVG oficial que já estava no site (mesmo desenho do arquivo enviado pelo Celo, em vetor); cartão escuro |

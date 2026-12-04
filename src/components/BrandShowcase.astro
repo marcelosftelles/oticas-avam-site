@@ -10,6 +10,23 @@ const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses
     <span aria-hidden="true"></span>
   </button>
   {showcaseGroups.map(({ id, tiles }, index) => (
+    <>
+    {/* Mulher apontando (imagem enviada pelo Celo), entre as duas faixas: no celular e no tablet fica ali, com a mão
+        logo acima da faixa de Lentes; no desktop o CSS a leva para a direita da vitrine (home.css). Fora da primeira dobra. */}
+    {index === 1 && (
+      <img
+        class="brand-pointer"
+        src="/img/mulher-apontando-560.webp"
+        srcset="/img/mulher-apontando-560.webp 609w, /img/mulher-apontando.webp 979w"
+        sizes="(min-width: 64rem) 42vw, 15rem"
+        width="979"
+        height="900"
+        alt={home.brands.pointerAlt}
+        loading="lazy"
+        decoding="async"
+        data-testid="brand-pointer"
+      />
+    )}
     <div class="showcase-group">
       <h3 id={`brands-${id}`}>{labels[id]}</h3>
       {/* A faixa corre com duas cópias da lista; a segunda é só visual e fica fora da árvore de acessibilidade. */}
@@ -31,6 +48,7 @@ const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses
         </div>
       </div>
     </div>
+    </>
   ))}
 </div>
 

@@ -767,6 +767,49 @@
 
 .brand-section > .site-container { position: relative; z-index: 1; }
 
+/* Mulher apontando para a vitrine. A imagem fica entre as duas faixas (BrandShowcase.astro); proporção 979:900.
+   Celular e tablet: menor, à direita, entre Armações e Lentes, cortada na cintura, com a mão aberta logo acima da faixa
+   de Lentes. Desktop: em pé na base da seção, à direita das faixas, cortada na cintura pela borda de baixo; a coluna
+   das faixas reserva a largura do corpo dela e ganha espaço embaixo para a mão aberta. Em nenhum caso ela cobre
+   cartões, título, texto ou o botão de pausa. */
+.brand-pointer {
+  display: block;
+  justify-self: end;
+  inline-size: clamp(12rem, 34vw, 16rem);
+  block-size: auto;
+  aspect-ratio: 979 / 740;
+  object-fit: cover;
+  object-position: top;
+  margin-block: -0.5rem -1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .brand-layout {
+    --pointer-h: clamp(30rem, 44vw, 40rem);
+    --pointer-w: calc(var(--pointer-h) * 979 / 900);
+  }
+  /* 0.66 da largura: do dedo indicador até a borda direita do corpo. */
+  .brand-main { padding-inline-end: calc(var(--pointer-w) * 0.66); }
+  /* A mão aberta fica a 0.24–0.34 da altura, contando de baixo (folga até 0.38): a faixa de lentes termina acima dela. */
+  .brand-main .showcase { margin-block-end: max(0px, calc(var(--pointer-h) * 0.38 - var(--section-space))); }
+  /* Posição a partir da vitrine (o pai posicionado): base na borda de baixo da seção, borda direita meio respiro além da coluna. */
+  .brand-pointer {
+    position: absolute;
+    inset-block-end: calc(-1 * max(var(--section-space), var(--pointer-h) * 0.38));
+    inset-inline-end: calc(-1 * (var(--pointer-w) * 0.66 + 0.5 * var(--gutter)));
+    inline-size: var(--pointer-w);
+    aspect-ratio: auto;
+    margin: 0;
+  }
+}
+
+/* Entrada: ela desliza da direita quando a vitrine aparece na tela (o script da vitrine já marca data-offscreen).
+   Só transform e opacidade; com movimento reduzido fica parada. */
+@keyframes pointer-in { from { opacity: 0; transform: translateX(3rem); } }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-section:has(.showcase:not([data-offscreen])) .brand-pointer { animation: pointer-in 700ms cubic-bezier(.2, .8, .2, 1) both; }
+}
+
 .brand-section::before,
 .brand-section::after {
   content: "";

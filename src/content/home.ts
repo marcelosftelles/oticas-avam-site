@@ -48,6 +48,8 @@ export const home = {
     // Rótulos e controle da vitrine (antes fixos em BrandShowcase.astro); a revisar pelo SEO.
     framesLabel: "Armações",
     lensesLabel: "Lentes",
+    // Mulher apontando para a vitrine (ilustração enviada pelo Celo). Vazio = decorativa; o SEO define se vira descritivo.
+    pointerAlt: "",
     showcasePause: "Pausar a vitrine de marcas",
   },
   // Rótulos da seção de avaliações do Google (cartão da nota); a revisar pelo SEO.

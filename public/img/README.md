@@ -22,3 +22,7 @@ Não usadas: R. Dom Bosco, 859 — as 2 fotos da ficha (mai. de 2024) foram publ
 - `sol-vermelho.webp` (Serviços: Óculos de sol) e `lentes.webp` (Serviços: Lentes): não há foto real de óculos de sol nem de lentes nas fontes autorizadas. Seguem com o selo "Imagem ilustrativa".
 - `instagram-grade-*.webp`: print do perfil @oticasavam usado como fundo da seção Instagram (#47).
 - `arcadas-ilustrativas.webp` e `detalhe-armacao.webp`: hoje não são usadas na página.
+
+## Outras imagens enviadas pelo Celo
+
+- `mulher-apontando.webp` (979×900) e `mulher-apontando-560.webp` (609×560): arquivo `mulher-apontando-preto.png` enviado pelo Celo em 04/12/2026 para a seção de marcas. A transparência do arquivo foi mantida; só margens cortadas, redimensionada e convertida para WebP.
