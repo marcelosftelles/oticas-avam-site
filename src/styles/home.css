@@ -556,6 +556,32 @@
   margin-block-start: 1rem;
 }
 
+/* Personagem + foto: ela ocupa uma coluna estreita à esquerda e avança sobre a borda da foto (como na montagem do
+   Celo), mais alta que a foto. A mão que aponta fica na parte esquerda da imagem, longe do texto. Proporção 433:900. */
+.contact-stage {
+  --host-w: clamp(7.5rem, 17vw, 16rem);
+  display: grid;
+  grid-template-columns: calc(var(--host-w) * 0.55) minmax(0, 1fr);
+  align-items: center;
+}
+
+.contact-host {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  inline-size: var(--host-w);
+  max-inline-size: none;
+  block-size: auto;
+  align-self: center;
+  filter: drop-shadow(0 1rem 1.5rem #19191952);
+}
+
+.contact-stage .contact-photo { grid-area: 1 / 2; }
+
+@media (min-width: 64rem) {
+  .contact-inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+}
+
 /* ---------- breakpoints ---------- */
 
 @media (min-width: 42rem) {

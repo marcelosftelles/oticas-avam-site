@@ -134,6 +134,8 @@ export const home = {
     closeAction: "Fechar",
   },
   contact: {
+    // Personagem apontando para o texto (imagem enviada pelo Celo). Vazio = decorativa (o SEO confere).
+    hostAlt: "",
     heading: "Fale com a Óticas AVAM",
     body: "Mande sua dúvida sobre armações, lentes ou a unidade que você pretende visitar.",
     whatsappAction: "Chamar a AVAM no WhatsApp",
