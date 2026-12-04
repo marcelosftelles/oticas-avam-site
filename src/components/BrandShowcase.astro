@@ -9,11 +9,23 @@ const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses
   <button class="showcase-pause" type="button" aria-pressed="false" aria-label={home.brands.showcasePause} data-testid="brand-showcase-pause">
     <span aria-hidden="true"></span>
   </button>
+  <img
+    class="brand-pointer"
+    src="/img/mulher-apontando-560.webp"
+    srcset="/img/mulher-apontando-560.webp 609w, /img/mulher-apontando.webp 979w"
+    sizes="(min-width: 64rem) 42vw, 59vw"
+    width="979"
+    height="900"
+    alt={home.brands.pointerAlt}
+    loading="lazy"
+    decoding="async"
+    data-testid="brand-pointer"
+  />
   {showcaseGroups.map(({ id, tiles }, index) => (
     <div class="showcase-group">
       <h3 id={`brands-${id}`}>{labels[id]}</h3>
       {/* A faixa corre com duas cópias da lista; a segunda é só visual e fica fora da árvore de acessibilidade. */}
-      <div class:list={["showcase-band", { "is-reverse": index % 2 === 1 }]}>
+      <div class:list={["showcase-band", { "is-reverse": index % 2 === 1 }]} role="region" aria-labelledby={`brands-${id}`} tabindex="0">
         <div class="showcase-track">
           {[false, true].map((copy) => (
             <ul class="showcase-list" aria-labelledby={copy ? undefined : `brands-${id}`} aria-hidden={copy ? "true" : undefined} data-testid={copy ? undefined : `brand-list-${id}`}>
@@ -156,5 +168,29 @@ const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses
     .showcase-track { inline-size: auto; }
     .showcase-list { flex-wrap: wrap; padding: 0; }
     .showcase-list[aria-hidden="true"] { display: none; }
+  }
+
+  @media (max-width: 63.99rem) {
+    .showcase {
+      --rail-width: max(8.1rem, 42%);
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      column-gap: 0;
+      row-gap: 1rem;
+      align-content: center;
+      margin-block-start: 1.5rem;
+    }
+    .showcase-group { grid-column: 1; min-inline-size: 0; gap: 0.35rem; }
+    .showcase-group:first-of-type h3 { min-block-size: var(--touch-target); align-content: center; }
+    .showcase-pause { inset: 0 auto auto calc(var(--rail-width) - var(--touch-target)); z-index: 1; }
+    .showcase-tile { inline-size: clamp(7.25rem, 20vw, 9rem); block-size: 3.75rem; padding: 0.65rem; }
+    .showcase-list { gap: 0.5rem; padding-inline-end: 0.5rem; }
+    .showcase-tile img { max-block-size: 2.4rem; }
+    .showcase-band:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
+  }
+
+  @media (max-width: 63.99rem) and (prefers-reduced-motion: reduce) {
+    .showcase-band { overflow-x: auto; overscroll-behavior-x: contain; }
+    .showcase-track { inline-size: max-content; }
+    .showcase-list { flex-wrap: nowrap; padding-inline-end: 0; }
   }
 </style>

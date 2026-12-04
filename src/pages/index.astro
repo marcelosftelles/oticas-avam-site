@@ -208,10 +208,12 @@ const hasFacade = heroPhoto.id !== "fachada" && existsSync(`public${facadeSrc}`)
   <GoogleReviews />
 
   <section class="brand-section home-section" id="marcas" aria-labelledby="brands-title" data-testid="brands">
-    <div class="site-container wrap">
-      <h2 id="brands-title">{home.brands.heading}</h2>
-      <p class="home-lead">{home.brands.body}</p>
-      <BrandShowcase />
+    <div class="site-container wrap brand-layout">
+      <div class="brand-main">
+        <h2 id="brands-title">{home.brands.heading}</h2>
+        <p class="home-lead">{home.brands.body}</p>
+        <BrandShowcase />
+      </div>
     </div>
   </section>
 

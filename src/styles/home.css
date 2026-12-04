@@ -793,6 +793,55 @@
 
 .brand-section > .site-container { position: relative; z-index: 1; }
 
+/* A figura ocupa a coluna direita ao lado das duas faixas. */
+.brand-pointer {
+  display: block;
+  pointer-events: none;
+  justify-self: end;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 63.99rem) {
+  .brand-pointer {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    inline-size: calc(100% + var(--gutter));
+    max-inline-size: none;
+    justify-self: start;
+  }
+}
+
+@media (min-width: 64rem) {
+  .brand-layout {
+    --pointer-h: clamp(30rem, 44vw, 40rem);
+    --pointer-w: calc(var(--pointer-h) * 979 / 900);
+  }
+  /* 0.66 da largura: do dedo indicador até a borda direita do corpo. */
+  .brand-main { padding-inline-end: calc(var(--pointer-w) * 0.66); }
+  /* A mão aberta fica a 0.24–0.34 da altura, contando de baixo (folga até 0.38): a faixa de lentes termina acima dela. */
+  .brand-main .showcase { margin-block-end: max(0px, calc(var(--pointer-h) * 0.38 - var(--section-space))); }
+  /* Posição a partir da vitrine (o pai posicionado): base na borda de baixo da seção, borda direita meio respiro além da coluna. */
+  .brand-pointer {
+    position: absolute;
+    inset-block-end: calc(-1 * max(var(--section-space), var(--pointer-h) * 0.38));
+    inset-inline-end: calc(-1 * (var(--pointer-w) * 0.66 + 0.5 * var(--gutter)));
+    inline-size: var(--pointer-w);
+    aspect-ratio: auto;
+    margin: 0;
+  }
+}
+
+/* Entrada: ela desliza da direita quando a vitrine aparece na tela (o script da vitrine já marca data-offscreen).
+   Só transform e opacidade; com movimento reduzido fica parada. */
+@keyframes pointer-in { from { opacity: 0; transform: translateX(3rem); } }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-section:has(.showcase:not([data-offscreen])) .brand-pointer { animation: pointer-in 700ms cubic-bezier(.2, .8, .2, 1) both; }
+}
+
 .brand-section::before,
 .brand-section::after {
   content: "";

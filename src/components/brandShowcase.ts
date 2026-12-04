@@ -31,6 +31,11 @@ const logos: Record<string, ShowcaseLogo> = {
   Speedo: { src: "/img/marcas/speedo.webp", width: 480, height: 92, tone: "light" },
   Kipling: { src: "/img/marcas/kipling.webp", width: 115, height: 40, tone: "light" },
   Varilux: { src: "/img/marcas/varilux.webp", width: 480, height: 177, tone: "light" },
+  // Logos enviados pelo Celo em 04/12/2026 (origem em public/img/marcas/README.md). Hoya usa o SVG oficial já do site.
+  "Espace Plus Digital": { src: "/img/marcas/espace-plus-digital.webp", width: 215, height: 160, tone: "light" },
+  "Advance Vision": { src: "/img/marcas/advance-vision.webp", width: 430, height: 77, tone: "light" },
+  "Star Lens": { src: "/img/marcas/star-lens.webp", width: 245, height: 160, tone: "dark" },
+  Hoya: { src: "/img/marcas/hoya.svg", width: 124, height: 28, tone: "dark" },
   Kodak: { src: "/img/marcas/kodak.webp", width: 378, height: 160, tone: "light" },
   Zeiss: { src: "/img/marcas/zeiss.webp", width: 480, height: 480, tone: "light" },
   Transitions: { src: "/img/marcas/transitions.webp", width: 480, height: 128, tone: "light" },

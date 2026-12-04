@@ -50,4 +50,15 @@ Logos das marcas CONFIRMADAS em `src/data/marcas.json`, baixados em 30/11/2026 d
 
 Em 04/12/2026, o fundo dos logos oficiais de Calvin Klein, DKNY e Lacoste passou a ser transparente. Os cartões usam o tom #191919 da AVAM. No SVG da Calvin Klein foi removido apenas o retângulo de fundo. Nos dois PNGs monocromáticos, a intensidade de branco determina a opacidade, preservando os contornos das letras.
 
-Sem logo, só com o nome: Hoyalux (linha de lentes da Hoya; não há arquivo do logo da linha nas páginas da Hoya, e o logo da Hoya não substitui o da linha) e as marcas PENDENTE.
+Sem logo, só com o nome: Gold e as marcas PENDENTE.
+
+## Logos de lentes enviados pelo Celo (04/12/2026)
+
+Arquivos enviados pelo Celo (`avam-previas/fotos-celo/logo-*.png`). Só margens cortadas e fundo tratado; cor e forma do logo não mudaram. Nomes conforme `src/data/marcas.json` (#108).
+
+| Arquivo | Marca | Tratamento |
+| --- | --- | --- |
+| `espace-plus-digital.webp` | Espace Plus Digital | margem branca cortada; cartão claro |
+| `advance-vision.webp` | Advance Vision | fundo claro em degradê levado a branco puro (só pixels quase brancos e sem cor), margem cortada; cartão claro |
+| `star-lens.webp` | Star Lens | marca isolada da foto escura de fundo (transparência pelo brilho de cada pixel), recortada; cartão escuro |
+| `hoya.svg` | Hoya | o SVG oficial que já estava no site (mesmo desenho do arquivo enviado pelo Celo, em vetor); cartão escuro |
