@@ -12,10 +12,12 @@ const base = `/img/video/${clip}`;
 
 <div class="service-loop" data-service-loop>
   <img src={`${base}-poster.webp`} alt={label} {width} {height} loading="lazy" decoding="async" />
-  <video muted loop playsinline preload="none" aria-hidden="true" {width} {height} hidden data-loop-video>
-    {webm && <source data-src={`${base}.webm`} type="video/webm" />}
-    <source data-src={`${base}.mp4`} type="video/mp4" />
-  </video>
+  <video muted loop playsinline preload="none" aria-hidden="true" {width} {height} hidden data-loop-video></video>
+  {/* As fontes só entram no vídeo ao tocar: <source> sem src dispara error em laço no WebKit. */}
+  <template data-loop-sources>
+    {webm && <source src={`${base}.webm`} type="video/webm" />}
+    <source src={`${base}.mp4`} type="video/mp4" />
+  </template>
   <button hidden class="video-toggle" type="button" data-testid="poster-video-toggle"
     data-play={`Reproduzir vídeo de ${label}`} data-pause={`Pausar vídeo de ${label}`}
     aria-label={`Reproduzir vídeo de ${label}`} data-paused>
@@ -28,7 +30,8 @@ const base = `/img/video/${clip}`;
   for (const card of document.querySelectorAll("[data-service-loop]")) {
     const video = card.querySelector("video")!;
     const button = card.querySelector("button")!;
-    const sources = [...video.querySelectorAll("source")].filter(source => video.canPlayType(source.type));
+    const template = card.querySelector("template")!;
+    const sources = [...template.content.querySelectorAll("source")].filter(source => video.canPlayType(source.type));
     if (!sources.length || !("IntersectionObserver" in window)) continue;
 
     let near = false;
@@ -37,8 +40,9 @@ const base = `/img/video/${clip}`;
 
     function play() {
       if (!loaded) {
-        for (const source of sources) source.src = source.dataset.src!;
         loaded = true;
+        video.append(...sources);
+        sources[sources.length - 1].addEventListener("error", fallback);
         video.load();
       }
       video.play().catch((error: DOMException) => {
@@ -64,7 +68,6 @@ const base = `/img/video/${clip}`;
     }
 
     video.addEventListener("error", fallback);
-    sources[sources.length - 1].addEventListener("error", fallback);
     video.addEventListener("playing", () => { video.hidden = false; });
     video.addEventListener("play", syncButton);
     video.addEventListener("pause", syncButton);
