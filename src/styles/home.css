@@ -767,20 +767,26 @@
 
 .brand-section > .site-container { position: relative; z-index: 1; }
 
-/* Mulher apontando para a vitrine. A imagem fica entre as duas faixas (BrandShowcase.astro); proporção 979:900.
-   Celular e tablet: menor, à direita, entre Armações e Lentes, cortada na cintura, com a mão aberta logo acima da faixa
-   de Lentes. Desktop: em pé na base da seção, à direita das faixas, cortada na cintura pela borda de baixo; a coluna
-   das faixas reserva a largura do corpo dela e ganha espaço embaixo para a mão aberta. Em nenhum caso ela cobre
-   cartões, título, texto ou o botão de pausa. */
+/* A figura ocupa a coluna direita ao lado das duas faixas. */
 .brand-pointer {
   display: block;
+  pointer-events: none;
   justify-self: end;
-  inline-size: clamp(12rem, 34vw, 16rem);
+  inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 979 / 740;
   object-fit: cover;
   object-position: top;
-  margin-block: -0.5rem -1.5rem;
+}
+
+@media (max-width: 63.99rem) {
+  .brand-pointer {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    inline-size: calc(100% + var(--gutter));
+    max-inline-size: none;
+    justify-self: start;
+  }
 }
 
 @media (min-width: 64rem) {
