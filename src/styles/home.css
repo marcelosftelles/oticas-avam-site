@@ -1279,27 +1279,29 @@
   }
 }
 
-/* A partir de 768 px as três chamadas ficam na mesma linha. */
-@media (min-width: 48rem) {
+/* No tablet de uma coluna, as três chamadas cabem na mesma linha.
+   Com o palco ao lado, elas quebram conforme o espaço real da coluna de texto. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
   .hero-actions { flex-wrap: nowrap; }
   .hero-actions > * { flex: none; }
 }
 
 @media (min-width: 64rem) {
+  /* Palco horizontal (4:3): serve à fachada e a qualquer foto futura do hero recortada em 4:3. */
   .campaign-inner {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     min-block-size: calc(100svh - var(--hero-peek));
     padding-block: calc(83px + 1.5rem) 1.5rem;
   }
   .campaign-media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     max-block-size: calc(100svh - var(--hero-peek) - 83px - 4rem);
   }
 }
 
 @media (min-width: 90rem) {
-  .campaign-inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
+  .campaign-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ---------- movimento ---------- */
