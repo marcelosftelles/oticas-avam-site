@@ -1,4 +1,4 @@
-/* Home da Óticas AVAM: vermelho da logo (#ff0000 / #e00000), tinta escura e Archivo nos títulos. */
+/* Home da Óticas AVAM: paleta do Celo (vermelhos #ED0710 e #B90810, #191919, #F7F5F2, #FFFFFF) e Archivo nos títulos. */
 
 @keyframes drift {
   from { transform: translateY(-6%) scale(1.14); }
@@ -122,11 +122,11 @@
 
 .home-button.is-light {
   background: var(--color-paper);
-  color: var(--color-brand);
+  color: var(--color-brand-hover);
 }
 
 .home-button.is-light span {
-  background: var(--color-brand);
+  background: var(--color-brand-hover);
   color: var(--color-paper);
 }
 
@@ -142,12 +142,12 @@
 
 .home-button.is-ghost span {
   background: var(--color-paper);
-  color: var(--color-brand);
+  color: var(--color-brand-hover);
 }
 
 .home-button.is-ghost:hover {
   background: var(--color-paper);
-  color: var(--color-brand);
+  color: var(--color-brand-hover);
 }
 
 .home-button.is-ghost:hover span {
@@ -242,7 +242,7 @@
   grid-template-rows: auto 1fr;
   overflow: hidden;
   border-radius: 1.25rem;
-  background: var(--color-brand);
+  background: var(--color-brand-hover); /* texto pequeno em branco: secundária (6,76:1) */
   color: var(--color-paper);
 }
 
@@ -350,7 +350,7 @@
   gap: 0.5rem 1.25rem;
 }
 
-/* Botão de WhatsApp de cada loja: o mesmo estilo B do site (branco, glifo verde oficial, texto #111B21), em tamanho menor. */
+/* Botão de WhatsApp de cada loja: o mesmo estilo B do site (branco, glifo verde oficial, texto #191919), em tamanho menor. */
 .visit-list .store-whatsapp {
   display: inline-flex;
   align-items: center;
@@ -359,13 +359,13 @@
   padding: 0.5rem 1.1rem 0.5rem 0.85rem;
   border-radius: 999px;
   background: #fff;
-  color: #111b21;
+  color: #191919;
   font-weight: 800;
   text-decoration: none;
 }
 
 .visit-list .store-whatsapp img { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
-.visit-list .store-whatsapp:hover { background: #eefbf3; }
+.visit-list .store-whatsapp:hover { background: var(--color-canvas); }
 .visit-list .store-whatsapp:focus-visible { outline-color: var(--color-paper); box-shadow: 0 0 0 0.35rem var(--color-ink); }
 
 .visit-list address {
@@ -662,7 +662,7 @@
   }
 
   .poster:is(:hover, :focus-within) {
-    box-shadow: 0 1.25rem 2.5rem #17050633;
+    box-shadow: 0 1.25rem 2.5rem #19191933;
   }
 
   .poster-image img {
@@ -720,8 +720,8 @@
 }
 
 .profile-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; color: var(--color-brand-hover); text-decoration: underline; font-weight: 700; }
-.campaign-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, #17050642); }
-.visit { background: linear-gradient(135deg, var(--color-ink), #3a080b); }
+.campaign-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, #19191942); }
+.visit { background: linear-gradient(135deg, var(--color-ink), color-mix(in srgb, var(--color-ink) 70%, var(--color-brand-hover))); }
 @media (max-width: 41.99rem) {
   .home-section { min-block-size: calc(100svh - 111px); }
   .about-photo { aspect-ratio: 1; }
@@ -749,9 +749,9 @@
 /* Padrões em linha fina: SVG embutido (menos de 2 KB cada), sem requisição extra, para não atrasar a primeira pintura. */
 :root {
   --padrao-armacao-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='0.065' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='70' cy='40' r='26'/%3E%3Ccircle cx='70' cy='40' r='19' opacity='.55'/%3E%3Ccircle cx='130' cy='40' r='26'/%3E%3Ccircle cx='130' cy='40' r='19' opacity='.55'/%3E%3Cpath d='M96 36q4-5 8 0'/%3E%3Cpath d='M44 32l-22-6M156 32l22-6'/%3E%3Ccircle cx='190' cy='120' r='26'/%3E%3Ccircle cx='190' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='250' cy='120' r='26'/%3E%3Ccircle cx='250' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M216 116q4-5 8 0'/%3E%3Cpath d='M164 112l-22-6M276 112l22-6'/%3E%3Ccircle cx='-50' cy='120' r='26'/%3E%3Ccircle cx='-50' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='10' cy='120' r='26'/%3E%3Ccircle cx='10' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M-24 116q4-5 8 0'/%3E%3Cpath d='M-76 112l-22-6M36 112l22-6'/%3E%3C/g%3E%3C/svg%3E");
-  --padrao-armacao-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='none' stroke='%238f0000' stroke-opacity='0.045' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='70' cy='40' r='26'/%3E%3Ccircle cx='70' cy='40' r='19' opacity='.55'/%3E%3Ccircle cx='130' cy='40' r='26'/%3E%3Ccircle cx='130' cy='40' r='19' opacity='.55'/%3E%3Cpath d='M96 36q4-5 8 0'/%3E%3Cpath d='M44 32l-22-6M156 32l22-6'/%3E%3Ccircle cx='190' cy='120' r='26'/%3E%3Ccircle cx='190' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='250' cy='120' r='26'/%3E%3Ccircle cx='250' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M216 116q4-5 8 0'/%3E%3Cpath d='M164 112l-22-6M276 112l22-6'/%3E%3Ccircle cx='-50' cy='120' r='26'/%3E%3Ccircle cx='-50' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='10' cy='120' r='26'/%3E%3Ccircle cx='10' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M-24 116q4-5 8 0'/%3E%3Cpath d='M-76 112l-22-6M36 112l22-6'/%3E%3C/g%3E%3C/svg%3E");
+  --padrao-armacao-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='none' stroke='%23b90810' stroke-opacity='0.045' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='70' cy='40' r='26'/%3E%3Ccircle cx='70' cy='40' r='19' opacity='.55'/%3E%3Ccircle cx='130' cy='40' r='26'/%3E%3Ccircle cx='130' cy='40' r='19' opacity='.55'/%3E%3Cpath d='M96 36q4-5 8 0'/%3E%3Cpath d='M44 32l-22-6M156 32l22-6'/%3E%3Ccircle cx='190' cy='120' r='26'/%3E%3Ccircle cx='190' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='250' cy='120' r='26'/%3E%3Ccircle cx='250' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M216 116q4-5 8 0'/%3E%3Cpath d='M164 112l-22-6M276 112l22-6'/%3E%3Ccircle cx='-50' cy='120' r='26'/%3E%3Ccircle cx='-50' cy='120' r='19' opacity='.55'/%3E%3Ccircle cx='10' cy='120' r='26'/%3E%3Ccircle cx='10' cy='120' r='19' opacity='.55'/%3E%3Cpath d='M-24 116q4-5 8 0'/%3E%3Cpath d='M-76 112l-22-6M36 112l22-6'/%3E%3C/g%3E%3C/svg%3E");
   --padrao-aneis-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='0.09' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='300' cy='300' r='48'/%3E%3Ccircle cx='300' cy='300' r='84'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='156'/%3E%3Ccircle cx='300' cy='300' r='192'/%3E%3Ccircle cx='300' cy='300' r='228'/%3E%3Ccircle cx='300' cy='300' r='264'/%3E%3Cpath d='M300 14v-10' transform='rotate(0 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(15 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(30 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(45 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(60 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(75 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(90 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(105 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(120 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(135 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(150 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(165 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(180 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(195 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(210 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(225 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(240 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(255 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(270 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(285 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(300 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(315 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(330 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(345 300 300)'/%3E%3C/g%3E%3C/svg%3E");
-  --padrao-aneis-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%238f0000' stroke-opacity='0.08' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='300' cy='300' r='48'/%3E%3Ccircle cx='300' cy='300' r='84'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='156'/%3E%3Ccircle cx='300' cy='300' r='192'/%3E%3Ccircle cx='300' cy='300' r='228'/%3E%3Ccircle cx='300' cy='300' r='264'/%3E%3Cpath d='M300 14v-10' transform='rotate(0 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(15 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(30 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(45 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(60 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(75 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(90 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(105 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(120 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(135 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(150 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(165 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(180 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(195 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(210 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(225 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(240 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(255 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(270 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(285 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(300 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(315 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(330 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(345 300 300)'/%3E%3C/g%3E%3C/svg%3E");
+  --padrao-aneis-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23b90810' stroke-opacity='0.08' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='300' cy='300' r='48'/%3E%3Ccircle cx='300' cy='300' r='84'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='156'/%3E%3Ccircle cx='300' cy='300' r='192'/%3E%3Ccircle cx='300' cy='300' r='228'/%3E%3Ccircle cx='300' cy='300' r='264'/%3E%3Cpath d='M300 14v-10' transform='rotate(0 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(15 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(30 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(45 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(60 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(75 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(90 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(105 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(120 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(135 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(150 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(165 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(180 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(195 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(210 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(225 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(240 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(255 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(270 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(285 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(300 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(315 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(330 300 300)'/%3E%3Cpath d='M300 14v-10' transform='rotate(345 300 300)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Camadas de fundo: ficam abaixo do conteúdo e não mudam o contraste do texto. */
@@ -763,7 +763,7 @@
   z-index: 0;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(120% 95% at 50% 40%, transparent 58%, #1705063d 100%);
+  background: radial-gradient(120% 95% at 50% 40%, transparent 58%, #1919193d 100%);
 }
 
 .campaign-inner { z-index: 1; }
@@ -777,7 +777,7 @@
 
 .visit {
   background:
-    radial-gradient(130% 100% at 50% 30%, transparent 55%, #00000052 100%),
+    radial-gradient(130% 100% at 50% 30%, transparent 55%, #19191952 100%),
     var(--padrao-aneis-claro) no-repeat right -16% bottom -42% / min(85vw, 760px) auto,
     var(--padrao-armacao-claro) center / 240px 160px,
     var(--color-ink);
@@ -859,7 +859,7 @@
 }
 
 .brand-section::after {
-  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, #17050652 100%);
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, #19191952 100%);
 }
 
 .about-section {
@@ -874,10 +874,10 @@
     var(--color-blush);
 }
 
-/* Contato usa o vermelho mais claro (#e00000, 5,04:1 com branco): os padrões aqui são escuros, para nenhum ponto do fundo
+/* Contato usa a primária (#ED0710, 4,53:1 com branco): os padrões aqui são escuros, para nenhum ponto do fundo
    ficar mais claro que a cor base (padrões claros somados chegavam a 4,26:1 no WebKit com DPR 2). */
 /* Textura "lente em close" (escolhida pelo Celo): degradê diagonal do vermelho, uma lente grande atrás da foto e um
-   riscado diagonal fino, tudo parado. As camadas são de tinta translúcida (#170506), então só escurecem o vermelho e
+   riscado diagonal fino, tudo parado. As camadas são de tinta translúcida (#191919), então só escurecem o vermelho e
    o pior ponto atrás do texto continua sendo a própria cor base. */
 .contact-section {
   position: relative;
@@ -908,14 +908,14 @@
 
 .contact-section::after {
   inset: 0;
-  background: repeating-linear-gradient(115deg, transparent 0 22px, #17050614 22px 23px);
+  background: repeating-linear-gradient(115deg, transparent 0 22px, #19191914 22px 23px);
 }
 
 /* Vinheta nas fotos do hero: escurece as bordas e funde a foto com o vermelho. */
 .campaign-media::after {
   background:
-    radial-gradient(ellipse at 50% 42%, transparent 46%, #17050666 100%),
-    linear-gradient(180deg, transparent 72%, #17050640);
+    radial-gradient(ellipse at 50% 42%, transparent 46%, #19191966 100%),
+    linear-gradient(180deg, transparent 72%, #19191940);
   box-shadow: inset 0 0 0 1px #ffffff1f;
 }
 
@@ -970,7 +970,7 @@
   border-radius: var(--radius-control);
   background: var(--color-paper);
   color: var(--color-ink);
-  box-shadow: 0 0.75rem 1.75rem #17050640;
+  box-shadow: 0 0.75rem 1.75rem #19191940;
 }
 
 .hero-brands p {
@@ -1151,7 +1151,7 @@
   block-size: var(--touch-target);
   border: 2px solid #ffffffcc;
   border-radius: 50%;
-  background: #170506b3;
+  background: #191919b3;
   color: var(--color-paper);
   cursor: pointer;
 }
@@ -1209,7 +1209,7 @@
   min-block-size: 3.75rem;
   padding: 0.55rem 1.5rem 0.55rem 1.2rem;
   font-size: 1.08rem;
-  box-shadow: 0 0.8rem 1.8rem #17050659;
+  box-shadow: 0 0.8rem 1.8rem #19191959;
 }
 .campaign .hero-actions .wa-glyph { inline-size: 1.75rem; block-size: 1.75rem; }
 
@@ -1328,27 +1328,29 @@
   }
 }
 
-/* A partir de 768 px as três chamadas ficam na mesma linha. */
-@media (min-width: 48rem) {
+/* No tablet de uma coluna, as três chamadas cabem na mesma linha.
+   Com o palco ao lado, elas quebram conforme o espaço real da coluna de texto. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
   .hero-actions { flex-wrap: nowrap; }
   .hero-actions > * { flex: none; }
 }
 
 @media (min-width: 64rem) {
+  /* Palco horizontal (4:3): serve à fachada e a qualquer foto futura do hero recortada em 4:3. */
   .campaign-inner {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     min-block-size: calc(100svh - var(--hero-peek));
     padding-block: calc(83px + 1.5rem) 1.5rem;
   }
   .campaign-media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     max-block-size: calc(100svh - var(--hero-peek) - 83px - 4rem);
   }
 }
 
 @media (min-width: 90rem) {
-  .campaign-inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
+  .campaign-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ---------- movimento ---------- */

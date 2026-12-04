@@ -1,13 +1,12 @@
 import { brandList } from "../data";
 
 // Logos oficiais da vitrine, pelo nome em src/data/marcas.json. Origem de cada arquivo em public/img/marcas/README.md.
-// tone: fundo do cartão que respeita o arquivo oficial (light = logo escuro ou colorido; dark = logo branco; black =
-// arquivo oficial já sobre preto). Marca PENDENTE ou sem logo oficial encontrado aparece só com o nome.
+// O cartão claro recebe logos escuros ou coloridos. O cartão escuro recebe logos brancos.
 interface ShowcaseLogo {
   src: string;
   width: number;
   height: number;
-  tone: "light" | "dark" | "black";
+  tone: "light" | "dark";
 }
 
 const logos: Record<string, ShowcaseLogo> = {
@@ -22,9 +21,9 @@ const logos: Record<string, ShowcaseLogo> = {
   Marchon: { src: "/img/marcas/marchon.webp", width: 480, height: 110, tone: "light" },
   Nautica: { src: "/img/marcas/nautica.webp", width: 480, height: 68, tone: "dark" },
   Bulget: { src: "/img/marcas/bulget.webp", width: 343, height: 78, tone: "dark" },
-  DKNY: { src: "/img/marcas/dkny.webp", width: 480, height: 108, tone: "black" },
-  "Calvin Klein": { src: "/img/marcas/calvin-klein.webp", width: 480, height: 75, tone: "black" },
-  Lacoste: { src: "/img/marcas/lacoste.webp", width: 480, height: 85, tone: "black" },
+  DKNY: { src: "/img/marcas/dkny.webp", width: 480, height: 108, tone: "dark" },
+  "Calvin Klein": { src: "/img/marcas/calvin-klein.webp", width: 480, height: 74, tone: "dark" },
+  Lacoste: { src: "/img/marcas/lacoste.webp", width: 480, height: 85, tone: "dark" },
   "Emporio Armani": { src: "/img/marcas/emporio-armani.webp", width: 480, height: 45, tone: "light" },
   "Armani Exchange": { src: "/img/marcas/armani-exchange.webp", width: 480, height: 95, tone: "light" },
   Haytek: { src: "/img/marcas/haytek.webp", width: 480, height: 132, tone: "dark" },

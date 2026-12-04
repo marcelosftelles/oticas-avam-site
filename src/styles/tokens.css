@@ -50,24 +50,29 @@
 @theme static {
   --font-sans: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
   --font-editorial: "Archivo", "Archivo Fallback", "DM Sans", system-ui, sans-serif;
-  /* Vermelho vivo da logo (#ff0000) só em detalhes decorativos; blocos com texto usam --color-brand (branco 5,05:1); texto sobre --color-brand-hover passa de 7:1. */
+  /* Paleta fixa do Celo (04/12/2026): primária #ED0710, secundária #B90810, fundo #F7F5F2, títulos #191919, neutro #FFFFFF.
+     Outra cor só com aprovação dele; tons de apoio são misturas (transparências) dessas cinco.
+     Branco sobre #ED0710 = 4,53:1 (no limite do AA): a primária fica em títulos grandes, faixas, ícones e detalhes;
+     texto pequeno e botões vão sobre a secundária (branco 6,76:1) ou usam a secundária como cor de texto. */
   --color-whatsapp: #096741;
   --color-whatsapp-hover: #075135;
-  --color-logo-red: #ff0000;
-  --color-ink: #170506;
+  --color-logo-red: #ed0710;
+  --color-ink: #191919;
   --color-paper: #fff;
-  --color-canvas: #fff;
-  --color-brand: #e00000;
-  --color-brand-hover: #b30000;
-  --color-brand-deep: #8f0000;
-  --color-blush: #ffe9e7;
-  --color-cream: #fff8f6;
-  --color-muted: #4a3b3c;
-  --color-wine: #170506;
-  --color-petal: #ffd0cc;
-  --color-on-dark: #f6dcdc;
-  --color-rule: #f1cfcc;
-  --color-rule-dark: #5a2a2c;
+  --color-canvas: #f7f5f2;
+  --color-brand: #ed0710;
+  --color-brand-hover: #b90810;
+  /* O vermelho mais escuro de antes (#8f0000) vira a secundária. */
+  --color-brand-deep: #b90810;
+  /* Fundos e bordas rosados: primária misturada ao fundo ou ao neutro. */
+  --color-blush: #f6e2e0; /* 8% #ED0710 sobre #F7F5F2 */
+  --color-cream: #f7f5f2;
+  --color-muted: #454544; /* 80% #191919 sobre #F7F5F2: 8,8:1 */
+  --color-wine: #191919;
+  --color-petal: #fbcdcf; /* 20% #ED0710 sobre #FFFFFF */
+  --color-on-dark: #e3e3e3; /* 88% #FFFFFF sobre #191919: 13,7:1 */
+  --color-rule: #fcd2d4; /* 18% #ED0710 sobre #FFFFFF */
+  --color-rule-dark: #7d7c7b; /* 55% #191919 sobre #F7F5F2 */
   --text-status: 0.75rem;
   --text-small: 0.875rem;
   --text-section: 1.375rem;
@@ -76,7 +81,7 @@
   --tracking-display: -0.065em;
   --radius-panel: 1.5rem;
   --radius-control: 0.75rem;
-  --shadow-control: 0 0.5rem 1.5rem #17050640;
+  --shadow-control: 0 0.5rem 1.5rem #19191940;
 }
 
 :root {

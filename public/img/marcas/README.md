@@ -48,6 +48,8 @@ Logos das marcas CONFIRMADAS em `src/data/marcas.json`, baixados em 30/11/2026 d
 | `armani-exchange.webp` | Armani Exchange | https://media.essilorluxottica.com/cms/caas/v1/media/104904/data/7c4b635826cc8636ab2526fde59b40c7/ax-logo-digital-b.png (EssilorLuxottica, https://www.essilorluxottica.com/en/brands/eyewear/; baixado em 01/12/2026, depois da confirmação no #99) |
 | `haytek.webp` | Haytek | https://www.haytek.com.br/images/logo_footer.png (logo do rodapé do site oficial; branco, usado sobre fundo escuro; baixado em 01/12/2026) |
 
+Em 04/12/2026, o fundo dos logos oficiais de Calvin Klein, DKNY e Lacoste passou a ser transparente. Os cartões usam o tom #191919 da AVAM. No SVG da Calvin Klein foi removido apenas o retângulo de fundo. Nos dois PNGs monocromáticos, a intensidade de branco determina a opacidade, preservando os contornos das letras.
+
 Sem logo, só com o nome: Gold e as marcas PENDENTE.
 
 ## Logos de lentes enviados pelo Celo (04/12/2026)

@@ -34,15 +34,15 @@ const { floating = false, subtle = false, label = "Fale no WhatsApp", placement 
 ))}
 
 <style>
-  /* Botão do WhatsApp escolhido pelo Celo (variação B): branco, glifo verde oficial e texto #111B21 (preto do pacote
+  /* Botão do WhatsApp escolhido pelo Celo (variação B): branco, glifo verde oficial e texto #191919 (preto do pacote
      de marca), sem borda nem anel. */
   .whatsapp-link {
     gap: 0.65rem;
     border: 0;
     background: #fff;
-    color: #111b21;
+    color: #191919;
   }
-  .whatsapp-link:hover { background: #eefbf3; }
+  .whatsapp-link:hover { background: var(--color-canvas); }
   .wa-glyph { flex: none; display: block; inline-size: 1.5rem; block-size: 1.5rem; }
   .floating .wa-glyph { inline-size: 2rem; block-size: 2rem; }
 
@@ -64,7 +64,7 @@ const { floating = false, subtle = false, label = "Fale no WhatsApp", placement 
     min-block-size: var(--touch-target);
     padding: 0.45rem 1.1rem 0.45rem 0.85rem;
     gap: 0.5rem;
-    box-shadow: 0 0.2rem 0.75rem #111b2124;
+    box-shadow: 0 0.2rem 0.75rem #19191924;
   }
   .is-compact .wa-glyph { inline-size: 1.25rem; block-size: 1.25rem; }
 
