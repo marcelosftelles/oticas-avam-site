@@ -10,12 +10,12 @@ export const home = {
     motionPause: "Pausar animação do fundo",
     facadeAlt: "Fachada de uma loja da Óticas AVAM na Boa Vista",
   },
-  // Texto alternativo das fotos da página (a revisar pelo SEO). Hero, Óculos de grau e Óculos de sol: fotos de posts do
-  // Instagram com @oticasavam (origem em public/img/README.md). Fotos reais: publicadas pela própria Óticas AVAM
+  // Texto alternativo das fotos da página (a revisar pelo SEO). Hero: foto da fachada enviada pelo Celo; Óculos de sol:
+  // post do Instagram @oticasavam; as demais, ficha do Google Maps (origem em public/img/README.md). Fotos reais: publicadas pela própria Óticas AVAM
   // na ficha do Google Maps da Av. Manoel Borba, 33 (origem em public/img/README.md).
   photos: {
-    hero: "Mulher sorrindo com óculos de grau de armação metálica, diante de vitrines de armações",
-    servicesFrames: "Armação de grau metálica sobre um estojo rosa com a marca AVAM, em uma mesa de madeira",
+    hero: "Fachada da Óticas AVAM na Av. Manoel Borba, 33, com o letreiro vermelho e branco e vitrines de armações",
+    servicesFrames: "Armação de grau transparente Vogue Eyewear em frente ao estojo, no balcão de uma loja da Óticas AVAM",
     servicesSun: "Mulher com óculos de sol de armação escura ao ar livre, com uma placa azul ao fundo",
     servicesLenses: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa",
     about: "Interior de uma loja da Óticas AVAM, com mesa de atendimento e vitrines de armações",

@@ -19,7 +19,7 @@ import "../styles/home.css";
 // Textos de apoio de cada pôster vêm de src/content/home.ts. "illustrative" marca as fotos que ainda não são da AVAM
 // (sem foto real de lentes nas fontes autorizadas): só elas levam o selo "Imagem ilustrativa".
 const posters = [
-  { src: "/img/armacao-estojo-avam.webp", width: 800, height: 600, alt: home.photos.servicesFrames, illustrative: false },
+  { src: "/img/armacao-vogue.webp", width: 800, height: 600, alt: home.photos.servicesFrames, illustrative: false },
   { src: "/img/oculos-sol-capunga.webp", width: 800, height: 600, alt: home.photos.servicesSun, illustrative: false },
   { src: "/img/lentes.webp", width: 800, height: 600, alt: home.photos.servicesLenses, illustrative: true },
 ];
@@ -49,8 +49,16 @@ const heroLines = (() => {
 const faqItems = home.faq.items.filter(({ answer }) => answer !== null);
 const brands = company.brands.confirmed.flatMap((name) => brandLogos[name] ?? [{ name, src: null }]);
 // Espaço preparado para a foto real da fachada, que o Celo vai enviar: o cartão só aparece quando o arquivo existir.
+// Foto do hero: lista de uma foto só, todas no palco 4:3 (1120×840 e 480×360). Quando houver mais fotos boas, o sorteio
+// por visita pode voltar escolhendo um item desta lista (proposta em avam-previas/fotos-instagram/hero-ciclo).
+const heroPhotos = [
+  { id: "fachada", src: "/img/hero-fachada-borba-33.webp", small: "/img/hero-fachada-borba-33-480.webp", alt: home.photos.hero },
+];
+const heroPhoto = heroPhotos[0];
+
 const facadeSrc = "/img/fachada-avam.webp";
-const hasFacade = existsSync(`public${facadeSrc}`);
+// O cartãozinho da fachada só aparece quando a foto do hero não é a própria fachada (não repete a mesma loja).
+const hasFacade = heroPhoto.id !== "fachada" && existsSync(`public${facadeSrc}`);
 ---
 
 <BaseLayout
@@ -88,12 +96,12 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         </button>
         <span class="hero-frame" aria-hidden="true"></span>
         <picture class="campaign-media">
-          <source media="(max-width: 639px)" srcset="/img/oculos-grau-loja-480.webp" />
+          <source media="(max-width: 639px)" srcset={heroPhoto.small} />
           <Image
-            src="/img/oculos-grau-loja.webp"
-            width={896}
-            height={1120}
-            alt={home.photos.hero}
+            src={heroPhoto.src}
+            width={1120}
+            height={840}
+            alt={heroPhoto.alt}
             fetchpriority="high"
             loading="eager"
           />
