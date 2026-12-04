@@ -1253,8 +1253,9 @@
   }
 }
 
-/* A partir de 768 px as três chamadas ficam na mesma linha. */
-@media (min-width: 48rem) {
+/* No tablet de uma coluna, as três chamadas cabem na mesma linha.
+   Com o palco ao lado, elas quebram conforme o espaço real da coluna de texto. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
   .hero-actions { flex-wrap: nowrap; }
   .hero-actions > * { flex: none; }
 }
