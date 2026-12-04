@@ -61,6 +61,9 @@ export const home = {
     countLabel: "avaliações",
     listingPrefix: "na ficha da",
     consultedPrefix: "consulta em",
+    // Só para leitor de tela: "Nota 5 de 5." em cada citação e "5,0 de 5" na nota geral (a revisar pelo SEO).
+    ratingPrefix: "Nota",
+    outOfFive: "de 5",
   },
   stores: {
     heading: "Nossas lojas na Boa Vista, Recife",

@@ -11,192 +11,204 @@ const total = listings.reduce((sum, { ratingCount }) => sum + ratingCount, 0);
 const average = total === 0 ? null
   : listings.reduce((sum, { ratingAverage, ratingCount }) => sum + (ratingAverage ?? 0) * ratingCount, 0) / total;
 const mainListing = [...listings].sort((a, b) => b.ratingCount - a.ratingCount)[0];
-const reviews = reviewData.reviews.filter(({ storeId }) => activeIds.has(storeId));
+
+// Cada citação é atribuída à ficha de onde veio (storeId), não à loja que o texto menciona.
+const listingName = (storeId: string) =>
+  reviewData.stores.find((listing) => listing.storeId === storeId)?.listingAddress.split(" - ")[0] ?? "";
+const reviews = reviewData.reviews
+  .filter(({ storeId }) => activeIds.has(storeId))
+  .map((review) => ({ ...review, listing: listingName(review.storeId) }));
+
+// Citação em destaque: a curta que nomeia quem atendeu; se sair dos dados, vale a primeira.
+const featured = reviews.find(({ id }) => id === "manoel-borba-33-3") ?? reviews[0];
+const others = reviews.filter((review) => review !== featured);
 
 const formatDate = (iso: string) => iso.split("-").reverse().join("/");
-const initials = (name: string) => {
-  const parts = name.trim().split(/\s+/);
-  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
-};
-
+const score = average?.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 ---
 
-{reviews.length > 0 && mainListing && (
+{featured && mainListing && (
   <section class="reviews home-section" id="avaliacoes" aria-labelledby="reviews-title" data-testid="reviews">
     <div class="site-container wrap">
-      <h2 id="reviews-title">{home.reviews.heading}</h2>
+      <header class="reviews-head">
+        <h2 id="reviews-title">{home.reviews.heading}</h2>
 
-      {/* Nota + grade: o cartão da nota abre a grade, e com os 5 depoimentos fecha 3×2, 2×3 ou 1 coluna sem buraco. */}
-      <div class="reviews-grid">
-        {average !== null && (
-          <aside class="score-card" aria-label={home.reviews.scoreLabel} data-testid="reviews-summary">
-            <p class="score-number">
-              {average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-              <span class="sr-only"> de 5</span>
-            </p>
-            <p class="score-stars" aria-hidden="true">★★★★★</p>
-            <p class="score-count">
-              <strong>{total} {home.reviews.countLabel}</strong> {home.reviews.listingPrefix} {mainListing.listingAddress.split(" - ")[0]}
-            </p>
-            <p class="score-date">{home.reviews.consultedPrefix} {formatDate(mainListing.consultedAt)}</p>
-            <a class="score-link" href={mainListing.profileUrl} target="_blank" rel="noopener noreferrer" data-testid="reviews-all">
-              {home.reviews.allAction} <span class="sr-only">{home.reviews.newTab}</span> <span aria-hidden="true">↗</span>
-            </a>
-          </aside>
+        {/* A nota fica na linha do título, como o selo de uma página de revista: sem cartão. */}
+        {score && (
+          <div class="score" aria-label={home.reviews.scoreLabel} data-testid="reviews-summary">
+            <p class="score-number">{score}<span class="sr-only"> {home.reviews.outOfFive}</span></p>
+            <div class="score-meta">
+              <p class="score-stars" aria-hidden="true">★★★★★</p>
+              <p><strong>{total} {home.reviews.countLabel}</strong> {home.reviews.listingPrefix} {mainListing.listingAddress.split(" - ")[0]}</p>
+              <p>{home.reviews.sourcePrefix} {formatDate(mainListing.consultedAt)}</p>
+              <a class="score-link" href={mainListing.profileUrl} target="_blank" rel="noopener noreferrer" data-testid="reviews-all">
+                {home.reviews.allAction} <span class="sr-only">{home.reviews.newTab}</span> <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         )}
-        <ul class="review-list" role="list" data-testid="review-list">
-        {/* A data relativa de cada avaliação ("há 2 anos") segue em avaliacoes.json, mas não aparece (pedido do Celo). */}
-        {reviews.map(({ author, rating, text }, index) => (
-          <li class="review-card">
-            <article aria-label={`Avaliação de ${author}`}>
-              <header>
-                <span class:list={["avatar", `tone-${index % 4}`]} aria-hidden="true">{initials(author)}</span>
-                <div>
-                  <p class="author">{author}</p>
-                  <p class="meta">
-                    <span class="stars" aria-hidden="true">{"★".repeat(rating)}{"☆".repeat(5 - rating)}</span>
-                    <span class="sr-only">Nota {rating} de 5.</span>
-                  </p>
-                </div>
-              </header>
-              <p class="text">{text}</p>
-            </article>
+      </header>
+
+      <figure class="quote-feature" data-testid="review-featured">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>{featured.text}</p></blockquote>
+        <figcaption>
+          <cite>{featured.author}</cite>
+          <span class="quote-store">{featured.listing}</span>
+          <span class="sr-only">{home.reviews.ratingPrefix} {featured.rating} {home.reviews.outOfFive}.</span>
+        </figcaption>
+      </figure>
+
+      {/* A data relativa de cada avaliação ("há 2 anos") segue em avaliacoes.json, mas não aparece (pedido do Celo). */}
+      <ul class="quote-strip" role="list" data-testid="review-list">
+        {others.map(({ author, rating, text, listing }) => (
+          <li>
+            <figure class="quote">
+              <blockquote><p>{text}</p></blockquote>
+              <figcaption>
+                <cite>{author}</cite>
+                <span class="quote-store">{listing}</span>
+                <span class="sr-only">{home.reviews.ratingPrefix} {rating} {home.reviews.outOfFive}.</span>
+              </figcaption>
+            </figure>
           </li>
         ))}
-        </ul>
-      </div>
-
-      <p class="source">
-        <span class="g-badge" aria-hidden="true">★</span>
-        {home.reviews.sourcePrefix} {formatDate(reviewData.collectedAt)}
-      </p>
+      </ul>
     </div>
   </section>
 )}
 
 <style>
-  .reviews { background: var(--color-cream, #fff8f6); color: var(--color-ink); }
+  .reviews { container-type: inline-size; background: var(--color-cream); color: var(--color-ink); }
 
-  .reviews-grid {
-    display: grid;
-    gap: 1.25rem;
-    margin-block-start: 2rem;
+  /* O botão flutuante do WhatsApp fica fixo no canto direito (1rem da borda). Quando a margem da página é menor que
+     ele, a seção inteira termina antes dessa faixa, e nenhum texto passa por baixo do botão ao rolar. */
+  .reviews > .site-container {
+    padding-inline-end: max(0px, calc(var(--fab-size) + 1.5rem - (100cqi - min(100cqi - 2 * var(--gutter), var(--content-width))) / 2));
   }
 
-  /* A lista some do layout (role="list" mantém a semântica): os cartões entram direto na grade, ao lado da nota. */
-  .review-list { display: contents; }
+  /* ---------- título e nota ---------- */
 
-  .score-card {
+  .reviews-head {
     display: grid;
-    align-content: start;
-    gap: 0.35rem;
-    padding: 1.75rem;
-    border-radius: var(--radius-panel);
-    background: var(--color-brand-hover);
-    color: var(--color-paper);
+    gap: 1.75rem;
+    align-items: end;
+    padding-block-end: 1.75rem;
+    border-block-end: 2px solid var(--color-ink);
   }
 
-  .score-number { font: 900 clamp(4rem, 8vw, 6rem) / 0.9 var(--font-editorial); }
-  .score-stars { font-size: 1.5rem; letter-spacing: 0.12em; }
-  .score-count { margin-block-start: 0.5rem; font-size: 1.05rem; }
-  .score-count strong { font-weight: 800; }
-  .score-date { font-size: var(--text-small); }
+  .score {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .score-number {
+    color: var(--color-brand-hover);
+    font: 900 clamp(4.5rem, 7vw, 6.5rem) / 0.8 var(--font-editorial);
+    letter-spacing: -0.05em;
+  }
+
+  .score-meta {
+    display: grid;
+    gap: 0.15rem;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+  }
+
+  .score-meta strong { color: var(--color-ink); font-weight: 800; }
+  .score-stars { color: var(--color-brand-hover); font-size: 1.1rem; letter-spacing: 0.12em; }
 
   .score-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
+    display: block;
     justify-self: start;
-    min-block-size: var(--touch-target);
-    margin-block-start: 1rem;
-    padding: 0.5rem 1.1rem;
-    border-radius: 999px;
-    background: var(--color-paper);
+    padding-block: 0.65rem;
     color: var(--color-ink);
     font-weight: 800;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
   }
 
-  .score-link:hover { background: var(--color-cream, #fff8f6); }
-  .score-link:focus-visible { outline-color: var(--color-paper); box-shadow: 0 0 0 0.35rem var(--color-ink); }
+  .score-link:hover { color: var(--color-brand-hover); }
 
-  .stars { color: var(--color-brand-hover); letter-spacing: 0.08em; }
+  /* ---------- citação em destaque ---------- */
 
-  .review-card {
-    padding: 1.25rem 1.35rem;
-    border: 1px solid var(--color-rule);
-    border-radius: var(--radius-panel);
-    background: var(--color-paper);
-    box-shadow: 0 0.5rem 1.5rem #1705060f;
+  .quote-feature {
+    position: relative;
+    margin: 0;
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
   }
 
-  header {
+  .quote-mark {
+    display: block;
+    block-size: 0.5em;
+    color: var(--color-brand);
+    font: 900 clamp(6rem, 12vw, 10rem) / 1 var(--font-editorial);
+  }
+
+  .quote-feature blockquote {
+    margin: 0;
+    max-inline-size: 22em;
+    font-family: var(--font-editorial);
+    font-size: clamp(1.7rem, 3.6vw + 0.5rem, 4.25rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  figcaption {
     display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin-block-end: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    margin-block-start: 1rem;
   }
 
-  .avatar {
-    display: grid;
-    flex: none;
-    place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    border-radius: 50%;
-    color: var(--color-paper);
-    font-weight: 800;
-  }
+  .quote-feature figcaption { margin-block-start: 1.5rem; font-size: 1.1rem; }
 
-  .tone-0 { background: var(--color-brand-hover); }
-  .tone-1 { background: var(--color-ink); }
-  .tone-2 { background: var(--color-brand-deep); }
-  .tone-3 { background: #5a2a2c; }
+  cite { font-style: normal; font-weight: 800; }
+  cite::before { content: "— "; color: var(--color-brand-hover); }
 
-  .author { font-weight: 800; }
-
-  .meta {
-    display: flex;
-    gap: 0.5rem;
+  .quote-store {
     color: var(--color-muted);
     font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .text { white-space: pre-line; }
+  /* ---------- faixa das outras citações: colunas separadas por fios, sem cartão ---------- */
 
-  .source {
-    display: flex;
-    margin-block-start: 1.5rem;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-muted);
-    font-size: var(--text-small);
-  }
-
-  .g-badge {
+  .quote-strip {
     display: grid;
-    place-items: center;
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
-    border-radius: 50%;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font-size: 0.8rem;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--color-rule-dark);
   }
 
-  /* Mesma altura dentro de cada linha. A partir de 672 px o texto dos cartões guarda distância da borda direita,
-     onde passa o botão flutuante do WhatsApp (que fica fixo no canto da tela). */
+  .quote-strip li { padding-block: 1.5rem; }
+  .quote-strip li + li { border-block-start: 1px solid var(--color-rule); }
+
+  .quote { margin: 0; }
+  .quote figcaption { display: grid; gap: 0.2rem; }
+  .quote blockquote { margin: 0; font-size: 1.05rem; line-height: 1.5; white-space: pre-line; }
+
   @media (min-width: 42rem) {
-    .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .review-card { padding-inline-end: 2.75rem; }
+    .quote-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .quote-strip li + li { border-block-start: 0; }
+    .quote-strip li:nth-child(n + 3) { border-block-start: 1px solid var(--color-rule); }
   }
 
   @media (min-width: 64rem) {
-    .reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .review-card { transition: transform 220ms ease-out, box-shadow 220ms ease-out; }
-    .review-card:hover { transform: translateY(-3px); box-shadow: 0 1rem 2rem #1705061f; }
+    .reviews-head { grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; }
+    .score { padding-inline-start: 2rem; border-inline-start: 1px solid var(--color-rule-dark); }
+    .quote-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; }
+    .quote-strip li:nth-child(n + 3) { border-block-start: 0; }
+    .quote-strip li { padding-block: 1.75rem 0; }
+    .quote-strip li + li { padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--color-rule); }
   }
 </style>
