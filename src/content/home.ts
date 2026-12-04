@@ -10,17 +10,17 @@ export const home = {
     motionPause: "Pausar animação do fundo",
     facadeAlt: "Fachada de uma loja da Óticas AVAM na Boa Vista",
   },
-  // Texto alternativo das fotos da página (a revisar pelo SEO). Hero, Óculos de sol e Contato: fotos do post do
-  // Instagram @oticasavam de 04/11/2025 (origem em public/img/README.md). Fotos reais: publicadas pela própria Óticas AVAM
+  // Texto alternativo das fotos da página (a revisar pelo SEO). Hero, Óculos de grau e Óculos de sol: fotos de posts do
+  // Instagram com @oticasavam (origem em public/img/README.md). Fotos reais: publicadas pela própria Óticas AVAM
   // na ficha do Google Maps da Av. Manoel Borba, 33 (origem em public/img/README.md).
   photos: {
-    hero: "Mulher com óculos de sol de lentes marrons diante de vitrines de armações",
-    servicesFrames: "Armação de grau transparente Vogue Eyewear em frente ao estojo, no balcão de uma loja da Óticas AVAM",
-    servicesSun: "Mulher com óculos de sol de armação escura ao ar livre, com a placa da Galeria Capunga ao fundo",
+    hero: "Mulher sorrindo com óculos de grau de armação metálica, diante de vitrines de armações",
+    servicesFrames: "Armação de grau metálica sobre um estojo rosa com a marca AVAM, em uma mesa de madeira",
+    servicesSun: "Mulher com óculos de sol de armação escura ao ar livre, com uma placa azul ao fundo",
     servicesLenses: "Imagem ilustrativa de uma lente óptica nas mãos de uma pessoa",
     about: "Interior de uma loja da Óticas AVAM, com mesa de atendimento e vitrines de armações",
     faq: "Vitrine de vidro com armações de grau e de sol em uma loja da Óticas AVAM",
-    contact: "Mulher sorrindo com óculos de sol redondos de lentes claras, ao ar livre",
+    contact: "Vitrines de armações e painéis de campanha em uma loja da Óticas AVAM",
   },
   about: {
     heading: "Sobre a Óticas AVAM",

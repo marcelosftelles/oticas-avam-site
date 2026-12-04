@@ -19,7 +19,7 @@ import "../styles/home.css";
 // Textos de apoio de cada pôster vêm de src/content/home.ts. "illustrative" marca as fotos que ainda não são da AVAM
 // (sem foto real de lentes nas fontes autorizadas): só elas levam o selo "Imagem ilustrativa".
 const posters = [
-  { src: "/img/armacao-vogue.webp", width: 800, height: 600, alt: home.photos.servicesFrames, illustrative: false },
+  { src: "/img/armacao-estojo-avam.webp", width: 800, height: 600, alt: home.photos.servicesFrames, illustrative: false },
   { src: "/img/oculos-sol-capunga.webp", width: 800, height: 600, alt: home.photos.servicesSun, illustrative: false },
   { src: "/img/lentes.webp", width: 800, height: 600, alt: home.photos.servicesLenses, illustrative: true },
 ];
@@ -88,9 +88,9 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         </button>
         <span class="hero-frame" aria-hidden="true"></span>
         <picture class="campaign-media">
-          <source media="(max-width: 639px)" srcset="/img/oculos-sol-loja-480.webp" />
+          <source media="(max-width: 639px)" srcset="/img/oculos-grau-loja-480.webp" />
           <Image
-            src="/img/oculos-sol-loja.webp"
+            src="/img/oculos-grau-loja.webp"
             width={896}
             height={1120}
             alt={home.photos.hero}
@@ -266,7 +266,7 @@ const hasFacade = existsSync(`public${facadeSrc}`);
       </div>
       <div class="photo-frame contact-photo parallax">
         <Image
-          src="/img/oculos-sol-sorriso.webp"
+          src="/img/loja-interior-vitrines.webp"
           width={800}
           height={640}
           alt={home.photos.contact}
