@@ -5,10 +5,7 @@ import { showcaseGroups } from "./brandShowcase";
 const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses: home.brands.lensesLabel };
 ---
 
-<div class="showcase" data-testid="brand-showcase">
-  <button class="showcase-pause" type="button" aria-pressed="false" aria-label={home.brands.showcasePause} data-testid="brand-showcase-pause">
-    <span aria-hidden="true"></span>
-  </button>
+<div class="brand-stage">
   <img
     class="brand-pointer"
     src="/img/mulher-apontando-560.webp"
@@ -21,29 +18,34 @@ const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses
     decoding="async"
     data-testid="brand-pointer"
   />
-  {showcaseGroups.map(({ id, tiles }, index) => (
-    <div class="showcase-group">
-      <h3 id={`brands-${id}`}>{labels[id]}</h3>
-      {/* A faixa corre com duas cópias da lista; a segunda é só visual e fica fora da árvore de acessibilidade. */}
-      <div class:list={["showcase-band", { "is-reverse": index % 2 === 1 }]} role="region" aria-labelledby={`brands-${id}`} tabindex="0">
-        <div class="showcase-track">
-          {[false, true].map((copy) => (
-            <ul class="showcase-list" aria-labelledby={copy ? undefined : `brands-${id}`} aria-hidden={copy ? "true" : undefined} data-testid={copy ? undefined : `brand-list-${id}`}>
-              {tiles.map(({ name, logo }) => (
-                <li class:list={["showcase-tile", logo ? `is-${logo.tone}` : "is-name"]} data-testid={copy ? undefined : "brand-tile"}>
-                  {logo ? (
-                    <img src={logo.src} alt={copy ? "" : name} width={logo.width} height={logo.height} loading="lazy" decoding="async" />
-                  ) : (
-                    <span>{name}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ))}
+  <div class="showcase" data-testid="brand-showcase">
+    <button class="showcase-pause" type="button" aria-pressed="false" aria-label={home.brands.showcasePause} data-testid="brand-showcase-pause">
+      <span aria-hidden="true"></span>
+    </button>
+    {showcaseGroups.map(({ id, tiles }, index) => (
+      <div class="showcase-group">
+        <h3 id={`brands-${id}`}>{labels[id]}</h3>
+        {/* A faixa corre com duas cópias da lista; a segunda é só visual e fica fora da árvore de acessibilidade. */}
+        <div class:list={["showcase-band", { "is-reverse": index % 2 === 1 }]} role="region" aria-labelledby={`brands-${id}`} tabindex="0">
+          <div class="showcase-track">
+            {[false, true].map((copy) => (
+              <ul class="showcase-list" aria-labelledby={copy ? undefined : `brands-${id}`} aria-hidden={copy ? "true" : undefined} data-testid={copy ? undefined : `brand-list-${id}`}>
+                {tiles.map(({ name, logo }) => (
+                  <li class:list={["showcase-tile", logo ? `is-${logo.tone}` : "is-name"]} data-testid={copy ? undefined : "brand-tile"}>
+                    {logo ? (
+                      <img src={logo.src} alt={copy ? "" : name} width={logo.width} height={logo.height} loading="lazy" decoding="async" />
+                    ) : (
+                      <span>{name}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
-  ))}
+    ))}
+  </div>
 </div>
 
 <script>
@@ -171,17 +173,23 @@ const labels: Record<string, string> = { frames: home.brands.framesLabel, lenses
   }
 
   @media (max-width: 63.99rem) {
-    .showcase {
-      --rail-width: max(8.1rem, 42%);
-      grid-template-columns: var(--rail-width) minmax(0, 1fr);
-      column-gap: 0;
-      row-gap: 1rem;
-      align-content: center;
+    .brand-stage {
+      display: grid;
+      grid-template-columns: max(8.1rem, 42%) minmax(0, 1fr);
+      align-items: center;
       margin-block-start: 1.5rem;
+    }
+    .showcase {
+      grid-area: 1 / 1;
+      min-inline-size: 0;
+      row-gap: 1rem;
+      margin-block-end: 1rem;
+      align-content: center;
+      margin-block-start: 0;
     }
     .showcase-group { grid-column: 1; min-inline-size: 0; gap: 0.35rem; }
     .showcase-group:first-of-type h3 { min-block-size: var(--touch-target); align-content: center; }
-    .showcase-pause { inset: 0 auto auto calc(var(--rail-width) - var(--touch-target)); z-index: 1; }
+    .showcase-pause { inset: 0 0 auto auto; z-index: 1; }
     .showcase-tile { inline-size: clamp(7.25rem, 20vw, 9rem); block-size: 3.75rem; padding: 0.65rem; }
     .showcase-list { gap: 0.5rem; padding-inline-end: 0.5rem; }
     .showcase-tile img { max-block-size: 2.4rem; }

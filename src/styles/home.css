@@ -805,10 +805,11 @@
 }
 
 @media (max-width: 63.99rem) {
+  /* A faixa termina junto à figura, mantendo as marcas na mesma linha das mãos. */
+  .home-section.brand-section { min-block-size: auto; padding-block-end: 0; }
   .brand-pointer {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
+    grid-area: 1 / 2;
+    align-self: end;
     inline-size: calc(100% + var(--gutter));
     max-inline-size: none;
     justify-self: start;
@@ -817,6 +818,9 @@
 
 @media (min-width: 64rem) {
   .brand-layout {
+    align-self: stretch;
+    display: grid;
+    align-items: center;
     --pointer-h: clamp(30rem, 44vw, 40rem);
     --pointer-w: calc(var(--pointer-h) * 979 / 900);
   }
@@ -824,11 +828,11 @@
   .brand-main { padding-inline-end: calc(var(--pointer-w) * 0.66); }
   /* A mão aberta fica a 0.24–0.34 da altura, contando de baixo (folga até 0.38): a faixa de lentes termina acima dela. */
   .brand-main .showcase { margin-block-end: max(0px, calc(var(--pointer-h) * 0.38 - var(--section-space))); }
-  /* Posição a partir da vitrine (o pai posicionado): base na borda de baixo da seção, borda direita meio respiro além da coluna. */
+  /* O contêiner ocupa toda a altura útil da seção, inclusive em telas altas. */
   .brand-pointer {
     position: absolute;
-    inset-block-end: calc(-1 * max(var(--section-space), var(--pointer-h) * 0.38));
-    inset-inline-end: calc(-1 * (var(--pointer-w) * 0.66 + 0.5 * var(--gutter)));
+    inset-block-end: calc(-1 * var(--section-space));
+    inset-inline-end: calc(-0.5 * var(--gutter));
     inline-size: var(--pointer-w);
     aspect-ratio: auto;
     margin: 0;
