@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-01",
-  "source": "materiais/informacoes-da-otica.txt (Celo, 30/11/2026), decisões 28 e 29",
+  "updatedAt": "2026-12-04",
+  "source": "materiais/informacoes-da-otica.txt (Celo, 30/11/2026), decisões 28 e 29; decisões do Celo de 04/12/2026 (marcas fora do site e logos de lentes)",
   "logoAuthorization": "O Celo declara que a AVAM tem autorização para usar logos e criativos destas marcas (decisão 28). Declaração dele, sem documento anexado. Logos e criativos só de fontes oficiais, com a origem registrada.",
   "verificationLegend": {
-    "CONFIRMADO": "nome e site oficial lidos na data indicada em \"source\"",
+    "CONFIRMADO": "nome e site oficial lidos na data indicada em \"source\", ou logo fornecido pelo Celo (nesse caso \"source\" diz isso e \"officialUrl\" fica vazio)",
     "PENDENTE": "sem fonte oficial lida; \"name\" segue o que o Celo escreveu (só capitalização ajustada)"
   },
   "frames": [
@@ -79,14 +79,6 @@
       "verification": "CONFIRMADO",
       "source": "Site oficial no Brasil lido em 30/11/2026 (\"Michael Kors Brasil\").",
       "note": "O Celo escreveu \"Michael kors\"; só a capitalização muda."
-    },
-    {
-      "name": "Grazi",
-      "celoName": "Grazi",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: busca na web e página de marcas da EssilorLuxottica (não lista Grazi); grazi.com.br e grazieyewear.com não existem; só lojas e uma reportagem de 2019 (Meio & Mensagem) que cita contrato de licença com a Luxottica, sem site oficial. Sem fonte oficial."
     },
     {
       "name": "Bulget",
@@ -167,38 +159,6 @@
       "verification": "CONFIRMADO",
       "source": "Site oficial no Brasil lido em 30/11/2026 (\"Kipling\").",
       "note": "A página é de bolsas e mochilas; a linha de óculos não foi lida."
-    },
-    {
-      "name": "Tecnol",
-      "celoName": "Tecnol",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: tecnol.com.br é a Tecnol Sistemas Lineares (outra empresa); marchon.com/brands/tecnol.html dá 404; a busca só traz lojas (Magazine Luiza, Dafiti). Sem fonte oficial."
-    },
-    {
-      "name": "Platini",
-      "celoName": "Platini",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: platini.com.br não existe; marchon.com/brands/platini.html dá 404; a busca só traz lojas. Sem fonte oficial."
-    },
-    {
-      "name": "Tiffy",
-      "celoName": "Tiffy",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: tiffy.com tem certificado inválido e tiffy.com.br não existe; a busca não achou marca de óculos com esse nome (só Tiffany, outra marca). Sem fonte oficial."
-    },
-    {
-      "name": "Bott",
-      "celoName": "Bott",
-      "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: bott.com.br não conectou; a busca não achou marca de armações com esse nome. Sem fonte oficial."
     }
   ],
   "lenses": [
@@ -219,12 +179,13 @@
       "note": "Nome da marca no site: \"KODAK Lenses\"."
     },
     {
-      "name": "Espace Plus",
+      "name": "Espace Plus Digital",
       "celoName": "Espace Plus",
       "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: site da Essilor Brasil (essilor.com/br-pt/produtos) e essilorbrasil.com.br não citam a linha. Indício não aceito como fonte: um anúncio de loja no Mercado Livre lista \"Espace Plus Orma\". Pode ser linha de lente de laboratório ou distribuidor; sem fonte oficial."
+      "verification": "CONFIRMADO",
+      "source": "Logo fornecido pelo Celo em 04/12/2026, o que confirma que a AVAM trabalha com a marca. Sem site oficial lido.",
+      "note": "O Celo escreveu \"Espace Plus\"; o logo diz \"Espace Plus Digital\" e o nome exibido segue o logo. Pode ser linha de laboratório ou distribuidor (sem fonte oficial do fabricante).",
+      "logoSource": "logo fornecido pelo Celo em 04/12/2026 (avam-previas/fotos-celo/logo-espace-plus-digital.png), logo \"Espace Plus Digital\""
     },
     {
       "name": "Zeiss",
@@ -235,13 +196,13 @@
       "note": null
     },
     {
-      "name": "Hoyalux",
+      "name": "Hoya",
       "celoName": "Hoyalux",
       "officialUrl": "https://www.hoyavision.com/br/produtos/lentes-progressivas/hoyalux-balansis/",
       "verification": "CONFIRMADO",
-      "source": "Site Hoya Vision Care Brasil lido em 30/11/2026 (linha \"Hoyalux\").",
-      "note": "Linha de lentes da Hoya (hoyavision.com/br). O logo da linha Hoyalux não está em arquivo nas páginas lidas em 01/12/2026; o cabeçalho do site traz só o logo da Hoya, que não substitui o da linha. Seguir só com o nome ou pedir o arquivo à Hoya.",
-      "logoSource": null
+      "source": "Site Hoya Vision Care Brasil lido em 30/11/2026 (linha \"Hoyalux\"); logo da Hoya fornecido pelo Celo em 04/12/2026.",
+      "note": "O Celo escreveu \"Hoyalux\" (linha de lentes progressivas da Hoya, hoyavision.com/br). O logo fornecido é o da Hoya, não o da linha, então o cartão se chama \"Hoya\" e não \"Hoyalux\". Não afirmar nesta marca nenhuma linha além do que o site da Hoya mostra.",
+      "logoSource": "logo fornecido pelo Celo em 04/12/2026 (avam-previas/fotos-celo/logo-hoya.png), logo da Hoya"
     },
     {
       "name": "Gold",
@@ -252,20 +213,22 @@
       "note": "Tentado em 01/12/2026: sem site de marca ou fabricante nas buscas e nas páginas da Essilor Brasil e da Hoya. Nome genérico, pode ser linha de laboratório; sem fonte oficial."
     },
     {
-      "name": "Advance",
+      "name": "Advance Vision",
       "celoName": "Advance",
       "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: sem site de marca ou fabricante nas buscas e nas páginas da Essilor Brasil e da Hoya (os resultados são de outros produtos \"Advance\"). Sem fonte oficial."
+      "verification": "CONFIRMADO",
+      "source": "Logo fornecido pelo Celo em 04/12/2026, o que confirma que a AVAM trabalha com a marca. Sem site oficial lido.",
+      "note": "O Celo escreveu \"Advance\"; o logo diz \"Advance Vision\" e o nome exibido segue o logo. Sem fonte oficial do fabricante.",
+      "logoSource": "logo fornecido pelo Celo em 04/12/2026 (avam-previas/fotos-celo/logo-advance-vision.png), logo \"Advance Vision\""
     },
     {
-      "name": "Star",
+      "name": "Star Lens",
       "celoName": "Star",
       "officialUrl": null,
-      "verification": "PENDENTE",
-      "source": null,
-      "note": "Tentado em 01/12/2026: sem site de marca ou fabricante nas buscas e nas páginas da Essilor Brasil e da Hoya. Nome genérico, pode ser linha de laboratório; sem fonte oficial."
+      "verification": "CONFIRMADO",
+      "source": "Logo fornecido pelo Celo em 04/12/2026, o que confirma que a AVAM trabalha com a marca. Sem site oficial lido.",
+      "note": "O Celo escreveu \"Star\"; o logo diz \"Star Lens\" com a descrição \"Laboratório Ótico\". O nome exibido é \"Star Lens\" (\"Laboratório Ótico\" é descrição, não entra no nome). Sem fonte oficial do fabricante.",
+      "logoSource": "logo fornecido pelo Celo em 04/12/2026 (avam-previas/fotos-celo/logo-star-lens.png), logo \"Star Lens – Laboratório Ótico\""
     },
     {
       "name": "Haytek",
@@ -283,6 +246,43 @@
       "verification": "CONFIRMADO",
       "source": "Site oficial lido em 30/11/2026 (\"Lentes Transitions\").",
       "note": "Não está na lista nova do Celo; mantida pela decisão 29."
+    }
+  ],
+  "removedFromSite": [
+    {
+      "name": "Grazi",
+      "celoName": "Grazi",
+      "decision": "Celo, 04/12/2026: sai do site (não aparece na vitrine nem em texto)",
+      "previousVerification": "PENDENTE",
+      "note": "Tentado em 01/12/2026: busca na web e página de marcas da EssilorLuxottica (não lista Grazi); grazi.com.br e grazieyewear.com não existem; só lojas e uma reportagem de 2019 (Meio & Mensagem) que cita contrato de licença com a Luxottica, sem site oficial. Sem fonte oficial."
+    },
+    {
+      "name": "Tecnol",
+      "celoName": "Tecnol",
+      "decision": "Celo, 04/12/2026: sai do site (não aparece na vitrine nem em texto)",
+      "previousVerification": "PENDENTE",
+      "note": "Tentado em 01/12/2026: tecnol.com.br é a Tecnol Sistemas Lineares (outra empresa); marchon.com/brands/tecnol.html dá 404; a busca só traz lojas (Magazine Luiza, Dafiti). Sem fonte oficial."
+    },
+    {
+      "name": "Platini",
+      "celoName": "Platini",
+      "decision": "Celo, 04/12/2026: sai do site (não aparece na vitrine nem em texto)",
+      "previousVerification": "PENDENTE",
+      "note": "Tentado em 01/12/2026: platini.com.br não existe; marchon.com/brands/platini.html dá 404; a busca só traz lojas. Sem fonte oficial."
+    },
+    {
+      "name": "Tiffy",
+      "celoName": "Tiffy",
+      "decision": "Celo, 04/12/2026: sai do site (não aparece na vitrine nem em texto)",
+      "previousVerification": "PENDENTE",
+      "note": "Tentado em 01/12/2026: tiffy.com tem certificado inválido e tiffy.com.br não existe; a busca não achou marca de óculos com esse nome (só Tiffany, outra marca). Sem fonte oficial."
+    },
+    {
+      "name": "Bott",
+      "celoName": "Bott",
+      "decision": "Celo, 04/12/2026: sai do site (não aparece na vitrine nem em texto)",
+      "previousVerification": "PENDENTE",
+      "note": "Tentado em 01/12/2026: bott.com.br não conectou; a busca não achou marca de armações com esse nome. Sem fonte oficial."
     }
   ]
 }
