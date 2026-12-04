@@ -264,14 +264,29 @@ const hasFacade = existsSync(`public${facadeSrc}`);
           </>
         )}
       </div>
-      <div class="photo-frame contact-photo parallax">
-        <Image
-          src="/img/loja-interior-vitrines.webp"
-          width={800}
-          height={640}
-          alt={home.photos.contact}
+      {/* Personagem com o uniforme da AVAM apontando para o texto, de pé na frente da borda esquerda da foto da loja. */}
+      <div class="contact-stage">
+        <img
+          class="contact-host"
+          src="/img/personagem-contato-520.webp"
+          srcset="/img/personagem-contato-520.webp 250w, /img/personagem-contato.webp 433w"
+          sizes="(min-width: 64rem) 16rem, 8rem"
+          width="433"
+          height="900"
+          alt={home.contact.hostAlt}
           loading="lazy"
+          decoding="async"
+          data-testid="contact-host"
         />
+        <div class="photo-frame contact-photo parallax">
+          <Image
+            src="/img/loja-vitrines-avam.webp"
+            width={800}
+            height={640}
+            alt={home.photos.contact}
+            loading="lazy"
+          />
+        </div>
       </div>
     </div>
   </section>

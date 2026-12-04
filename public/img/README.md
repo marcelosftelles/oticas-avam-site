@@ -22,3 +22,8 @@ Não usadas: R. Dom Bosco, 859 — as 2 fotos da ficha (mai. de 2024) foram publ
 - `sol-vermelho.webp` (Serviços: Óculos de sol) e `lentes.webp` (Serviços: Lentes): não há foto real de óculos de sol nem de lentes nas fontes autorizadas. Seguem com o selo "Imagem ilustrativa".
 - `instagram-grade-*.webp`: print do perfil @oticasavam usado como fundo da seção Instagram (#47).
 - `arcadas-ilustrativas.webp` e `detalhe-armacao.webp`: hoje não são usadas na página.
+
+## Contato: personagem e foto da vitrine (04/12/2026)
+
+- `personagem-contato.webp` (433×900) e `personagem-contato-520.webp` (250×520): personagem 3D com o uniforme da AVAM, enviada pelo Celo em 04/12/2026 já com transparência; só margens cortadas, redimensionada e convertida para WebP.
+- `loja-vitrines-avam.webp` (800×640): foto das vitrines enviada pelo Celo em 04/12/2026 (versão tratada da foto da ficha do Google usada antes no Contato); redimensionada para 5:4 e convertida para WebP. `loja-interior-vitrines.webp` continua no repositório, fora do Contato.
