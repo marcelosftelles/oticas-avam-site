@@ -17,10 +17,10 @@ import "../styles/home.css";
 
 // Chamadas de campanha sem preço, prazo, percentual ou condição: só descrevem a categoria.
 // Textos de apoio de cada pôster vêm de src/content/home.ts. "illustrative" marca as fotos que ainda não são da AVAM
-// (sem foto real de óculos de sol nem de lentes nas fontes autorizadas): só elas levam o selo "Imagem ilustrativa".
+// (sem foto real de lentes nas fontes autorizadas): só elas levam o selo "Imagem ilustrativa".
 const posters = [
   { src: "/img/armacao-vogue.webp", width: 800, height: 600, alt: home.photos.servicesFrames, illustrative: false },
-  { src: "/img/sol-vermelho.webp", width: 800, height: 600, alt: home.photos.servicesSun, illustrative: true },
+  { src: "/img/oculos-sol-capunga.webp", width: 800, height: 600, alt: home.photos.servicesSun, illustrative: false },
   { src: "/img/lentes.webp", width: 800, height: 600, alt: home.photos.servicesLenses, illustrative: true },
 ];
 
@@ -88,9 +88,9 @@ const hasFacade = existsSync(`public${facadeSrc}`);
         </button>
         <span class="hero-frame" aria-hidden="true"></span>
         <picture class="campaign-media">
-          <source media="(max-width: 639px)" srcset="/img/loja-interior-mural-480.webp" />
+          <source media="(max-width: 639px)" srcset="/img/oculos-sol-loja-480.webp" />
           <Image
-            src="/img/loja-interior-mural.webp"
+            src="/img/oculos-sol-loja.webp"
             width={896}
             height={1120}
             alt={home.photos.hero}
@@ -266,7 +266,7 @@ const hasFacade = existsSync(`public${facadeSrc}`);
       </div>
       <div class="photo-frame contact-photo parallax">
         <Image
-          src="/img/loja-interior-vitrines.webp"
+          src="/img/oculos-sol-sorriso.webp"
           width={800}
           height={640}
           alt={home.photos.contact}
