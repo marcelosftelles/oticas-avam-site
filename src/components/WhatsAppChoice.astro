@@ -82,10 +82,10 @@ const copy = home.whatsappChoice;
     border-radius: var(--radius-panel, 1rem);
     background: var(--color-paper);
     color: var(--color-ink);
-    box-shadow: 0 1.5rem 3rem #17050659;
+    box-shadow: 0 1.5rem 3rem #19191959;
   }
 
-  .choice::backdrop { background: #170506b3; }
+  .choice::backdrop { background: #191919b3; }
 
   .choice-panel {
     display: grid;
@@ -102,7 +102,7 @@ const copy = home.whatsappChoice;
 
   .choice-list { display: grid; gap: 0.5rem; }
 
-  /* Cada loja usa o botão B do site: branco, glifo verde oficial e texto #111B21, sem borda; a sombra separa do painel. */
+  /* Cada loja usa o botão B do site: branco, glifo verde oficial e texto #191919, sem borda; a sombra separa do painel. */
   .choice-list a {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -112,9 +112,9 @@ const copy = home.whatsappChoice;
     padding: 0.8rem 1rem;
     border-radius: var(--radius-control);
     background: #fff;
-    color: #111b21;
+    color: #191919;
     text-decoration: none;
-    box-shadow: 0 0.2rem 0.75rem #111b2129;
+    box-shadow: 0 0.2rem 0.75rem #19191929;
   }
 
   .choice-glyph { grid-row: span 2; inline-size: 1.75rem; block-size: 1.75rem; }
@@ -122,12 +122,12 @@ const copy = home.whatsappChoice;
   .choice-name { font-weight: 800; }
 
   .choice-action {
-    color: #111b21;
+    color: #191919;
     font-size: var(--text-small);
     font-weight: 650;
   }
 
-  .choice-list a:hover { background: #eefbf3; }
+  .choice-list a:hover { background: var(--color-canvas); }
   .choice-list a:focus-visible { outline-color: var(--color-ink); }
 
   .choice-close {
