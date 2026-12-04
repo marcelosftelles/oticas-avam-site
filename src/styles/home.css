@@ -33,11 +33,12 @@
   white-space: nowrap;
 }
 
-.home-section h2 {
-  font-size: clamp(2rem, 3.6vw + 1rem, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1;
+.home-section h2,
+#instagram-title {
+  font-size: clamp(1.625rem, 1.15rem + 1.8vw, 2.875rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -265,8 +266,8 @@
 }
 
 .poster-band h3 {
-  font-size: clamp(1.6rem, 2.4vw, 2.35rem);
-  font-weight: 850;
+  font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem);
+  font-weight: 700;
   line-height: 1.1;
 }
 
@@ -538,13 +539,9 @@
 }
 
 .contact-statement {
-  max-inline-size: 26ch;
+  max-inline-size: 34ch;
   margin-block: 1.25rem 0.5rem;
-  font-family: var(--font-editorial);
-  font-size: clamp(1.5rem, 3vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font: 400 clamp(1.25rem, 1rem + 0.8vw, 1.75rem) / 1.45 var(--font-sans);
 }
 
 .contact-photo {

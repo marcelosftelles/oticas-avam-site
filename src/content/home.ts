@@ -27,7 +27,7 @@ export const home = {
     body: `São ${storeCountText} lojas da AVAM na Boa Vista, Recife. Os endereços e as marcas confirmadas estão nesta página.`,
   },
   services: {
-    heading: "Óculos de grau, óculos de sol e lentes",
+    heading: "Óculos de grau, sol e lentes",
     items: [
       {
         heading: "Óculos de grau",
