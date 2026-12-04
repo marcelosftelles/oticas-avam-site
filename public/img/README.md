@@ -26,3 +26,8 @@ Não usadas: R. Dom Bosco, 859 — as 2 fotos da ficha (mai. de 2024) foram publ
 ## Outras imagens enviadas pelo Celo
 
 - `mulher-apontando.webp` (979×900) e `mulher-apontando-560.webp` (609×560): arquivo `mulher-apontando-preto.png` enviado pelo Celo em 04/12/2026 para a seção de marcas. A transparência do arquivo foi mantida; só margens cortadas, redimensionada e convertida para WebP.
+
+## Contato: personagem e foto da vitrine (04/12/2026)
+
+- `personagem-contato.webp` (433×900) e `personagem-contato-520.webp` (250×520): personagem 3D com o uniforme da AVAM, enviada pelo Celo em 04/12/2026 já com transparência; só margens cortadas, redimensionada e convertida para WebP.
+- `loja-vitrines-avam.webp` (800×640): foto das vitrines enviada pelo Celo em 04/12/2026 (versão tratada da foto da ficha do Google usada antes no Contato); redimensionada para 5:4 e convertida para WebP. `loja-interior-vitrines.webp` continua no repositório, fora do Contato.
