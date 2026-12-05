@@ -1,0 +1,268 @@
+name: QA
+
+# Quality gate de cada PR para main (issue #4).
+# Check obrigatório sugerido para a proteção da main: "QA gate".
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Nenhum segredo e nenhuma permissão de escrita: o workflow só lê o repositório.
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # docs/security: telemetria desligada no CI.
+  ASTRO_TELEMETRY_DISABLED: "1"
+  DO_NOT_TRACK: "1"
+  # Node validado localmente; o site exige >=22.23.4 (engines do package.json).
+  NODE_VERSION: "24"
+  # Pré-lançamento: o layout tem noindex de propósito. Com isso o Lighthouse EXCLUI só a
+  # auditoria `is-crawlable` (skipAudits em lighthouserc.cjs) e segue exigindo SEO = 100 no resto.
+  # REMOVER esta linha no lançamento: a auditoria volta sozinha e o noindex passa a reprovar.
+  PRE_LAUNCH: "1"
+
+# Actions fixadas por SHA do commit (tag no comentário).
+# checkout        = actions/checkout@v7.0.1
+# setup-node      = actions/setup-node@v7.1.0
+# upload-artifact = actions/upload-artifact@v7.0.2
+# download-artifact = actions/download-artifact@v8.0.2
+
+jobs:
+  build:
+    name: Build e auditoria
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      has_pages: ${{ steps.pages.outputs.has_pages }}
+      page_count: ${{ steps.pages.outputs.page_count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Instalar dependências (npm ci)
+        run: npm ci
+      - name: Auditar dependências de produção
+        # docs/security/REQUISITOS.md, seção 6: alta ou crítica bloqueia o merge.
+        run: npm audit --omit=dev --audit-level=high
+      - name: Build do site
+        run: npm run build
+      - name: Varrer dist/ atrás de segredos
+        # docs/security/CHECKLIST-GATE.md, seção 1.
+        run: node tests/support/segredos.ts dist
+      - name: Contar páginas geradas
+        id: pages
+        run: |
+          count=$(find dist -name '*.html' ! -name '404.html' 2>/dev/null | wc -l | tr -d ' ')
+          echo "page_count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -gt 0 ]; then echo "has_pages=true" >> "$GITHUB_OUTPUT"; else echo "has_pages=false" >> "$GITHUB_OUTPUT"; fi
+          echo "Páginas geradas: $count"
+          # Evita falso verde: há páginas no código, mas o build contou 0.
+          src_count=$(find src/pages -type f \( -name '*.astro' -o -name '*.md' -o -name '*.mdx' -o -name '*.html' \) ! -path '*/_*' 2>/dev/null | wc -l | tr -d ' ')
+          if [ "$count" -eq 0 ] && [ "$src_count" -gt 0 ]; then
+            echo "::error::src/pages tem $src_count página(s), mas o build gerou 0. Verifique a contagem ou o build."
+            exit 1
+          fi
+      - name: Guardar o build
+        if: steps.pages.outputs.has_pages == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  unit:
+    name: Testes das regras do gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Instalar as ferramentas de QA
+        run: npm ci --prefix tests
+      - name: Auditar ferramentas de QA (inclui devDependencies)
+        run: npm audit --prefix tests --include=dev --audit-level=high
+      - name: Checar tipos dos testes
+        working-directory: tests
+        run: npm run typecheck
+      - name: Rodar os testes das regras (sem navegador)
+        working-directory: tests
+        run: npx playwright test --project=unit
+        env:
+          CI: "true"
+
+  e2e:
+    name: Playwright (${{ matrix.browser }}, mobile e desktop)
+    needs: build
+    # Sem páginas não há o que testar; o job "QA gate" avisa que o gate NÃO foi avaliado.
+    if: needs.build.outputs.has_pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+      - name: Instalar o site (para o astro preview)
+        run: npm ci
+      - name: Instalar as ferramentas de QA
+        run: npm ci --prefix tests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Instalar o navegador
+        working-directory: tests
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Rodar os testes
+        working-directory: tests
+        run: npx playwright test --project=${{ matrix.browser }}-desktop --project=${{ matrix.browser }}-mobile
+        env:
+          CI: "true"
+      - name: Resumo do resultado
+        if: always()
+        run: node tests/support/resumo.mjs tests/test-results/resultado.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar o relatório do Playwright
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-${{ matrix.browser }}
+          path: |
+            tests/playwright-report/
+            tests/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  lighthouse:
+    name: Lighthouse CI (mobile)
+    needs: build
+    if: needs.build.outputs.has_pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Instalar as ferramentas de QA
+        run: npm ci --prefix tests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Rodar o Lighthouse CI
+        # Metas em lighthouserc.cjs: Perf >= 90, A11y >= 95, Boas práticas >= 95, SEO = 100.
+        working-directory: tests
+        run: npm run lhci
+      - name: Guardar o relatório do Lighthouse
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: tests/lhci-report/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  preview:
+    name: Cabeçalhos no preview da Vercel
+    needs: build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Identificar o preview pelo commit do PR
+        id: deployment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: node tests/support/preview.ts
+      - run: npm ci --prefix tests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.build.outputs.has_pages == 'true'
+        with:
+          name: dist
+          path: dist/
+      - name: Instalar Chromium para conferir a política do HTML
+        if: needs.build.outputs.has_pages == 'true'
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
+      - name: Conferir as respostas públicas do preview
+        working-directory: tests
+        env:
+          BASE_URL: ${{ steps.deployment.outputs.url }}
+          EXPECT_PAGES: ${{ needs.build.outputs.has_pages }}
+          CHECK_HEADERS: "1"
+        run: npx playwright test security/headers.spec.ts --project=chromium-desktop
+      - name: Confirmar que o alias continua associado à revisão em teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .head.sha)" = "$SHA"
+
+  gate:
+    name: QA gate
+    needs: [build, unit, e2e, lighthouse, preview]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Decidir o resultado
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BUILD: ${{ needs.build.result }}
+          UNIT: ${{ needs.unit.result }}
+          E2E: ${{ needs.e2e.result }}
+          LIGHTHOUSE: ${{ needs.lighthouse.result }}
+          PREVIEW: ${{ needs.preview.result }}
+          HAS_PAGES: ${{ needs.build.outputs.has_pages }}
+          PAGE_COUNT: ${{ needs.build.outputs.page_count }}
+        run: node tests/support/gate.ts
