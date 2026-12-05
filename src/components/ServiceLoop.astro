@@ -1,0 +1,128 @@
+---
+interface Props {
+  clip: string;
+  width: number;
+  height: number;
+  webm?: boolean;
+  label: string;
+}
+const { clip, width, height, webm, label } = Astro.props;
+const base = `/img/video/${clip}`;
+---
+
+<div class="service-loop" data-service-loop>
+  <img src={`${base}-poster.webp`} alt={label} {width} {height} loading="lazy" decoding="async" />
+  <video muted loop playsinline preload="none" aria-hidden="true" {width} {height} hidden data-loop-video></video>
+  {/* As fontes só entram no vídeo ao tocar: <source> sem src dispara error em laço no WebKit. */}
+  <template data-loop-sources>
+    {webm && <source src={`${base}.webm`} type="video/webm" />}
+    <source src={`${base}.mp4`} type="video/mp4" />
+  </template>
+  <button hidden class="video-toggle" type="button" data-testid="poster-video-toggle"
+    data-play={`Reproduzir vídeo de ${label}`} data-pause={`Pausar vídeo de ${label}`}
+    aria-label={`Reproduzir vídeo de ${label}`} data-paused>
+    <span aria-hidden="true"></span>
+  </button>
+</div>
+
+<script>
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const card of document.querySelectorAll("[data-service-loop]")) {
+    const video = card.querySelector("video")!;
+    const button = card.querySelector("button")!;
+    const template = card.querySelector("template")!;
+    const sources = [...template.content.querySelectorAll("source")].filter(source => video.canPlayType(source.type));
+    if (!sources.length || !("IntersectionObserver" in window)) continue;
+
+    let near = false;
+    let userPaused = motion.matches;
+    let loaded = false;
+
+    function play() {
+      if (!loaded) {
+        loaded = true;
+        video.append(...sources);
+        sources[sources.length - 1].addEventListener("error", fallback);
+        video.load();
+      }
+      video.play().catch((error: DOMException) => {
+        // Se o navegador bloqueou o autoplay, mantém o controle para iniciar pelo teclado ou toque.
+        if (error.name === "NotSupportedError") fallback();
+      });
+    }
+
+    function syncPlayback() {
+      if (near && !document.hidden && !userPaused && !button.hidden) play();
+      else video.pause();
+    }
+
+    function syncButton() {
+      button.toggleAttribute("data-paused", video.paused);
+      button.setAttribute("aria-label", (video.paused ? button.dataset.play : button.dataset.pause)!);
+    }
+
+    function fallback() {
+      video.hidden = true;
+      button.hidden = true;
+      video.pause();
+    }
+
+    video.addEventListener("error", fallback);
+    video.addEventListener("playing", () => { video.hidden = false; });
+    video.addEventListener("play", syncButton);
+    video.addEventListener("pause", syncButton);
+    button.addEventListener("click", () => {
+      userPaused = !video.paused;
+      if (userPaused) video.pause();
+      else play();
+    });
+    motion.addEventListener("change", () => {
+      userPaused = motion.matches;
+      syncPlayback();
+    });
+    document.addEventListener("visibilitychange", syncPlayback);
+
+    function watch() {
+      button.hidden = false;
+      new IntersectionObserver(([entry]) => {
+        near = entry.isIntersecting;
+        syncPlayback();
+      }, { rootMargin: "100px 0px" }).observe(card);
+    }
+    if (document.readyState === "complete") watch();
+    else window.addEventListener("load", watch, { once: true });
+  }
+</script>
+
+<style>
+.service-loop { height: 100%; }
+video:not([hidden]) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-toggle:not([hidden]) {
+  position: absolute;
+  inset: 0.75rem 0.75rem auto auto;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  border-radius: 50%;
+  background: #191919b3;
+  color: var(--color-paper);
+}
+
+.video-toggle span {
+  inline-size: 0.75rem;
+  block-size: 0.875rem;
+  border-inline: 0.25rem solid currentColor;
+}
+
+.video-toggle[data-paused] span {
+  inline-size: 0;
+  block-size: 0;
+  border-block: 0.5rem solid transparent;
+  border-inline: 0.8rem solid currentColor;
+  border-inline-end: 0;
+  margin-inline-start: 0.2rem;
+}
+
+.video-toggle:focus-visible { outline: var(--focus-width) solid var(--color-paper); outline-offset: 2px; }
+</style>

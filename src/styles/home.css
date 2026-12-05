@@ -707,7 +707,8 @@
       animation-range: entry 0% entry 70%;
     }
 
-    /* Um controle focado nunca fica translúcido, mesmo na borda da tela. */
+    /* Os controles de vídeo ficam legíveis mesmo no início da entrada do cartão. */
+    .home-section .poster:has([data-service-loop]),
     .home-section :is(.poster, .visit-list > li, .brand-logos > li, .faq details, .link-row, .button-row):focus-within {
       animation: none;
     }

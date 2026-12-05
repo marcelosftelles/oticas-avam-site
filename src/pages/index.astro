@@ -9,6 +9,7 @@ import { locations, storeCount } from "../components/StoreLocations";
 import WhatsAppAction from "../components/WhatsAppAction.astro";
 import InstagramCall from "../components/InstagramCall.astro";
 import { brandLogos } from "../components/brandLogos";
+import ServiceLoop from "../components/ServiceLoop.astro";
 import BrandShowcase from "../components/BrandShowcase.astro";
 import { whatsappHref } from "../components/whatsapp";
 import { home } from "../content/home";
@@ -19,8 +20,8 @@ import "../styles/home.css";
 // Textos de apoio de cada pôster vêm de src/content/home.ts. "illustrative" marca as fotos que ainda não são da AVAM
 // (sem foto real de lentes nas fontes autorizadas): só elas levam o selo "Imagem ilustrativa".
 const posters = [
-  { src: "/img/armacao-vogue.webp", width: 800, height: 600, alt: home.photos.servicesFrames, illustrative: false },
-  { src: "/img/oculos-sol-capunga.webp", width: 800, height: 600, alt: home.photos.servicesSun, illustrative: false },
+  { loop: "loop-grau", width: 800, height: 600, webm: true, illustrative: false },
+  { loop: "loop-sol", width: 720, height: 540, webm: false, illustrative: false },
   { src: "/img/lentes.webp", width: 800, height: 600, alt: home.photos.servicesLenses, illustrative: true },
 ];
 
@@ -148,18 +149,25 @@ const hasFacade = heroPhoto.id !== "fachada" && existsSync(`public${facadeSrc}`)
     <div class="site-container wrap">
       <h2 id="services-title">{home.services.heading}</h2>
       <div class="poster-grid">
-        {home.services.items.map(({ heading, body }, index) => (
-          <article class="poster">
-            <div class="poster-image parallax">
-              <Image src={posters[index].src} width={posters[index].width} height={posters[index].height} alt={posters[index].alt} class="poster-img" loading="lazy" />
-              {posters[index].illustrative && <span class="image-disclosure">Imagem ilustrativa</span>}
-            </div>
-            <div class="poster-band">
-              <h3>{heading}</h3>
-              <p>{body}</p>
-            </div>
-          </article>
-        ))}
+        {home.services.items.map(({ heading, body }, index) => {
+          const poster = posters[index];
+          return (
+            <article class="poster">
+              <div class="poster-image parallax">
+                {poster.loop ? (
+                  <ServiceLoop clip={poster.loop} width={poster.width} height={poster.height} webm={poster.webm} label={heading} />
+                ) : (
+                  <Image src={poster.src} width={poster.width} height={poster.height} alt={poster.alt} class="poster-img" loading="lazy" />
+                )}
+                {poster.illustrative && <span class="image-disclosure">Imagem ilustrativa</span>}
+              </div>
+              <div class="poster-band">
+                <h3>{heading}</h3>
+                <p>{body}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
       <div class="link-row">
         <a class="profile-link" href="#lojas" data-testid="services-stores">Escolher uma loja <span aria-hidden="true">↓</span></a>
