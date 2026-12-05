@@ -143,4 +143,8 @@ export const home = {
     body: "Mande sua dúvida sobre armações, lentes ou a unidade que você pretende visitar.",
     whatsappAction: "Chamar a AVAM no WhatsApp",
   },
+  footer: {
+    // Crédito pedido pelo Celo (04/12/2026): texto pequeno na linha do CNPJ, sem link.
+    credit: "Created by: Telles Engineering",
+  },
 } as const;

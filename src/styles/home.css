@@ -1416,3 +1416,7 @@
     }
   }
 }
+
+/* ---------- ondas do rodapé ---------- */
+/* As ondas do rodapé sobem sobre o pé desta seção: o respiro de baixo cresce para elas não cobrirem conteúdo. */
+.home-section.contact-section { padding-block-end: max(var(--section-space), calc(var(--wave-h) + 1.5rem)); }

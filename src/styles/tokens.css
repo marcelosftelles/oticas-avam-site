@@ -88,6 +88,7 @@
   --space: 0.25rem;
   --content-width: 82rem;
   --section-space: clamp(3.5rem, 8vw, 8rem);
+  --wave-h: clamp(2.75rem, 1.5rem + 5vw, 6.5rem); /* ondas no topo do rodapé */
   --gutter: clamp(1rem, 4vw, 3rem);
   --touch-target: 2.75rem;
   --focus-width: 0.1875rem;
