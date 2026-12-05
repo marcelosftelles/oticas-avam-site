@@ -4,11 +4,12 @@
 
 Autorização: o Celo autorizou (01/12/2026) usar fotos publicadas pela própria Óticas AVAM no Instagram @oticasavam e fotos postadas pelo proprietário nas fichas do Google Maps da Av. Manoel Borba, 33 e da R. Dom Bosco, 859. Não entram fotos enviadas por clientes nem fotos com cliente identificável. Em 04/12/2026 o Celo indicou 6 posts do Instagram para substituir as fotos da ficha onde elas ficassem melhores.
 
-### Foto enviada pelo Celo
+### Fotos enviadas pelo Celo
 
 | Arquivo | Seção | Origem |
 | --- | --- | --- |
 | `hero-fachada-borba-33.webp` (1120×840) e `hero-fachada-borba-33-480.webp` (480×360) | Hero (topo) | Fachada da Av. Manoel Borba, 33, arquivo `fachada-borba-33.png` (1448×1086) enviado pelo Celo; uso autorizado por ele em 04/12/2026. Só redimensionada e convertida para WebP, sem edição (o cartaz de Black Friday da vitrine fica como está, decisão do Celo). |
+| `sobre-mesa-vitrines.webp` (1120×840) | Sobre a Óticas AVAM | Foto do interior da loja com mesa de atendimento e vitrines de armações. Enviada pelo Celo em 05/12/2026 como `image.png` (1448×1086), redimensionada e convertida para WebP. |
 
 ### Instagram @oticasavam
 
@@ -33,7 +34,7 @@ Fonte de todas as fotos abaixo: ficha do Google Maps "Óticas Avam", Av. Manoel 
 | Arquivo | Seção | Foto na ficha (id) | Data no Google | Original |
 | --- | --- | --- | --- | --- |
 | `armacao-vogue.webp` | Serviços: Óculos de grau | CIHM0ogKEICAgIDlwO_pkAE | nov. de 2023 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QuZ3AyDHjcnuO0t3hwRLaXFVyIJzJT2tzhUaab35zo2GDLgltE9Npv6FsAEcen9_KxkGbW8CVno6n65ZbshKFAsX_DvaRXCVSNx0VW9ZPev432XrNEBXpB_C8eBSUcKOre_Y9v=s2000 |
-| `loja-interior-balcao.webp` | Sobre a Óticas AVAM | CIHM0ogKEICAgICF1e7ftwE | out. de 2023 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QGGZSVVCBu0oY_bYLkk60jOvqfEVq-18nU6evZ3K93NFPvU-mdpKv5WOkDTvU8DSGbJ_KrW1wY7KtI_dKlzg0TzmtASr-HfIHcOYEuM9hE3bUlGGI_kW9K2-f-nQUEa05X3VU_kw=s2000 |
+| `loja-interior-balcao.webp` | Foto anterior de Sobre, substituída em 05/12/2026 | CIHM0ogKEICAgICF1e7ftwE | out. de 2023 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QGGZSVVCBu0oY_bYLkk60jOvqfEVq-18nU6evZ3K93NFPvU-mdpKv5WOkDTvU8DSGbJ_KrW1wY7KtI_dKlzg0TzmtASr-HfIHcOYEuM9hE3bUlGGI_kW9K2-f-nQUEa05X3VU_kw=s2000 |
 | `vitrine-armacoes.webp` | Perguntas frequentes | CIHM0ogKEICAgICF1Z7ekwE | out. de 2023 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S-DObwA8buuHIFI9_-NOzkCoub_E9qJ6oSmUMH2HDNAMhEkRuyUG_bOScfUhfpDtECllmL2G4rjSw8k_Sm45zL3Yl4Roaf6q9jGYZIX18-A7qtuTyhp_yFqT_xzQTGKi2h69MsXw=s2000 |
 | `loja-interior-vitrines.webp` | Contato | CIHM0ogKEICAgICF1Z6B0gE | out. de 2023 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QtDhX4F7KYWDq3RPMUc4YlONlrgK-Ws7uDzJE8ynpi8FU28YGyELKki5v4VztgWY1c4fQ4E2esICofiRgV6LChHvFPZ3l_dbWAKhzJTsDAJ9H4Dv-J79s7t-B5UfB6NLet3rDkRQ=s2000 |
 | `fachada-avam.webp` | Cartão da fachada no hero (desktop); fora de vista enquanto a foto do hero for a própria fachada | CIHM0ogKEICAgICF1d68twE | out. de 2023 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qc3V-r6uXLXBjynVr3DcxGm3fT2q9gMwHbrCA2cx6vM38NpXzGqLZC7RGHxCoWTcGAfzSJCDtitk4_uyYJxW-BhMuO4w-ZD4mFngDVVmUCdWzhRXAIBLaCxfhu0ujwCfjaLNCgMw=s2000 |
