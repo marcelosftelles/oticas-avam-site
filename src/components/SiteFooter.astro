@@ -1,5 +1,6 @@
 ---
 import { company } from "../data";
+import { home } from "../content/home";
 import { locations, storeCountText } from "./StoreLocations";
 import WhatsAppAction from "./WhatsAppAction.astro";
 
@@ -16,6 +17,22 @@ const { privacyHref } = Astro.props;
 ---
 
 <footer class="closing" data-testid="site-footer">
+  {/* Ondas próprias (desenho da AVAM, só com a paleta): o escuro do rodapé sobe em camadas sobre a seção de cima, com um fio
+      claro na crista. Só decoração, fora da árvore de acessibilidade. */}
+  <div class="footer-wave" aria-hidden="true" data-testid="footer-wave">
+    <svg class="wave-back" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+      <path class="tone-2" d="M0 120V64C150 40 300 14 470 10s290 30 430 48 280 12 400-14c60-12 110-18 140-20v96z" />
+      <path class="tone-1" d="M0 120V78c180-22 330-44 500-46s300 30 450 42 280 6 490-24v70z" />
+    </svg>
+    <svg class="wave-front" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+      <path class="tone-0" d="M0 120V92c200-18 360-40 540-36s320 36 480 40 300-12 420-26v50z" />
+      <path class="wave-line" d="M0 92c200-18 360-40 540-36s320 36 480 40 300-12 420-26" />
+    </svg>
+  </div>
+  <svg class="footer-swell" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="tone-1" d="M0 320V210c260-60 520-40 760 10s460 30 680-50v150z" />
+    <path class="tone-2" d="M0 320v-50c300-30 600-20 860 15s440 15 580-25v60z" />
+  </svg>
   <div class="site-container wrap">
     <div class="footer-top">
       <div>
@@ -63,7 +80,10 @@ const { privacyHref } = Astro.props;
     </div>
 
     <div class="footer-bottom">
-      <p>CNPJ {company.legal.cnpj}</p>
+      <p>
+        CNPJ {company.legal.cnpj}<span class="credit-separator" aria-hidden="true"> · </span>
+        <span class="footer-credit" lang="en">{home.footer.credit}</span>
+      </p>
       <ul class="footer-links" data-testid="footer-links">
         {privacyHref && <li><a href={privacyHref}>Política de privacidade</a></li>}
       </ul>
@@ -73,11 +93,69 @@ const { privacyHref } = Astro.props;
 
 <style>
   footer {
+    position: relative;
     padding-block: calc(var(--space) * 8) var(--action-clearance);
-    border-block-start: 6px solid var(--color-logo-red);
     background: var(--color-ink);
     color: var(--color-paper);
+    /* Tons das ondas: o branco da paleta em transparência sobre o escuro do rodapé. */
+    --wave-tone-1: color-mix(in srgb, var(--color-paper) 6%, var(--color-ink));
+    --wave-tone-2: color-mix(in srgb, var(--color-paper) 12%, var(--color-ink));
   }
+
+  footer > .site-container { position: relative; z-index: 1; }
+
+  /* A faixa das ondas fica no respiro de baixo da seção de cima (que cresce para caber), sem cobrir conteúdo. */
+  .footer-wave {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(100% - 1px);
+    block-size: var(--wave-h);
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .footer-wave svg,
+  .footer-swell {
+    position: absolute;
+    inset-inline: 0;
+    inline-size: 100%;
+    pointer-events: none;
+  }
+
+  .footer-wave svg { inset-block: 0; block-size: 100%; }
+  .footer-swell { inset-block-end: 0; block-size: min(45%, 18rem); }
+  .tone-0 { fill: var(--color-ink); }
+  .tone-1 { fill: var(--wave-tone-1); }
+  .tone-2 { fill: var(--wave-tone-2); }
+  .footer-swell .tone-1 { fill: color-mix(in srgb, var(--color-paper) 3%, var(--color-ink)); }
+  .footer-swell .tone-2 { fill: color-mix(in srgb, var(--color-paper) 5%, var(--color-ink)); }
+
+  .wave-line {
+    fill: none;
+    stroke: var(--color-canvas);
+    stroke-width: 2.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Entrada: as camadas de trás sobem atrás da onda da frente quando o rodapé aparece; paradas com movimento reduzido. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer-wave { --wave-timeline: view(); }
+      .wave-back {
+        animation: wave-rise linear both;
+        /* Timeline por variável: o minificador juntaria as duas num shorthand inválido. */
+        animation-timeline: var(--wave-timeline);
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+
+  @keyframes wave-rise {
+    from { translate: 0 45%; }
+  }
+
+  .credit-separator { display: none; }
+  .footer-credit { display: block; font-size: 0.875em; }
 
   .footer-top {
     display: grid;
@@ -148,6 +226,8 @@ const { privacyHref } = Astro.props;
   }
 
   @media (width >= 48rem) {
+    .credit-separator, .footer-credit { display: inline; }
+
     footer {
       padding-block-start: calc(var(--space) * 10);
     }
